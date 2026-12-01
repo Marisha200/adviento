@@ -1,0 +1,6 @@
+Colocá en esta carpeta (/public/assets/audio/) tus archivos MP3 personalizados para las puertas sonoras:
+- dia-02-meditacion-pausa.mp3 (Puerta 2: Meditación breve)
+- dia-11-refugio-sonoro.mp3 (Puerta 11: Refugio sonoro)
+- dia-24-cierre-contemplativo.mp3 (Puerta 24: Regalo final)
+
+Si un archivo MP3 no está presente todavía, el reproductor activará automáticamente su cámara acústica generativa local (Web Audio API) para que la experiencia sea siempre funcional.

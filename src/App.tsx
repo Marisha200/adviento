@@ -1,0 +1,625 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  Volume2,
+  VolumeX,
+  Calendar,
+  Sparkles,
+  KeyRound,
+  RotateCcw,
+  ExternalLink,
+  Lock,
+  Map,
+  Archive,
+  LayoutGrid,
+  BookOpen
+} from 'lucide-react';
+import { ADVENT_DAYS, AdventDayEntry } from './data/adventContent';
+import {
+  getBuenosAiresDateInfo,
+  getDoorStatus,
+  isDoorUnlockedByDate,
+  IS_DEMO_AVAILABLE,
+  DoorStatus
+} from './utils/calendarLogic';
+import { soundEngine } from './utils/soundEngine';
+import { BookCoverLanding } from './components/BookCoverLanding';
+import { InteractiveVillageMap } from './components/InteractiveVillageMap';
+import { TreasureCabinetView } from './components/TreasureCabinetView';
+import { StoryBookModal } from './components/StoryBookModal';
+import { VictorianMusicJukebox } from './components/VictorianMusicJukebox';
+
+const DISCOVERED_STORAGE_KEY = 'rincon_zen_erase_navidad_2026_discovered';
+const COLLECTED_STORAGE_KEY = 'rincon_zen_erase_navidad_2026_treasures';
+const ENTERED_VILLAGE_KEY = 'rincon_zen_erase_navidad_2026_entered';
+
+export default function App() {
+  const [dateInfo, setDateInfo] = useState(() => getBuenosAiresDateInfo());
+  const [hasEnteredVillage, setHasEnteredVillage] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem(ENTERED_VILLAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const [discoveredDays, setDiscoveredDays] = useState<number[]>(() => {
+    try {
+      const saved = localStorage.getItem(DISCOVERED_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // ignore
+    }
+    return [];
+  });
+
+  const [collectedTreasures, setCollectedTreasures] = useState<number[]>(() => {
+    try {
+      const saved = localStorage.getItem(COLLECTED_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // ignore
+    }
+    return [];
+  });
+
+  const [activeView, setActiveView] = useState<
+    'village_map' | 'calendar_grid' | 'wooden_cabinet'
+  >('village_map');
+
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [jukeboxExpanded, setJukeboxExpanded] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
+  const [simulatedDay, setSimulatedDay] = useState<number | null>(null);
+  const [activeStoryEntry, setActiveStoryEntry] = useState<AdventDayEntry | null>(null);
+  const [lockedMessage, setLockedMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setDateInfo(getBuenosAiresDateInfo());
+    }, 60000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(DISCOVERED_STORAGE_KEY, JSON.stringify(discoveredDays));
+    } catch {
+      // ignore
+    }
+  }, [discoveredDays]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(COLLECTED_STORAGE_KEY, JSON.stringify(collectedTreasures));
+    } catch {
+      // ignore
+    }
+  }, [collectedTreasures]);
+
+  const handleEnterVillage = () => {
+    setHasEnteredVillage(true);
+    try {
+      sessionStorage.setItem(ENTERED_VILLAGE_KEY, 'true');
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleMusicPlayingChange = (nextState: boolean) => {
+    setSoundEnabled(nextState);
+    soundEngine.setSoundEnabled(nextState);
+  };
+
+  const handleToggleSound = () => {
+    const nextState = !soundEnabled;
+    handleMusicPlayingChange(nextState);
+  };
+
+  const evaluateStatus = (dayNum: number): DoorStatus => {
+    return getDoorStatus(dayNum, discoveredDays, dateInfo, demoMode, simulatedDay);
+  };
+
+  const handleSelectDay = (entry: AdventDayEntry, status: DoorStatus) => {
+    if (status === 'locked') {
+      soundEngine.playChime(220, 0.35);
+      setLockedMessage(
+        `La ventana del día ${entry.day} (${entry.villageLocation.buildingName}) permanece cerrada hasta el ${entry.day} de diciembre a las 00:00 hs de Argentina.${
+          IS_DEMO_AVAILABLE
+            ? ' En modo desarrollo podés activar «Modo demostración» para abrir las 25 puertas.'
+            : ''
+        }`
+      );
+      return;
+    }
+
+    setLockedMessage(null);
+    soundEngine.playDoorOpenSound();
+
+    if (!discoveredDays.includes(entry.day)) {
+      setDiscoveredDays((prev) => [...prev, entry.day].sort((a, b) => a - b));
+    }
+    setActiveStoryEntry(entry);
+  };
+
+  const handleSaveTreasure = (dayNum: number) => {
+    if (!collectedTreasures.includes(dayNum)) {
+      setCollectedTreasures((prev) => [...prev, dayNum].sort((a, b) => a - b));
+    }
+    if (!discoveredDays.includes(dayNum)) {
+      setDiscoveredDays((prev) => [...prev, dayNum].sort((a, b) => a - b));
+    }
+  };
+
+  const handleResetAll = () => {
+    setDiscoveredDays([]);
+    setCollectedTreasures([]);
+    setLockedMessage(null);
+  };
+
+  const unlockedEntries = useMemo(() => {
+    return ADVENT_DAYS.filter((entry) =>
+      isDoorUnlockedByDate(entry.day, dateInfo, demoMode, simulatedDay)
+    );
+  }, [dateInfo, demoMode, simulatedDay]);
+
+  const currentModalIndex = activeStoryEntry
+    ? unlockedEntries.findIndex((e) => e.id === activeStoryEntry.id)
+    : -1;
+
+  const totalDoors = ADVENT_DAYS.length;
+  const progressPercentage = Math.round((discoveredDays.length / totalDoors) * 100);
+
+  return (
+    <>
+      {!hasEnteredVillage ? (
+        <BookCoverLanding
+          discoveredCount={discoveredDays.length}
+          onEnterVillage={handleEnterVillage}
+        />
+      ) : (
+        <div className="min-h-screen victorian-night-sky text-[#F2E6CE] flex flex-col justify-between">
+      {/* Top Bar Contract: 3 Clean Zones (Brand Wordmark — 4 Concise Nav Links — Sound Action) */}
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-[#172538]/90 border-b border-[#C5A46D]/35">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-8 px-4 sm:px-8 py-3.5">
+          {/* Zone 1: Brand Title */}
+          <button
+            type="button"
+            onClick={() => setActiveView('village_map')}
+            className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-wide text-[#F2E6CE] hover:text-[#FFD89A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Érase una vez la Navidad
+          </button>
+
+          {/* Zone 2: 4 Concise Single-Line Navigation Links */}
+          <nav
+            aria-label="Navegación de la aldea"
+            className="hidden md:flex items-center gap-7 text-sm font-sans-ui text-[#F2E6CE]/85"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveView('village_map')}
+              className={`hover:text-[#FFD89A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeView === 'village_map' ? 'text-[#FFD89A] font-semibold underline' : ''
+              }`}
+            >
+              La Aldea
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveView('calendar_grid')}
+              className={`hover:text-[#FFD89A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeView === 'calendar_grid' ? 'text-[#FFD89A] font-semibold underline' : ''
+              }`}
+            >
+              Calendario
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveView('wooden_cabinet')}
+              className={`hover:text-[#FFD89A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeView === 'wooden_cabinet' ? 'text-[#FFD89A] font-semibold underline' : ''
+              }`}
+            >
+              Mi Gabinete ({collectedTreasures.length}/{totalDoors})
+            </button>
+            <button
+              type="button"
+              onClick={() => setHasEnteredVillage(false)}
+              className="hover:text-[#FFD89A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Portada del Libro
+            </button>
+          </nav>
+
+          {/* Zone 3: Music Toggle & Jukebox Trigger */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleSound}
+              aria-pressed={soundEnabled}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-sans-ui font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                soundEnabled
+                  ? 'border-[#FFD89A] bg-[#C5A46D] text-[#172538]'
+                  : 'border-[#C5A46D]/50 bg-[#172538] text-[#F2E6CE] hover:border-[#FFD89A]'
+              }`}
+            >
+              {soundEnabled ? (
+                <>
+                  <Volume2 className="w-4 h-4" />
+                  <span>Música activa</span>
+                </>
+              ) : (
+                <>
+                  <VolumeX className="w-4 h-4 text-[#FFD89A]" />
+                  <span>Activar música</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setJukeboxExpanded(!jukeboxExpanded)}
+              className={`px-3 py-2 rounded-lg border text-xs sm:text-sm font-serif-editorial font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                jukeboxExpanded
+                  ? 'border-[#FFD89A] bg-[#702F3B] text-[#FFD89A]'
+                  : 'border-[#C5A46D]/50 bg-[#26372E] text-[#FFD89A] hover:border-[#FFD89A]'
+              }`}
+            >
+              Jukebox
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content Container */}
+      <main className="max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-8">
+        {/* Literary Marquee Header & Mr. Winterbourne Welcome Banner */}
+        <section className="rounded-2xl border-2 border-[#C5A46D]/60 victorian-book-cover p-6 sm:p-8 shadow-2xl space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            {/* Title & Authorship (7 cols) */}
+            <div className="lg:col-span-7 space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#FFD89A] font-sans-ui">
+                <span>Rincón Zen – Spa para el alma</span>
+                <span aria-hidden="true">·</span>
+                <span>Edición especial: Espacios Liminales</span>
+              </div>
+              <h1
+                style={{ textWrap: 'balance' }}
+                className="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#F2E6CE] leading-tight"
+              >
+                Érase una vez la Navidad
+              </h1>
+              <p className="font-serif-editorial italic text-xl sm:text-2xl text-[#FFD89A]">
+                24 historias, tradiciones y pequeños tesoros de otros tiempos.
+              </p>
+            </div>
+
+            {/* Narrator Mr. Winterbourne Greeting (5 cols) */}
+            <div className="lg:col-span-5 rounded-xl border border-[#C5A46D]/50 bg-[#172538]/85 p-4 flex items-center gap-4">
+              <img
+                src="/src/assets/images/narrator_mr_winterbourne_portrait_1796141558258.jpg"
+                alt="El señor Arthur Winterbourne"
+                referrerPolicy="no-referrer"
+                className="w-16 h-16 rounded-full object-cover border-2 border-[#C5A46D] shrink-0"
+              />
+              <div className="space-y-1 text-xs sm:text-sm">
+                <span className="font-serif-editorial font-bold text-base text-[#FFD89A] block">
+                  El señor Arthur Winterbourne
+                </span>
+                <p className="font-serif-book italic text-[#F2E6CE]/90 leading-snug">
+                  «Cada medianoche una nueva ventana se ilumina en nuestra aldea. Guardá cada tesoro en tu gabinete para completar nuestro libro.»
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Operational Toolbar: Buenos Aires Date, Progress & View Switcher */}
+          <div className="pt-5 border-t border-[#C5A46D]/30 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center font-sans-ui">
+            {/* Date Indicator */}
+            <div className="lg:col-span-4 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl border border-[#C5A46D]/50 bg-[#172538] flex items-center justify-center text-[#FFD89A] shrink-0">
+                <Calendar className="w-5 h-5" />
+              </div>
+              <div>
+                <span className="block text-[11px] uppercase tracking-widest text-[#C5A46D]">
+                  Fecha actual en Buenos Aires
+                </span>
+                <p className="text-xs sm:text-sm font-medium text-[#F2E6CE] tabular-nums">
+                  {dateInfo.formattedDate} · {dateInfo.formattedTime}
+                </p>
+              </div>
+            </div>
+
+            {/* Progress Bar */}
+            <div className="lg:col-span-4 space-y-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[#F2E6CE]/90 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#FFD89A]" />
+                  <span>Puertas iluminadas y tesoros</span>
+                </span>
+                <span className="font-semibold text-[#FFD89A] tabular-nums">
+                  {discoveredDays.length}/{totalDoors} puertas · {collectedTreasures.length}/{totalDoors} tesoros
+                </span>
+              </div>
+              <div className="w-full h-2 rounded-full bg-[#101824] border border-[#C5A46D]/35 overflow-hidden">
+                <div
+                  style={{ width: `${progressPercentage}%` }}
+                  className="h-full bg-gradient-to-r from-[#702F3B] via-[#C5A46D] to-[#FFD89A] transition-all duration-500"
+                />
+              </div>
+            </div>
+
+            {/* View Switcher & Demo Mode Controls */}
+            <div className="lg:col-span-4 flex flex-wrap items-center justify-start lg:justify-end gap-2">
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#101824] border border-[#C5A46D]/40">
+                <button
+                  type="button"
+                  onClick={() => setActiveView('village_map')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeView === 'village_map'
+                      ? 'bg-[#C5A46D] text-[#172538] font-semibold'
+                      : 'text-[#F2E6CE]/80 hover:text-[#FFD89A]'
+                  }`}
+                >
+                  <Map className="w-3.5 h-3.5" />
+                  <span>Aldea</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveView('calendar_grid')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeView === 'calendar_grid'
+                      ? 'bg-[#C5A46D] text-[#172538] font-semibold'
+                      : 'text-[#F2E6CE]/80 hover:text-[#FFD89A]'
+                  }`}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <span>Calendario</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveView('wooden_cabinet')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeView === 'wooden_cabinet'
+                      ? 'bg-[#C5A46D] text-[#172538] font-semibold'
+                      : 'text-[#F2E6CE]/80 hover:text-[#FFD89A]'
+                  }`}
+                >
+                  <Archive className="w-3.5 h-3.5" />
+                  <span>Gabinete</span>
+                </button>
+              </div>
+
+              {IS_DEMO_AVAILABLE && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !demoMode;
+                    setDemoMode(next);
+                    setSimulatedDay(null);
+                    setLockedMessage(null);
+                  }}
+                  aria-pressed={demoMode}
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    demoMode
+                      ? 'border-[#FFD89A] bg-[#702F3B] text-[#FFD89A]'
+                      : 'border-[#C5A46D]/45 bg-[#172538] text-[#C5A46D] hover:border-[#FFD89A]'
+                  }`}
+                >
+                  <KeyRound className="w-3.5 h-3.5" />
+                  <span>{demoMode ? `Demo: ${totalDoors} días` : 'Modo demo'}</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Demo Toolbar when active */}
+          {IS_DEMO_AVAILABLE && demoMode && (
+            <div className="pt-4 border-t border-[#C5A46D]/25 flex flex-wrap items-center justify-between gap-4 text-xs font-sans-ui text-[#F2E6CE]/90">
+              <div className="flex items-center gap-2">
+                <KeyRound className="w-4 h-4 text-[#FFD89A]" />
+                <span>
+                  <strong className="text-[#FFD89A]">Modo demostración activo:</strong>{' '}
+                  Las {totalDoors} puertas de la aldea (del 1 al 24 de Nochebuena y el 25 de Navidad) están habilitadas para explorar sus historias, tesoros e interacciones.
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <label htmlFor="simulate-day" className="text-[#FFD89A]">
+                  Simular fecha:
+                </label>
+                <select
+                  id="simulate-day"
+                  value={simulatedDay === null ? 'all' : String(simulatedDay)}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setSimulatedDay(val === 'all' ? null : parseInt(val, 10));
+                  }}
+                  className="rounded bg-[#101824] border border-[#C5A46D]/50 px-2.5 py-1 text-xs text-[#F2E6CE]"
+                >
+                  <option value="all">Las {totalDoors} puertas disponibles</option>
+                  {Array.from({ length: totalDoors }, (_, i) => i + 1).map((d) => (
+                    <option key={d} value={d}>
+                      Simular {d} de diciembre{d === 24 ? ' (Nochebuena)' : d === 25 ? ' (Navidad)' : ''}
+                    </option>
+                  ))}
+                </select>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const allDays = Array.from({ length: totalDoors }, (_, i) => i + 1);
+                    setDiscoveredDays(allDays);
+                    setCollectedTreasures(allDays);
+                    soundEngine.playDoorOpenSound();
+                  }}
+                  className="px-3 py-1 rounded bg-[#C5A46D] text-[#172538] font-medium hover:bg-[#FFD89A] transition-colors cursor-pointer"
+                >
+                  Iluminar las {totalDoors} puertas y completar gabinete
+                </button>
+
+                {(discoveredDays.length > 0 || collectedTreasures.length > 0) && (
+                  <button
+                    type="button"
+                    onClick={handleResetAll}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#C5A46D]/40 text-[#F2E6CE]/80 hover:text-[#FFD89A] cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Reiniciar progreso</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* Locked Door Alert Banner */}
+        {lockedMessage && (
+          <div
+            role="status"
+            className="rounded-xl border-2 border-[#C5A46D] bg-[#702F3B] px-5 py-4 flex flex-wrap items-center justify-between gap-4 shadow-lg font-sans-ui"
+          >
+            <div className="flex items-center gap-3 text-sm text-[#F2E6CE]">
+              <Lock className="w-4 h-4 text-[#FFD89A] shrink-0" />
+              <span>{lockedMessage}</span>
+            </div>
+            <div className="flex items-center gap-3">
+              {IS_DEMO_AVAILABLE && !demoMode && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDemoMode(true);
+                    setLockedMessage(null);
+                  }}
+                  className="px-3.5 py-1.5 rounded-lg bg-[#FFD89A] text-[#172538] text-xs font-semibold hover:bg-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  Activar Modo Demostración ({totalDoors} puertas)
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setLockedMessage(null)}
+                className="text-xs text-[#FFD89A] hover:underline cursor-pointer"
+              >
+                Cerrar aviso
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Active View Content: Interactive Village Map, Calendar View, or Wooden Treasure Cabinet */}
+        {activeView === 'village_map' && (
+          <InteractiveVillageMap
+            days={ADVENT_DAYS}
+            discoveredDays={discoveredDays}
+            getStatus={evaluateStatus}
+            onSelectDay={handleSelectDay}
+          />
+        )}
+
+        {(activeView === 'calendar_grid' || activeView === 'wooden_cabinet') && (
+          <TreasureCabinetView
+            days={ADVENT_DAYS}
+            discoveredDays={discoveredDays}
+            collectedTreasures={collectedTreasures}
+            getStatus={evaluateStatus}
+            onSelectDay={handleSelectDay}
+            mode={activeView}
+          />
+        )}
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-[#C5A46D]/30 bg-[#101824] py-8 px-4 sm:px-8 mt-12 font-sans-ui">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#F2E6CE]/75">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span className="font-serif-editorial text-lg font-bold text-[#FFD89A]">
+              Érase una vez la Navidad
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>Rincón Zen – Spa para el alma</span>
+            <span aria-hidden="true">·</span>
+            <span className="italic text-[#C5A46D]">Edición especial: Espacios Liminales</span>
+          </div>
+
+          <div className="flex items-center gap-5">
+            <button
+              type="button"
+              onClick={() => setHasEnteredVillage(false)}
+              className="inline-flex items-center gap-1.5 text-[#F2E6CE]/80 hover:text-[#FFD89A] cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Ver portada del libro</span>
+            </button>
+            <a
+              href="https://www.rinconzen.com.ar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[#FFD89A] hover:underline font-medium"
+            >
+              <span>www.rinconzen.com.ar</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      {/* Story Book Page Modal */}
+      {activeStoryEntry && (
+        <StoryBookModal
+          entry={activeStoryEntry}
+          isCollected={collectedTreasures.includes(activeStoryEntry.day)}
+          onSaveTreasure={handleSaveTreasure}
+          canGoPrev={currentModalIndex > 0}
+          canGoNext={
+            currentModalIndex !== -1 &&
+            currentModalIndex < unlockedEntries.length - 1
+          }
+          onPrev={() => {
+            if (currentModalIndex > 0) {
+              const prevEntry = unlockedEntries[currentModalIndex - 1];
+              if (!discoveredDays.includes(prevEntry.day)) {
+                setDiscoveredDays((prev) => [...prev, prevEntry.day].sort((a, b) => a - b));
+              }
+              setActiveStoryEntry(prevEntry);
+            }
+          }}
+          onNext={() => {
+            if (
+              currentModalIndex !== -1 &&
+              currentModalIndex < unlockedEntries.length - 1
+            ) {
+              const nextEntry = unlockedEntries[currentModalIndex + 1];
+              if (!discoveredDays.includes(nextEntry.day)) {
+                setDiscoveredDays((prev) => [...prev, nextEntry.day].sort((a, b) => a - b));
+              }
+              setActiveStoryEntry(nextEntry);
+            }
+          }}
+            onClose={() => setActiveStoryEntry(null)}
+          />
+        )}
+        </div>
+      )}
+
+      {/* Persistent Victorian Jukebox & Music Player */}
+      <VictorianMusicJukebox
+        isPlaying={soundEnabled}
+        onPlayingChange={handleMusicPlayingChange}
+        isExpanded={jukeboxExpanded}
+        onExpandedChange={setJukeboxExpanded}
+      />
+    </>
+  );
+}

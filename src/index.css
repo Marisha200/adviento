@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-victorian-green: #26372E;
+    --color-burgundy: #702F3B;
+    --color-midnight: #172538;
+    --color-antique-gold: #C5A46D;
+    --color-parchment: #F2E6CE;
+    --color-wood: #51392D;
+    --color-candlelight: #FFD89A;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-book: 'Lora', Georgia, serif;
+    --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-book);
+    background-color: #172538;
+    color: #F2E6CE;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif-editorial {
+    font-family: var(--font-display);
+  }
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-serif-book {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.font-sans-ui {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Antique Book & Parchment Textures */
+.victorian-book-cover {
+  background-color: #26372E;
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(255, 216, 154, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(112, 47, 59, 0.35) 0%, transparent 50%),
+    linear-gradient(135deg, #1d2b24 0%, #26372E 45%, #172538 100%);
+}
+
+.victorian-night-sky {
+  background-color: #172538;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 216, 154, 0.12) 0%, transparent 55%),
+    radial-gradient(circle at 15% 40%, rgba(38, 55, 46, 0.45) 0%, transparent 50%),
+    radial-gradient(circle at 85% 60%, rgba(112, 47, 59, 0.28) 0%, transparent 50%);
+}
+
+.parchment-page {
+  background-color: #F2E6CE;
+  color: #2c1e16;
+  background-image:
+    radial-gradient(rgba(197, 164, 109, 0.18) 1px, transparent 0),
+    linear-gradient(to right, rgba(81, 57, 45, 0.08) 0%, transparent 6%, transparent 94%, rgba(81, 57, 45, 0.08) 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+.wood-cabinet-surface {
+  background-color: #51392D;
+  background-image:
+    linear-gradient(180deg, rgba(23, 37, 56, 0.45) 0%, rgba(81, 57, 45, 0.92) 50%, rgba(44, 30, 22, 0.98) 100%);
+}
+
+/* Warm Candlelight Glow */
+.candle-glow {
+  box-shadow: 0 0 22px rgba(255, 216, 154, 0.42), inset 0 0 12px rgba(255, 216, 154, 0.25);
+}
+
+@keyframes gentle-flicker {
+  0%, 100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.animate-candle {
+  animation: gentle-flicker 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101a28;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 164, 109, 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 164, 109, 0.7);
+}

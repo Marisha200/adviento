@@ -1,0 +1,6 @@
+{
+  "name": "24 puertas hacia lo invisible | Rincón Zen",
+  "description": "Calendario de Adviento digital contemplativo de Rincón Zen. Un diciembre de pequeños descubrimientos: historias, preguntas, experiencias e ilustraciones del 1 al 24 de diciembre.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

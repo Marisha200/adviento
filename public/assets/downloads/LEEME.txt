@@ -1,0 +1,1 @@
+Colocá en esta carpeta (/public/assets/downloads/) cualquier archivo PDF, imagen o recurso descargable adicional que desees vincular desde src/data/adventContent.ts.
