@@ -189,19 +189,19 @@ export default function App() {
         />
       ) : (
         <div className="min-h-screen victorian-night-sky text-[#F2E6CE] flex flex-col justify-between">
-      {/* Top Bar Contract: 3 Clean Zones (Brand Wordmark — 4 Concise Nav Links — Sound Action) */}
-      <header className="sticky top-0 z-30 backdrop-blur-md bg-[#172538]/90 border-b border-[#C5A46D]/35">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-8 px-4 sm:px-8 py-3.5">
-          {/* Zone 1: Brand Title */}
+      {/* Top Bar Contract: Compact Single-Row on Mobile & 3 Clean Zones on Desktop */}
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-[#172538]/92 border-b border-[#C5A46D]/35">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 md:gap-8 px-4 sm:px-8 h-14 sm:h-16">
+          {/* Zone 1: Brand Title (Never Overflows Mobile) */}
           <button
             type="button"
             onClick={() => setActiveView('village_map')}
-            className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-wide text-[#F2E6CE] hover:text-[#FFD89A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-serif-editorial text-lg sm:text-xl md:text-2xl font-bold tracking-wide text-[#F2E6CE] hover:text-[#FFD89A] transition-colors truncate min-w-0 cursor-pointer text-left"
           >
             Veinticinco Ventanas a la Navidad
           </button>
 
-          {/* Zone 2: 4 Concise Single-Line Navigation Links */}
+          {/* Zone 2: 4 Concise Single-Line Navigation Links (Desktop) */}
           <nav
             aria-label="Navegación de la aldea"
             className="hidden md:flex items-center gap-7 text-sm font-sans-ui text-[#F2E6CE]/85"
@@ -248,7 +248,8 @@ export default function App() {
               type="button"
               onClick={handleToggleSound}
               aria-pressed={soundEnabled}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-sans-ui font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              aria-label={soundEnabled ? 'Desactivar música' : 'Activar música'}
+              className={`inline-flex items-center justify-center gap-2 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-sans-ui font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 soundEnabled
                   ? 'border-[#FFD89A] bg-[#C5A46D] text-[#172538]'
                   : 'border-[#C5A46D]/50 bg-[#172538] text-[#F2E6CE] hover:border-[#FFD89A]'
@@ -256,13 +257,15 @@ export default function App() {
             >
               {soundEnabled ? (
                 <>
-                  <Volume2 className="w-4 h-4" />
-                  <span>Música activa</span>
+                  <Volume2 className="w-4 h-4 shrink-0" />
+                  <span className="hidden sm:inline">Música activa</span>
+                  <span className="sm:hidden">Activa</span>
                 </>
               ) : (
                 <>
-                  <VolumeX className="w-4 h-4 text-[#FFD89A]" />
-                  <span>Activar música</span>
+                  <VolumeX className="w-4 h-4 text-[#FFD89A] shrink-0" />
+                  <span className="hidden sm:inline">Activar música</span>
+                  <span className="sm:hidden">Música</span>
                 </>
               )}
             </button>
@@ -270,7 +273,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setJukeboxExpanded(!jukeboxExpanded)}
-              className={`px-3 py-2 rounded-lg border text-xs sm:text-sm font-serif-editorial font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`hidden sm:inline-flex items-center justify-center min-h-[40px] px-3 py-2 rounded-lg border text-xs sm:text-sm font-serif-editorial font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 jukeboxExpanded
                   ? 'border-[#FFD89A] bg-[#702F3B] text-[#FFD89A]'
                   : 'border-[#C5A46D]/50 bg-[#26372E] text-[#FFD89A] hover:border-[#FFD89A]'
@@ -283,13 +286,13 @@ export default function App() {
       </header>
 
       {/* Main Content Container */}
-      <main className="max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-8">
+      <main className="max-w-7xl w-full mx-auto px-4 sm:px-8 py-5 sm:py-10 space-y-6 sm:space-y-8">
         {/* Literary Marquee Header & Mr. Winterbourne Welcome Banner */}
-        <section className="rounded-2xl border-2 border-[#C5A46D]/60 victorian-book-cover p-6 sm:p-8 shadow-2xl space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <section className="rounded-2xl border-2 border-[#C5A46D]/60 victorian-book-cover p-4 sm:p-8 shadow-2xl space-y-5 sm:space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
             {/* Title & Authorship (7 cols) */}
-            <div className="lg:col-span-7 space-y-2">
-              <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#FFD89A] font-sans-ui">
+            <div className="lg:col-span-7 space-y-1.5 sm:space-y-2">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs tracking-wider sm:tracking-[0.18em] text-[#FFD89A] font-sans-ui">
                 <span>Rincón Zen – Spa para el alma</span>
                 <span aria-hidden="true">·</span>
                 <span>Edición especial: Espacios Liminales</span>
@@ -300,24 +303,24 @@ export default function App() {
               >
                 Veinticinco Ventanas a la Navidad
               </h1>
-              <p className="font-serif-editorial italic text-xl sm:text-2xl text-[#FFD89A]">
+              <p className="font-serif-editorial italic text-lg sm:text-2xl text-[#FFD89A]">
                 25 historias y tradiciones de Navidad
               </p>
             </div>
 
             {/* Narrator Mr. Winterbourne Greeting (5 cols) */}
-            <div className="lg:col-span-5 rounded-xl border border-[#C5A46D]/50 bg-[#172538]/85 p-4 flex items-center gap-4">
+            <div className="lg:col-span-5 rounded-xl border border-[#C5A46D]/50 bg-[#172538]/85 p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4">
               <img
                 src="/src/assets/images/narrator_mr_winterbourne_portrait_1796141558258.jpg"
                 alt="El señor Arthur Winterbourne"
                 referrerPolicy="no-referrer"
-                className="w-16 h-16 rounded-full object-cover border-2 border-[#C5A46D] shrink-0"
+                className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-[#C5A46D] shrink-0"
               />
-              <div className="space-y-1 text-xs sm:text-sm">
+              <div className="space-y-1 text-xs sm:text-sm min-w-0">
                 <span className="font-serif-editorial font-bold text-base text-[#FFD89A] block">
                   El señor Arthur Winterbourne
                 </span>
-                <p className="font-serif-book italic text-[#F2E6CE]/90 leading-snug">
+                <p className="font-serif-book italic text-[#F2E6CE]/90 leading-relaxed">
                   «Cada medianoche una nueva ventana se ilumina en nuestra aldea. Guardá cada tesoro en tu Armario de Navidad para completar nuestro libro.»
                 </p>
               </div>
@@ -325,17 +328,17 @@ export default function App() {
           </div>
 
           {/* Operational Toolbar: Buenos Aires Date, Progress & View Switcher */}
-          <div className="pt-5 border-t border-[#C5A46D]/30 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center font-sans-ui">
+          <div className="pt-4 sm:pt-5 border-t border-[#C5A46D]/30 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-center font-sans-ui">
             {/* Date Indicator */}
             <div className="lg:col-span-4 flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl border border-[#C5A46D]/50 bg-[#172538] flex items-center justify-center text-[#FFD89A] shrink-0">
                 <Calendar className="w-5 h-5" />
               </div>
-              <div>
-                <span className="block text-[11px] uppercase tracking-widest text-[#C5A46D]">
+              <div className="min-w-0">
+                <span className="block text-[11px] tracking-wider text-[#C5A46D]">
                   Fecha actual en Buenos Aires
                 </span>
-                <p className="text-xs sm:text-sm font-medium text-[#F2E6CE] tabular-nums">
+                <p className="text-sm font-medium text-[#F2E6CE] tabular-nums">
                   {dateInfo.formattedDate} · {dateInfo.formattedTime}
                 </p>
               </div>
@@ -343,16 +346,16 @@ export default function App() {
 
             {/* Progress Bar */}
             <div className="lg:col-span-4 space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="text-[#F2E6CE]/90 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#FFD89A]" />
-                  <span>Puertas iluminadas y tesoros</span>
+                  <Sparkles className="w-3.5 h-3.5 text-[#FFD89A] shrink-0" />
+                  <span>Tu progreso</span>
                 </span>
                 <span className="font-semibold text-[#FFD89A] tabular-nums">
                   {discoveredDays.length}/{totalDoors} puertas · {collectedTreasures.length}/{totalDoors} tesoros
                 </span>
               </div>
-              <div className="w-full h-2 rounded-full bg-[#101824] border border-[#C5A46D]/35 overflow-hidden">
+              <div className="w-full h-2.5 rounded-full bg-[#101824] border border-[#C5A46D]/35 overflow-hidden">
                 <div
                   style={{ width: `${progressPercentage}%` }}
                   className="h-full bg-gradient-to-r from-[#702F3B] via-[#C5A46D] to-[#FFD89A] transition-all duration-500"
@@ -361,42 +364,42 @@ export default function App() {
             </div>
 
             {/* View Switcher & Demo Mode Controls */}
-            <div className="lg:col-span-4 flex flex-wrap items-center justify-start lg:justify-end gap-2">
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#101824] border border-[#C5A46D]/40">
+            <div className="lg:col-span-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-start lg:justify-end gap-2.5">
+              <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-[#101824] border border-[#C5A46D]/40 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setActiveView('village_map')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeView === 'village_map'
                       ? 'bg-[#C5A46D] text-[#172538] font-semibold'
-                      : 'text-[#F2E6CE]/80 hover:text-[#FFD89A]'
+                      : 'text-[#F2E6CE]/85 hover:text-[#FFD89A]'
                   }`}
                 >
-                  <Map className="w-3.5 h-3.5" />
+                  <Map className="w-3.5 h-3.5 shrink-0" />
                   <span>Aldea</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveView('calendar_grid')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeView === 'calendar_grid'
                       ? 'bg-[#C5A46D] text-[#172538] font-semibold'
-                      : 'text-[#F2E6CE]/80 hover:text-[#FFD89A]'
+                      : 'text-[#F2E6CE]/85 hover:text-[#FFD89A]'
                   }`}
                 >
-                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
                   <span>Calendario</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveView('wooden_cabinet')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] sm:min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeView === 'wooden_cabinet'
                       ? 'bg-[#C5A46D] text-[#172538] font-semibold'
-                      : 'text-[#F2E6CE]/80 hover:text-[#FFD89A]'
+                      : 'text-[#F2E6CE]/85 hover:text-[#FFD89A]'
                   }`}
                 >
-                  <Archive className="w-3.5 h-3.5" />
+                  <Archive className="w-3.5 h-3.5 shrink-0" />
                   <span>Armario</span>
                 </button>
               </div>
@@ -411,7 +414,7 @@ export default function App() {
                     setLockedMessage(null);
                   }}
                   aria-pressed={demoMode}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] sm:min-h-[36px] px-3 py-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     demoMode
                       ? 'border-[#FFD89A] bg-[#702F3B] text-[#FFD89A]'
                       : 'border-[#C5A46D]/45 bg-[#172538] text-[#C5A46D] hover:border-[#FFD89A]'
@@ -541,7 +544,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#C5A46D]/30 bg-[#101824] py-8 px-4 sm:px-8 mt-12 font-sans-ui">
+      <footer className="border-t border-[#C5A46D]/30 bg-[#101824] pt-8 pb-20 sm:py-8 px-4 sm:px-8 mt-10 font-sans-ui">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#F2E6CE]/75">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span className="font-serif-editorial text-lg font-bold text-[#FFD89A]">

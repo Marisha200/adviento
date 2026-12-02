@@ -169,7 +169,7 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
           {days.map((entry) => {
             const status = getStatus(entry.day);
             const isLocked = status === 'locked';
@@ -182,19 +182,19 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
                 key={`cal-${entry.id}`}
                 type="button"
                 onClick={() => onSelectDay(entry, status)}
-                className={`group relative aspect-[3/4] rounded-t-[999px] rounded-b-xl p-4 flex flex-col items-center justify-between text-center border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD89A] cursor-pointer ${
+                className={`group relative min-h-[205px] sm:aspect-[3/4] rounded-t-[999px] rounded-b-xl px-3 py-4 sm:p-4 flex flex-col items-center justify-between text-center border transition-all duration-300 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD89A] cursor-pointer ${
                   isLocked
-                    ? 'bg-[#101926]/85 border-[#C5A46D]/20 text-[#F2E6CE]/40 hover:border-[#C5A46D]/40'
+                    ? 'bg-[#101926]/88 border-[#C5A46D]/25 text-[#F2E6CE]/55 hover:border-[#C5A46D]/45'
                     : isAvailable
                     ? 'bg-gradient-to-b from-[#26372E] via-[#1b2821] to-[#172538] border-2 border-[#FFD89A] text-[#F2E6CE] candle-glow hover:-translate-y-1'
                     : 'bg-gradient-to-b from-[#51392D] via-[#38261e] to-[#172538] border border-[#C5A46D] text-[#F2E6CE] hover:border-[#FFD89A] hover:-translate-y-0.5'
                 }`}
               >
-                <div className="pt-2">
-                  <span className="font-serif-editorial text-3xl font-bold tabular-nums text-[#FFD89A]">
+                <div className="pt-1.5 sm:pt-2">
+                  <span className="font-serif-editorial text-3xl font-bold tabular-nums text-[#FFD89A] leading-none">
                     {entry.day}
                   </span>
-                  <span className="block text-[10px] uppercase tracking-[0.2em] text-[#C5A46D]">
+                  <span className="block text-[10px] font-sans-ui uppercase tracking-[0.16em] text-[#C5A46D] mt-0.5">
                     {entry.day === 24
                       ? 'Nochebuena'
                       : entry.day === 25
@@ -203,26 +203,26 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
                   </span>
                 </div>
 
-                <div className="my-auto flex items-center justify-center">
+                <div className="my-2 flex items-center justify-center">
                   {isDiscovered ? (
                     <TreasureIllustrationSvg
                       day={entry.day}
-                      className="w-16 h-16 group-hover:scale-105 transition-transform"
+                      className="w-14 h-14 sm:w-16 sm:h-16 group-hover:scale-105 transition-transform"
                     />
                   ) : isAvailable ? (
                     <div className="w-12 h-12 rounded-full bg-[#FFD89A]/20 border border-[#FFD89A] flex items-center justify-center text-[#FFD89A] animate-candle">
                       <Sparkles className="w-6 h-6" />
                     </div>
                   ) : (
-                    <div className="w-11 h-11 rounded-full border border-[#C5A46D]/25 flex items-center justify-center text-[#C5A46D]/40">
-                      <Lock className="w-5 h-5" />
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#C5A46D]/30 flex items-center justify-center text-[#C5A46D]/50">
+                      <Lock className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                   )}
                 </div>
 
                 <div className="w-full space-y-1">
                   <div className="w-10 h-px bg-[#C5A46D]/40 mx-auto" />
-                  <p className="text-[11px] font-serif-editorial italic text-[#F2E6CE]/85 line-clamp-1">
+                  <p className="text-xs sm:text-[12px] font-serif-editorial italic text-[#F2E6CE]/90 leading-snug line-clamp-2 min-h-[2rem] flex items-center justify-center">
                     {isLocked
                       ? entry.villageLocation.buildingName
                       : isDiscovered
@@ -230,9 +230,9 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
                       : 'Abrir ventana'}
                   </p>
                   {isSavedInCabinet && (
-                    <span className="inline-flex items-center gap-1 text-[10px] text-[#FFD89A]">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-sans-ui text-[#FFD89A]">
                       <Check className="w-3 h-3" />
-                      <span>Sello dorado</span>
+                      <span>Guardado</span>
                     </span>
                   )}
                 </div>
@@ -248,18 +248,18 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Cabinet Header & Printable Book Banner */}
-      <div className="rounded-2xl border-2 border-[#C5A46D] wood-cabinet-surface p-6 sm:p-8 shadow-2xl space-y-6">
+      <div className="rounded-2xl border-2 border-[#C5A46D] wood-cabinet-surface p-4 sm:p-8 shadow-2xl space-y-5 sm:space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#C5A46D]/35 pb-5">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#FFD89A]">
-              <Archive className="w-4 h-4" />
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#FFD89A] font-sans-ui">
+              <Archive className="w-4 h-4 shrink-0" />
               <span>Colección de antigüedades de la aldea</span>
             </div>
             <h2 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#F2E6CE]">
               Armario de Navidad
             </h2>
-            <p className="text-sm text-[#F2E6CE]/80 max-w-2xl">
-              En este antiguo armario de roble y nogal se guardan los {totalCount} tesoros descubiertos junto al señor Winterbourne (desde el 1 de diciembre hasta la Nochebuena y el Día de Navidad). Hacé clic en cualquier compartimento descubierto para volver a consultar su historia.
+            <p className="text-sm text-[#F2E6CE]/85 max-w-2xl leading-relaxed">
+              En este antiguo armario de roble y nogal se guardan los {totalCount} tesoros descubiertos junto al señor Winterbourne (desde el 1 de diciembre hasta la Nochebuena y el Día de Navidad). Tocá cualquier compartimento descubierto para volver a leer su historia.
             </p>
           </div>
 
@@ -271,21 +271,21 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
               <button
                 type="button"
                 onClick={handlePrintBookEdition}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#C5A46D] via-[#FFD89A] to-[#C5A46D] text-[#172538] font-serif-editorial font-bold text-base shadow-[0_0_25px_rgba(255,216,154,0.4)] hover:scale-[1.02] transition-transform cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#C5A46D] via-[#FFD89A] to-[#C5A46D] text-[#172538] font-serif-editorial font-bold text-base shadow-[0_0_25px_rgba(255,216,154,0.4)] hover:scale-[1.02] transition-transform cursor-pointer"
               >
-                <Printer className="w-4 h-4" />
-                <span>Descargar libro imprimible «Veinticinco Ventanas a la Navidad»</span>
+                <Printer className="w-4 h-4 shrink-0" />
+                <span>Descargar libro imprimible</span>
               </button>
             ) : (
-              <span className="text-xs text-[#F2E6CE]/70 italic">
+              <span className="text-xs text-[#F2E6CE]/75 italic">
                 Al completar los {totalCount} compartimentos se habilitará la edición imprimible del libro completo.
               </span>
             )}
           </div>
         </div>
 
-        {/* 24 Wooden Compartments Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 bg-[#241811] p-4 rounded-xl border-4 border-[#3a271d] shadow-inner">
+        {/* 25 Wooden Compartments Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-3.5 bg-[#241811] p-3 sm:p-4 rounded-xl border-2 sm:border-4 border-[#3a271d] shadow-inner">
           {days.map((entry) => {
             const status = getStatus(entry.day);
             const isCollected =
@@ -296,14 +296,14 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
                 key={`cab-${entry.id}`}
                 type="button"
                 onClick={() => onSelectDay(entry, status)}
-                className={`group relative aspect-square rounded-lg p-3 flex flex-col items-center justify-between text-center border-2 transition-all cursor-pointer ${
+                className={`group relative min-h-[168px] sm:aspect-square rounded-lg p-3 flex flex-col items-center justify-between text-center border-2 transition-all active:scale-[0.98] cursor-pointer ${
                   isCollected
                     ? 'bg-gradient-to-b from-[#3b281e] to-[#21150f] border-[#C5A46D] hover:border-[#FFD89A] shadow-[inset_0_2px_12px_rgba(0,0,0,0.75)]'
-                    : 'bg-[#18100b]/90 border-[#51392D]/50 text-[#F2E6CE]/35 hover:border-[#C5A46D]/40'
+                    : 'bg-[#18100b]/90 border-[#51392D]/50 text-[#F2E6CE]/50 hover:border-[#C5A46D]/45'
                 }`}
               >
                 {/* Brass Plate Number */}
-                <div className="w-full flex items-center justify-between">
+                <div className="w-full flex items-center justify-between gap-1">
                   <span className="px-2 py-0.5 rounded bg-[#C5A46D]/20 border border-[#C5A46D]/50 font-serif-editorial text-xs font-bold text-[#FFD89A] tabular-nums">
                     N.º {entry.day}
                   </span>
@@ -312,19 +312,19 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
                       Guardado
                     </span>
                   ) : (
-                    <Lock className="w-3 h-3 text-[#C5A46D]/40" />
+                    <Lock className="w-3.5 h-3.5 text-[#C5A46D]/50" />
                   )}
                 </div>
 
                 {/* Compartment Shelf Object */}
-                <div className="my-auto flex items-center justify-center">
+                <div className="my-2 flex items-center justify-center">
                   {isCollected ? (
                     <TreasureIllustrationSvg
                       day={entry.day}
-                      className="w-16 h-16 drop-shadow-[0_6px_10px_rgba(0,0,0,0.7)] group-hover:scale-110 transition-transform"
+                      className="w-13 h-13 sm:w-16 sm:h-16 drop-shadow-[0_6px_10px_rgba(0,0,0,0.7)] group-hover:scale-110 transition-transform"
                     />
                   ) : (
-                    <div className="w-12 h-12 rounded-full border border-dashed border-[#C5A46D]/25 flex items-center justify-center text-xs font-serif-editorial italic text-[#C5A46D]/40">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-dashed border-[#C5A46D]/30 flex items-center justify-center text-xs font-serif-editorial italic text-[#C5A46D]/50">
                       Vacío
                     </div>
                   )}
@@ -332,7 +332,7 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
 
                 {/* Wooden Shelf Ledge & Label */}
                 <div className="w-full border-t border-[#C5A46D]/30 pt-1.5">
-                  <p className="font-serif-editorial text-xs sm:text-sm font-medium text-[#F2E6CE] truncate">
+                  <p className="font-serif-editorial text-xs sm:text-sm font-medium text-[#F2E6CE] leading-snug line-clamp-2">
                     {isCollected ? entry.treasureName : `Día ${entry.day} de diciembre`}
                   </p>
                 </div>

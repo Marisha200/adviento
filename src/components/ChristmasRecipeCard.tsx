@@ -131,19 +131,19 @@ export const ChristmasRecipeCard: React.FC<ChristmasRecipeCardProps> = ({
   return (
     <section
       aria-label={`Receta navideña del día ${recipe.day}: ${recipe.sweetName}`}
-      className="rounded-xl border-2 border-[#702F3B] bg-[#FAF3E3] text-[#2c1e16] p-5 sm:p-7 space-y-5 shadow-[0_10px_30px_rgba(81,57,45,0.18)]"
+      className="rounded-xl border-2 border-[#702F3B] bg-[#FAF3E3] text-[#2c1e16] p-4 sm:p-7 space-y-5 shadow-[0_10px_30px_rgba(81,57,45,0.18)]"
     >
       {/* Top Antique Bakery Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#C5A46D] pb-4">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest font-bold text-[#702F3B]">
-            <UtensilsCrossed className="w-4 h-4" />
-            <span>El Dulce de Navidad del Día {recipe.day} · Recetario de la Aldea</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider font-bold text-[#702F3B]">
+            <UtensilsCrossed className="w-4 h-4 shrink-0" />
+            <span>Dulce de Navidad · Día {recipe.day}</span>
           </div>
           <h3 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#26372E] leading-snug">
             {recipe.sweetName}
           </h3>
-          <div className="flex flex-wrap items-center gap-3 text-xs text-[#51392D] pt-0.5">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#51392D] pt-0.5">
             <span className="font-semibold text-[#702F3B]">{recipe.regionOrTradition}</span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1">
@@ -158,9 +158,9 @@ export const ChristmasRecipeCard: React.FC<ChristmasRecipeCardProps> = ({
         <button
           type="button"
           onClick={handleDownloadRecipeCard}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#702F3B] text-[#F2E6CE] text-xs font-medium hover:bg-[#58232d] transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
+          className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#702F3B] text-[#F2E6CE] text-xs font-medium hover:bg-[#58232d] transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
         >
-          <Printer className="w-4 h-4 text-[#FFD89A]" />
+          <Printer className="w-4 h-4 text-[#FFD89A] shrink-0" />
           <span>Descargar tarjeta de receta</span>
         </button>
       </div>
@@ -175,16 +175,16 @@ export const ChristmasRecipeCard: React.FC<ChristmasRecipeCardProps> = ({
             referrerPolicy="no-referrer"
             className="w-full aspect-[3/2] object-cover hover:scale-[1.02] transition-transform duration-500"
           />
-          <figcaption className="px-3.5 py-2 bg-[#172538] text-[#FFD89A] text-[11px] font-serif-editorial italic text-center border-t border-[#C5A46D]/40">
+          <figcaption className="px-3.5 py-2 bg-[#172538] text-[#FFD89A] text-xs font-serif-editorial italic text-center border-t border-[#C5A46D]/40">
             Mesa navideña · Puerta {recipe.day}: {recipe.sweetName}
           </figcaption>
         </figure>
 
         <div className="lg:col-span-6 space-y-3">
-          <div className="rounded-lg bg-[#EFE2C6] border-l-4 border-[#702F3B] px-4 py-3.5 font-serif-book italic text-sm sm:text-base text-[#2c1e16] leading-relaxed">
+          <div className="rounded-lg bg-[#EFE2C6] border border-[#C5A46D] px-4 py-3.5 font-serif-book italic text-[15px] sm:text-base text-[#2c1e16] leading-relaxed">
             {recipe.culturalStory}
           </div>
-          <div className="rounded-lg bg-[#26372E] text-[#F2E6CE] px-4 py-3 flex items-start gap-3 text-xs sm:text-sm">
+          <div className="rounded-lg bg-[#26372E] text-[#F2E6CE] px-4 py-3.5 flex items-start gap-3 text-sm">
             <Sparkles className="w-4 h-4 text-[#FFD89A] shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               <strong className="text-[#FFD89A] font-serif-editorial text-base mr-1.5">

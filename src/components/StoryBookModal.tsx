@@ -95,35 +95,33 @@ export const StoryBookModal: React.FC<StoryBookModalProps> = ({
       aria-modal="true"
       aria-labelledby="storybook-page-title"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-[#0b121c]/85 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-5 bg-[#0b121c]/88 backdrop-blur-md overflow-y-auto"
     >
-      {/* Antique Illustrated Book Open Spread Container */}
+      {/* Antique Illustrated Book Open Spread Container (Full-Viewport Sheet on Mobile) */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl my-auto rounded-2xl border-4 border-[#C5A46D] bg-[#F2E6CE] text-[#2c1e16] shadow-[0_25px_90px_rgba(0,0,0,0.9)] overflow-hidden max-h-[92vh] flex flex-col"
+        className="relative w-full sm:max-w-4xl my-auto rounded-none sm:rounded-2xl border-0 sm:border-4 border-[#C5A46D] bg-[#F2E6CE] text-[#2c1e16] shadow-[0_25px_90px_rgba(0,0,0,0.9)] overflow-hidden h-[100dvh] sm:h-auto sm:max-h-[92vh] flex flex-col"
       >
         {/* Top Victorian Book Chapter Header */}
         <div
-          className={`flex items-center justify-between gap-4 px-5 sm:px-8 py-4 bg-gradient-to-r ${layoutTheme.headerBg} text-[#F2E6CE] border-b-2 border-[#C5A46D] shrink-0`}
+          className={`flex items-center justify-between gap-3 px-4 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r ${layoutTheme.headerBg} text-[#F2E6CE] border-b-2 border-[#C5A46D] shrink-0`}
         >
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#FFD89A] tracking-widest uppercase">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-[#FFD89A] tracking-wider sm:tracking-widest font-sans-ui">
               <span>
-                Capítulo {entry.day} de XXV ·{' '}
+                Día {entry.day} de 25 ·{' '}
                 {entry.day === 24
-                  ? '24 de Diciembre (Nochebuena)'
+                  ? 'Nochebuena'
                   : entry.day === 25
-                  ? '25 de Diciembre (Día de Navidad)'
-                  : `${entry.day} de Diciembre`}
+                  ? 'Día de Navidad'
+                  : `${entry.day} de diciembre`}
               </span>
-              <span aria-hidden="true">·</span>
-              <span>{entry.villageLocation.buildingName}</span>
-              <span aria-hidden="true">·</span>
-              <span>{layoutTheme.badgeText}</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
+              <span className="hidden sm:inline">{entry.villageLocation.buildingName}</span>
             </div>
             <h2
               id="storybook-page-title"
-              className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#F2E6CE] leading-tight mt-0.5"
+              className="font-serif-editorial text-xl sm:text-3xl font-bold text-[#F2E6CE] leading-tight mt-0.5"
             >
               {entry.storyTitle}
             </h2>
@@ -133,14 +131,14 @@ export const StoryBookModal: React.FC<StoryBookModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Cerrar libro y volver a la aldea"
-            className="p-2 rounded-lg border border-[#C5A46D]/50 text-[#F2E6CE] hover:bg-[#C5A46D] hover:text-[#172538] transition-colors cursor-pointer shrink-0"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border border-[#C5A46D]/60 text-[#F2E6CE] hover:bg-[#C5A46D] hover:text-[#172538] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Scrollable Parchment Book Interior */}
-        <div className="parchment-page p-5 sm:p-8 overflow-y-auto space-y-7">
+        <div className="parchment-page px-3.5 py-4 sm:p-8 overflow-y-auto space-y-5 sm:space-y-7 flex-1">
           {/* Top Section: Mr. Winterbourne Narrative Introduction & Daily Treasure Plate */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Narrator Mr. Winterbourne Box (7 cols) */}
@@ -226,19 +224,19 @@ export const StoryBookModal: React.FC<StoryBookModalProps> = ({
           )}
 
           {/* Main Story Narrative (250 to 450 words, formatted depending on editorial pageLayout) */}
-          <article className="rounded-xl border border-[#C5A46D] bg-[#FAF5E8] p-6 sm:p-8 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#C5A46D]/60 pb-2.5">
+          <article className="rounded-xl border border-[#C5A46D] bg-[#FAF5E8] p-4 sm:p-8 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C5A46D]/60 pb-2.5">
               <span className="text-xs uppercase tracking-widest font-bold text-[#702F3B] flex items-center gap-1.5">
                 <BookOpen className="w-4 h-4" />
                 <span>Historia principal</span>
               </span>
               <span className="text-xs font-serif-editorial italic text-[#51392D]">
-                Veinticinco Ventanas a la Navidad · Folio {entry.day}
+                Folio {entry.day} · {entry.villageLocation.buildingName}
               </span>
             </div>
 
             <div
-              className={`space-y-4 text-[#2c1e16] font-serif-book text-base sm:text-[17px] leading-[1.8] ${
+              className={`space-y-4 text-[#2c1e16] font-serif-book text-[16px] sm:text-[17px] leading-[1.82] ${
                 entry.pageLayout === 'antiquarian_folio'
                   ? 'md:columns-2 md:gap-8'
                   : 'max-w-3xl mx-auto'
@@ -356,33 +354,36 @@ export const StoryBookModal: React.FC<StoryBookModalProps> = ({
         </div>
 
         {/* Bottom Book Page Navigation Bar */}
-        <div className="flex items-center justify-between gap-4 px-5 sm:px-8 py-3.5 bg-[#172538] text-[#F2E6CE] border-t-2 border-[#C5A46D] shrink-0">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-8 py-3 bg-[#172538] text-[#F2E6CE] border-t-2 border-[#C5A46D] shrink-0 font-sans-ui">
           <button
             type="button"
             onClick={onPrev}
             disabled={!canGoPrev}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#F2E6CE] hover:text-[#FFD89A] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] px-2 sm:px-3 inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#F2E6CE] hover:text-[#FFD89A] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <ChevronLeft className="w-4 h-4" />
-            <span>Página anterior</span>
+            <ChevronLeft className="w-4 h-4 shrink-0" />
+            <span className="sm:hidden">Anterior</span>
+            <span className="hidden sm:inline">Página anterior</span>
           </button>
 
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg border border-[#C5A46D] text-xs sm:text-sm font-medium text-[#FFD89A] hover:bg-[#C5A46D] hover:text-[#172538] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] px-4 py-2 rounded-lg border border-[#C5A46D] text-xs sm:text-sm font-medium text-[#FFD89A] hover:bg-[#C5A46D] hover:text-[#172538] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            Volver a la aldea
+            <span className="sm:hidden">Volver</span>
+            <span className="hidden sm:inline">Volver a la aldea</span>
           </button>
 
           <button
             type="button"
             onClick={onNext}
             disabled={!canGoNext}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#F2E6CE] hover:text-[#FFD89A] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] px-2 sm:px-3 inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#F2E6CE] hover:text-[#FFD89A] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <span>Página siguiente</span>
-            <ChevronRight className="w-4 h-4" />
+            <span className="sm:hidden">Siguiente</span>
+            <span className="hidden sm:inline">Página siguiente</span>
+            <ChevronRight className="w-4 h-4 shrink-0" />
           </button>
         </div>
       </div>
