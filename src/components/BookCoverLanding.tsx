@@ -96,9 +96,7 @@ export const BookCoverLanding: React.FC<BookCoverLandingProps> = ({
               style={{ textWrap: 'balance' }}
               className="font-serif-editorial text-4xl sm:text-6xl lg:text-7xl font-semibold text-[#F2E6CE] tracking-tight leading-[1.08] drop-shadow"
             >
-              {isArgentina
-                ? '25 ventanas a la Navidad Argentina'
-                : 'Veinticinco Ventanas a la Navidad'}
+              Veinticinco Ventanas a la Navidad
             </h1>
             <p className="font-serif-editorial italic text-xl sm:text-2xl text-[#FFD89A]">
               {isArgentina

@@ -60,9 +60,7 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
       year: 'numeric'
     });
 
-    const bookTitle = isArgentina
-      ? '25 ventanas a la Navidad Argentina'
-      : 'Veinticinco Ventanas a la Navidad';
+    const bookTitle = 'Veinticinco Ventanas a la Navidad';
     const bookSub = isArgentina
       ? 'Historias, tradiciones, melodías y sabores de una Navidad de verano.'
       : '25 historias y tradiciones de Navidad en la aldea de invierno.';

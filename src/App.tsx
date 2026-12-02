@@ -238,11 +238,7 @@ export default function App() {
     if (status === 'locked') {
       soundEngine.playChime(220, 0.35);
       setLockedMessage(
-        `La ventana del día ${entry.day} (${entry.villageLocation.buildingName} · ${entry.villageLocation.provinceOrRegion}) permanece cerrada hasta el ${entry.day} de diciembre a las 00:00 hs de Argentina.${
-          IS_DEMO_AVAILABLE
-            ? ' En el entorno de pruebas de AI Studio podés activar «Modo demo» para abrir las 25 ventanas.'
-            : ''
-        }`
+        `La ventana del día ${entry.day} (${entry.villageLocation.buildingName} · ${entry.villageLocation.provinceOrRegion}) permanece cerrada hasta el ${entry.day} de diciembre a las 00:00 hs de Argentina.`
       );
       return;
     }
@@ -310,9 +306,7 @@ export default function App() {
                 onClick={() => setActiveView('village_map')}
                 className="font-serif-editorial text-base sm:text-xl md:text-2xl font-bold tracking-wide text-[#F2E6CE] hover:text-[#FFD89A] transition-colors truncate min-w-0 cursor-pointer text-left"
               >
-                {isArgentina
-                  ? '25 ventanas a la Navidad Argentina'
-                  : 'Veinticinco Ventanas a la Navidad'}
+                Veinticinco Ventanas a la Navidad
               </button>
 
               {/* Zone 2: Edition Switcher Pill + Navigation Links */}
@@ -458,9 +452,7 @@ export default function App() {
                     style={{ textWrap: 'balance' }}
                     className="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#F2E6CE] leading-tight"
                   >
-                    {isArgentina
-                      ? '25 ventanas a la Navidad Argentina'
-                      : 'Veinticinco Ventanas a la Navidad'}
+                    Veinticinco Ventanas a la Navidad
                   </h1>
                   <p className="font-serif-editorial italic text-lg sm:text-2xl text-[#FFD89A]">
                     {isArgentina
@@ -841,9 +833,7 @@ export default function App() {
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#F2E6CE]/75">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                 <span className="font-serif-editorial text-lg font-bold text-[#FFD89A]">
-                  {isArgentina
-                    ? '25 ventanas a la Navidad Argentina'
-                    : 'Veinticinco Ventanas a la Navidad'}
+                  Veinticinco Ventanas a la Navidad
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>Rincón Zen – Spa para el alma</span>

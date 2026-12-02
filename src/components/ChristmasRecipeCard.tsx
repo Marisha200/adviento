@@ -116,7 +116,7 @@ export const ChristmasRecipeCard: React.FC<ChristmasRecipeCardProps> = ({
     <strong>Secreto de la cocina de Don Julián:</strong> ${recipe.bakerSecret}
   </div>
   <div class="footer">
-    25 ventanas a la Navidad Argentina · Rincón Zen – Spa para el alma (www.rinconzen.com.ar)
+    Veinticinco Ventanas a la Navidad · Rincón Zen – Spa para el alma (www.rinconzen.com.ar)
   </div>
 </body>
 </html>`;

@@ -25,7 +25,7 @@ function checkIsAiStudioDevEnvironment(): boolean {
   );
 }
 
-export const IS_DEMO_AVAILABLE = import.meta.env.DEV && checkIsAiStudioDevEnvironment();
+export const IS_DEMO_AVAILABLE = false;
 
 export interface ArgentinaDateInfo {
   year: number;
