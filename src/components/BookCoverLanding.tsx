@@ -42,10 +42,10 @@ export const BookCoverLanding: React.FC<BookCoverLandingProps> = ({
               style={{ textWrap: 'balance' }}
               className="font-serif-editorial text-4xl sm:text-6xl lg:text-7xl font-semibold text-[#F2E6CE] tracking-tight leading-[1.06] drop-shadow"
             >
-              Érase una vez la Navidad
+              Veinticinco Ventanas a la Navidad
             </h1>
             <p className="font-serif-editorial italic text-xl sm:text-2xl text-[#FFD89A]">
-              24 historias, tradiciones y pequeños tesoros de otros tiempos.
+              25 historias y tradiciones de Navidad
             </p>
           </div>
 

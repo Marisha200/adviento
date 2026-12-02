@@ -136,7 +136,7 @@ export default function App() {
       setLockedMessage(
         `La ventana del día ${entry.day} (${entry.villageLocation.buildingName}) permanece cerrada hasta el ${entry.day} de diciembre a las 00:00 hs de Argentina.${
           IS_DEMO_AVAILABLE
-            ? ' En modo desarrollo podés activar «Modo demostración» para abrir las 25 puertas.'
+            ? ' En el entorno de pruebas de AI Studio podés activar «Modo demo» para abrir las 25 puertas.'
             : ''
         }`
       );
@@ -198,7 +198,7 @@ export default function App() {
             onClick={() => setActiveView('village_map')}
             className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-wide text-[#F2E6CE] hover:text-[#FFD89A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Érase una vez la Navidad
+            Veinticinco Ventanas a la Navidad
           </button>
 
           {/* Zone 2: 4 Concise Single-Line Navigation Links */}
@@ -231,7 +231,7 @@ export default function App() {
                 activeView === 'wooden_cabinet' ? 'text-[#FFD89A] font-semibold underline' : ''
               }`}
             >
-              Mi Gabinete ({collectedTreasures.length}/{totalDoors})
+              Armario de Navidad ({collectedTreasures.length}/{totalDoors})
             </button>
             <button
               type="button"
@@ -298,10 +298,10 @@ export default function App() {
                 style={{ textWrap: 'balance' }}
                 className="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#F2E6CE] leading-tight"
               >
-                Érase una vez la Navidad
+                Veinticinco Ventanas a la Navidad
               </h1>
               <p className="font-serif-editorial italic text-xl sm:text-2xl text-[#FFD89A]">
-                24 historias, tradiciones y pequeños tesoros de otros tiempos.
+                25 historias y tradiciones de Navidad
               </p>
             </div>
 
@@ -318,7 +318,7 @@ export default function App() {
                   El señor Arthur Winterbourne
                 </span>
                 <p className="font-serif-book italic text-[#F2E6CE]/90 leading-snug">
-                  «Cada medianoche una nueva ventana se ilumina en nuestra aldea. Guardá cada tesoro en tu gabinete para completar nuestro libro.»
+                  «Cada medianoche una nueva ventana se ilumina en nuestra aldea. Guardá cada tesoro en tu Armario de Navidad para completar nuestro libro.»
                 </p>
               </div>
             </div>
@@ -397,7 +397,7 @@ export default function App() {
                   }`}
                 >
                   <Archive className="w-3.5 h-3.5" />
-                  <span>Gabinete</span>
+                  <span>Armario</span>
                 </button>
               </div>
 
@@ -466,7 +466,7 @@ export default function App() {
                   }}
                   className="px-3 py-1 rounded bg-[#C5A46D] text-[#172538] font-medium hover:bg-[#FFD89A] transition-colors cursor-pointer"
                 >
-                  Iluminar las {totalDoors} puertas y completar gabinete
+                  Iluminar las {totalDoors} puertas y completar Armario
                 </button>
 
                 {(discoveredDays.length > 0 || collectedTreasures.length > 0) && (
@@ -545,7 +545,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#F2E6CE]/75">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span className="font-serif-editorial text-lg font-bold text-[#FFD89A]">
-              Érase una vez la Navidad
+              Veinticinco Ventanas a la Navidad
             </span>
             <span aria-hidden="true">·</span>
             <span>Rincón Zen – Spa para el alma</span>

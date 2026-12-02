@@ -3,12 +3,29 @@ export const ADVENT_YEAR = 2026;
 export const ADVENT_MONTH = 12; // December (1-indexed)
 
 /**
- * Configuracion de modo de demostracion:
- * Se habilita unicamente en entorno de desarrollo o cuando VITE_ENABLE_DEMO_MODE === 'true'.
- * En produccion estatica se puede desactivar cambiando ALLOW_DEMO_IN_BUILD a false o mediante variable de entorno.
+ * Configuración de modo de demostración:
+ * Se habilita ÚNICAMENTE en modo desarrollo local dentro de Google AI Studio (import.meta.env.DEV).
+ * Al compilar para producción / GitHub (vite build), import.meta.env.DEV es false, por lo que
+ * el Modo Demo queda completamente oculto y las puertas se habilitan día a día según la fecha de Argentina.
  */
-export const IS_DEMO_AVAILABLE =
-  import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_MODE !== 'false';
+function checkIsAiStudioDevEnvironment(): boolean {
+  if (!import.meta.env.DEV) return false;
+  if (typeof window === 'undefined') return false;
+  const hostname = window.location.hostname.toLowerCase();
+  const referrer = (document.referrer || '').toLowerCase();
+  const ancestorOrigins = Array.from(window.location.ancestorOrigins || []).map((o) =>
+    o.toLowerCase()
+  );
+
+  return (
+    hostname.includes('aistudio.google.com') ||
+    (hostname.endsWith('.run.app') && hostname.startsWith('ais-dev-')) ||
+    referrer.includes('aistudio.google.com') ||
+    ancestorOrigins.some((origin) => origin.includes('aistudio.google.com'))
+  );
+}
+
+export const IS_DEMO_AVAILABLE = import.meta.env.DEV && checkIsAiStudioDevEnvironment();
 
 export interface ArgentinaDateInfo {
   year: number;

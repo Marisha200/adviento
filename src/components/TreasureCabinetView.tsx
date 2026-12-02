@@ -39,7 +39,7 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
 <html lang="es-AR">
 <head>
 <meta charset="utf-8"/>
-<title>Érase una vez la Navidad · Edición Imprimible · Rincón Zen</title>
+<title>Veinticinco Ventanas a la Navidad · Edición Imprimible · Rincón Zen</title>
 <style>
   @page { margin: 22mm; }
   body {
@@ -103,8 +103,8 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
 <body>
   <div class="cover">
     <div class="author">Rincón Zen – Spa para el alma · Edición Especial: Espacios Liminales</div>
-    <h1>Érase una vez la Navidad</h1>
-    <div class="sub">25 historias, tradiciones y pequeños tesoros de otros tiempos (Del 1 de diciembre al Día de Navidad)</div>
+    <h1>Veinticinco Ventanas a la Navidad</h1>
+    <div class="sub">25 historias y tradiciones de Navidad</div>
     <p>Crónica narrada por el señor Arthur Winterbourne · Impreso el ${dateStr}</p>
   </div>
   ${days
@@ -145,7 +145,7 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'Erase-una-vez-la-Navidad-Libro-Completo-Rincon-Zen.html';
+    link.download = 'Veinticinco-Ventanas-a-la-Navidad-Libro-Completo-Rincon-Zen.html';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -244,7 +244,7 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
     );
   }
 
-  // WOODEN CABINET OF 24 COMPARTMENTS ("Mi gabinete de Navidad")
+  // WOODEN CABINET OF 25 COMPARTMENTS ("Armario de Navidad")
   return (
     <div className="space-y-6">
       {/* Cabinet Header & Printable Book Banner */}
@@ -256,10 +256,10 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
               <span>Colección de antigüedades de la aldea</span>
             </div>
             <h2 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#F2E6CE]">
-              Mi gabinete de Navidad
+              Armario de Navidad
             </h2>
             <p className="text-sm text-[#F2E6CE]/80 max-w-2xl">
-              En este antiguo mueble de roble y nogal se guardan los {totalCount} tesoros descubiertos junto al señor Winterbourne (desde el 1 de diciembre hasta la Nochebuena y el Día de Navidad). Hacé clic en cualquier compartimento descubierto para volver a consultar su historia.
+              En este antiguo armario de roble y nogal se guardan los {totalCount} tesoros descubiertos junto al señor Winterbourne (desde el 1 de diciembre hasta la Nochebuena y el Día de Navidad). Hacé clic en cualquier compartimento descubierto para volver a consultar su historia.
             </p>
           </div>
 
@@ -274,7 +274,7 @@ export const TreasureCabinetView: React.FC<TreasureCabinetViewProps> = ({
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#C5A46D] via-[#FFD89A] to-[#C5A46D] text-[#172538] font-serif-editorial font-bold text-base shadow-[0_0_25px_rgba(255,216,154,0.4)] hover:scale-[1.02] transition-transform cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
-                <span>Descargar libro imprimible «Érase una vez la Navidad»</span>
+                <span>Descargar libro imprimible «Veinticinco Ventanas a la Navidad»</span>
               </button>
             ) : (
               <span className="text-xs text-[#F2E6CE]/70 italic">

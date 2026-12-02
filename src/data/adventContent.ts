@@ -501,7 +501,7 @@ export const ADVENT_DAYS: AdventDayEntry[] = [
     ],
     interactiveType: 'contemplative_seal',
     contemplativeInvitation:
-      'Estampá el sello de lacre dorado sobre esta página del manuscrito para conservar el lirio blanco en tu gabinete y reflexionar sobre qué rincón de tu casa o de tu día querés preparar con serenidad.',
+      'Estampá el sello de lacre dorado sobre esta página del manuscrito para conservar el lirio blanco en tu Armario de Navidad y reflexionar sobre qué rincón de tu casa o de tu día querés preparar con serenidad.',
     references: [
       {
         category: 'Tradición religiosa',
@@ -1320,7 +1320,7 @@ export const ADVENT_DAYS: AdventDayEntry[] = [
       'Tras el recogimiento íntimo de la Nochebuena, el amanecer del 25 de diciembre despliega la plenitud luminosa del Día de Navidad. Si la medianoche del día 24 pertenece al susurro de la cuna y al asombro de los pastores en la penumbra del campo, la mañana del 25 de diciembre fue concebida desde los primeros siglos como la fiesta del día pleno, en la que el misterio escondido en Belén se abre como un regalo para toda la humanidad.',
       'En la tradición litúrgica antigua —fijada en Roma ya en el siglo VI por Gregorio Magno—, la Navidad era la única festividad del año que contaba con tres celebraciones sucesivas que acompañaban el ascenso real de la luz física: la de la medianoche (In nocte, con el relato de Lucas sobre el pesebre), la de la aurora (In aurora, cuando las primeras luces teñían el horizonte) y la del pleno día del 25 de diciembre (In die). En esta última, ya con el sol alto en el cielo, no se leía una crónica histórica, sino el majestuoso Prólogo del Evangelio de Juan (1, 1–14): «En el principio existía la Palabra... En ella estaba la vida, y la vida era la luz de los hombres. La luz brilla en las tinieblas, y las tinieblas no la vencieron».',
       'En la cultura europea y victoriana —tal como la inmortalizó Charles Dickens en el festivo capítulo final de Cuento de Navidad, cuando Ebenezer Scrooge abre de par en par su ventana en la mañana radiante del 25 de diciembre al escuchar las campanas de la iglesia—, el Día de Navidad es el tiempo de las puertas abiertas, del saludo en las calles, del banquete compartido al mediodía y de la reconciliación.',
-      'Históricamente, además, el 25 de diciembre no marcaba el final de la celebración, sino el primer día de los tradicionales «Doce Días de Navidad» (Christmastide) que se extendían hasta el 6 de enero, fiesta de la Epifanía. Que la campana dorada de esta vigesimoquinta puerta quede resonando en tu gabinete como emblema de gratitud, hospitalidad y paz duradera para cada día del nuevo año.'
+      'Históricamente, además, el 25 de diciembre no marcaba el final de la celebración, sino el primer día de los tradicionales «Doce Días de Navidad» (Christmastide) que se extendían hasta el 6 de enero, fiesta de la Epifanía. Que la campana dorada de esta vigesimoquinta puerta quede resonando en tu Armario de Navidad como emblema de gratitud, hospitalidad y paz duradera para cada día del nuevo año.'
     ],
     symbolMeaning:
       'La campana de oro del 25 de diciembre simboliza la alegría pública del Día de Navidad, la buena noticia que sale del hogar hacia la comunidad y el triunfo de la luz y la fraternidad.',
@@ -1338,7 +1338,7 @@ export const ADVENT_DAYS: AdventDayEntry[] = [
     ],
     interactiveType: 'final_village_nativity_light',
     contemplativeInvitation:
-      'Hacé repicar las campanas doradas del 25 de diciembre para iluminar el cielo de toda la aldea y guardá este vigesimoquinto tesoro en tu gabinete para descargar la edición completa e imprimible del libro «Érase una vez la Navidad».',
+      'Hacé repicar las campanas doradas del 25 de diciembre para iluminar el cielo de toda la aldea y guardá este vigesimoquinto tesoro en tu Armario de Navidad para descargar la edición completa e imprimible del libro «Veinticinco Ventanas a la Navidad».',
     references: [
       {
         category: 'Relato bíblico',

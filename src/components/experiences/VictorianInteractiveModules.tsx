@@ -1124,7 +1124,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
         </h4>
         <p className="text-sm text-[#F2E6CE]/90 max-w-xl mx-auto leading-relaxed">
           {isChristmasDay
-            ? 'Con esta vigesimoquinta puerta del 25 de diciembre culmina nuestro recorrido por la aldea de Winterbourne. Al guardar este tesoro en «Mi gabinete de Navidad» podés descargar la edición completa e imprimible del libro «Érase una vez la Navidad».'
+            ? 'Con esta vigesimoquinta puerta del 25 de diciembre culmina nuestro recorrido por la aldea de Winterbourne. Al guardar este tesoro en tu «Armario de Navidad» podés descargar la edición completa e imprimible del libro «Veinticinco Ventanas a la Navidad».'
             : 'En esta noche santa del 24 de diciembre los faroles de la aldea permanecen encendidos aguardando el toque de medianoche de la Misa del Gallo, preparando el corazón para el amanecer del Día de Navidad (Puerta 25).'}
         </p>
         <button

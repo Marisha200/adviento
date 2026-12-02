@@ -1,6 +1,7 @@
 export interface ChristmasSweetRecipe {
   day: number;
   sweetName: string;
+  imageUrl: string;
   regionOrTradition: string;
   difficultyAndTime: string;
   yieldAmount: string;
@@ -10,7 +11,37 @@ export interface ChristmasSweetRecipe {
   bakerSecret: string;
 }
 
-export const CHRISTMAS_RECIPES: Record<number, ChristmasSweetRecipe> = {
+export const RECIPE_IMAGES_BY_DAY: Record<number, string> = {
+  1: '/assets/aistudio/puerta1_8f9d3638.jpg',
+  2: '/assets/aistudio/puerta2_a3218e9a.jpg',
+  3: '/assets/aistudio/puerta3_8c3b24e1.jpg',
+  4: '/assets/aistudio/puerta4_c88fb05c.jpg',
+  5: '/assets/aistudio/puerta5_c323acc2.jpg',
+  6: '/assets/aistudio/puerta6_54926b15.jpg',
+  7: '/assets/aistudio/puerta7_3b1986f1.jpg',
+  8: '/assets/aistudio/puerta8_ea87259b.jpg',
+  9: '/assets/aistudio/puerta9_1c598eec.jpg',
+  10: '/assets/aistudio/puerta10_3144d8e1.jpg',
+  11: '/assets/aistudio/puerta11_553861f6.jpg',
+  12: '/assets/aistudio/puerta12_0591729a.jpg',
+  13: '/assets/aistudio/puerta13_d66c737b.jpg',
+  14: '/assets/aistudio/puerta14_68af0150.jpg',
+  15: '/assets/aistudio/puerta15_2b4308c6.jpg',
+  16: '/assets/aistudio/puerta16_f6adf623.jpg',
+  17: '/assets/aistudio/puerta17_4c07c49c.jpg',
+  18: '/assets/aistudio/puerta18_a2b9d0cb.jpg',
+  19: '/assets/aistudio/puerta19_3d82e145.jpg',
+  20: '/assets/aistudio/puerta20_8b7c20bb.jpg',
+  21: '/assets/aistudio/puerta21_fff57407.jpg',
+  22: '/assets/aistudio/puerta22_3dfc6065.jpg',
+  23: '/assets/aistudio/puerta23_2724c0ce.jpg',
+  24: '/assets/aistudio/puerta24_3bf76772.jpg',
+  25: '/assets/aistudio/puerta25_eb23df56.jpg'
+};
+
+type ChristmasSweetRecipeBase = Omit<ChristmasSweetRecipe, 'imageUrl'>;
+
+export const CHRISTMAS_RECIPES: Record<number, ChristmasSweetRecipeBase> = {
   1: {
     day: 1,
     sweetName: 'Coronas de Manteca y Vainilla para el Té de Adviento',
@@ -619,5 +650,9 @@ export const CHRISTMAS_RECIPES: Record<number, ChristmasSweetRecipe> = {
 };
 
 export function getChristmasSweetRecipe(day: number): ChristmasSweetRecipe {
-  return CHRISTMAS_RECIPES[day] || CHRISTMAS_RECIPES[24];
+  const base = CHRISTMAS_RECIPES[day] || CHRISTMAS_RECIPES[24];
+  return {
+    ...base,
+    imageUrl: RECIPE_IMAGES_BY_DAY[base.day] || RECIPE_IMAGES_BY_DAY[24]
+  };
 }

@@ -109,7 +109,7 @@ export const ChristmasRecipeCard: React.FC<ChristmasRecipeCardProps> = ({
     <strong>Secreto de la panadería de Winterbourne:</strong> ${recipe.bakerSecret}
   </div>
   <div class="footer">
-    Érase una vez la Navidad · Rincón Zen – Spa para el alma (www.rinconzen.com.ar)
+    Veinticinco Ventanas a la Navidad · Rincón Zen – Spa para el alma (www.rinconzen.com.ar)
   </div>
 </body>
 </html>`;
@@ -165,9 +165,35 @@ export const ChristmasRecipeCard: React.FC<ChristmasRecipeCardProps> = ({
         </button>
       </div>
 
-      {/* Cultural & Historical Story of the Christmas Sweet */}
-      <div className="rounded-lg bg-[#EFE2C6] border-l-4 border-[#702F3B] px-4 py-3 font-serif-book italic text-sm sm:text-base text-[#2c1e16] leading-relaxed">
-        {recipe.culturalStory}
+      {/* Custom Victorian Recipe Photography & Cultural Story */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <figure className="lg:col-span-6 rounded-xl overflow-hidden border-2 border-[#C5A46D] bg-[#172538] shadow-md">
+          <img
+            src={recipe.imageUrl}
+            alt={`Ilustración de la receta del día ${recipe.day}: ${recipe.sweetName}`}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            className="w-full aspect-[3/2] object-cover hover:scale-[1.02] transition-transform duration-500"
+          />
+          <figcaption className="px-3.5 py-2 bg-[#172538] text-[#FFD89A] text-[11px] font-serif-editorial italic text-center border-t border-[#C5A46D]/40">
+            Mesa navideña · Puerta {recipe.day}: {recipe.sweetName}
+          </figcaption>
+        </figure>
+
+        <div className="lg:col-span-6 space-y-3">
+          <div className="rounded-lg bg-[#EFE2C6] border-l-4 border-[#702F3B] px-4 py-3.5 font-serif-book italic text-sm sm:text-base text-[#2c1e16] leading-relaxed">
+            {recipe.culturalStory}
+          </div>
+          <div className="rounded-lg bg-[#26372E] text-[#F2E6CE] px-4 py-3 flex items-start gap-3 text-xs sm:text-sm">
+            <Sparkles className="w-4 h-4 text-[#FFD89A] shrink-0 mt-0.5" />
+            <p className="leading-relaxed">
+              <strong className="text-[#FFD89A] font-serif-editorial text-base mr-1.5">
+                Secreto de la panadería:
+              </strong>
+              {recipe.bakerSecret}
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Two-Column Ingredients & Step-by-Step Instructions */}
@@ -200,17 +226,6 @@ export const ChristmasRecipeCard: React.FC<ChristmasRecipeCardProps> = ({
             ))}
           </ol>
         </div>
-      </div>
-
-      {/* Winterbourne's Bakery Secret Note */}
-      <div className="rounded-lg bg-[#26372E] text-[#F2E6CE] px-4 py-3 flex items-start gap-3 text-xs sm:text-sm">
-        <Sparkles className="w-4 h-4 text-[#FFD89A] shrink-0 mt-0.5" />
-        <p className="leading-relaxed">
-          <strong className="text-[#FFD89A] font-serif-editorial text-base mr-1.5">
-            Secreto de la panadería de la aldea:
-          </strong>
-          {recipe.bakerSecret}
-        </p>
       </div>
     </section>
   );

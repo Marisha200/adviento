@@ -8,12 +8,11 @@ import {
   VolumeX,
   Disc3,
   Music,
-  Upload,
   Shuffle,
   Repeat,
   ChevronDown,
   ChevronUp,
-  Trash2,
+  Minimize2,
   Power
 } from 'lucide-react';
 
@@ -23,7 +22,6 @@ export interface JukeboxTrack {
   originalTitle: string;
   mood: string;
   src: string;
-  isCustomUpload?: boolean;
 }
 
 export const INITIAL_JUKEBOX_TRACKS: JukeboxTrack[] = [
@@ -105,7 +103,7 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
   isExpanded,
   onExpandedChange
 }) => {
-  const [tracks, setTracks] = useState<JukeboxTrack[]>(INITIAL_JUKEBOX_TRACKS);
+  const [tracks] = useState<JukeboxTrack[]>(INITIAL_JUKEBOX_TRACKS);
   const [currentTrackIndex, setCurrentTrackIndex] = useState<number>(0);
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [duration, setDuration] = useState<number>(0);
@@ -113,9 +111,16 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [isShuffle, setIsShuffle] = useState<boolean>(false);
   const [repeatOne, setRepeatOne] = useState<boolean>(false);
+  const [isUltraMinimized, setIsUltraMinimized] = useState<boolean>(true);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // If user opens Jukebox from top header bar, un-minimize automatically
+  useEffect(() => {
+    if (isExpanded) {
+      setIsUltraMinimized(false);
+    }
+  }, [isExpanded]);
 
   const currentTrack = tracks[currentTrackIndex] || tracks[0];
 
@@ -194,44 +199,6 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
     }
   };
 
-  const handleUploadFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-
-    const uploadedTracks: JukeboxTrack[] = Array.from(files).map((file, idx) => {
-      const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
-      const objectUrl = URL.createObjectURL(file);
-      return {
-        id: `custom-${Date.now()}-${idx}`,
-        title: cleanName,
-        originalTitle: 'Canción subida a la aldea',
-        mood: `Archivo de audio personal (${(file.size / (1024 * 1024)).toFixed(1)} MB)`,
-        src: objectUrl,
-        isCustomUpload: true
-      };
-    });
-
-    setTracks((prev) => {
-      const updated = [...prev, ...uploadedTracks];
-      setCurrentTrackIndex(prev.length); // Jump to first newly uploaded song
-      return updated;
-    });
-    onPlayingChange(true);
-    e.target.value = '';
-  };
-
-  const handleRemoveCustomTrack = (indexToRemove: number, e: React.MouseEvent) => {
-    e.stopPropagation();
-    const target = tracks[indexToRemove];
-    if (!target || !target.isCustomUpload) return;
-
-    URL.revokeObjectURL(target.src);
-    setTracks((prev) => prev.filter((_, i) => i !== indexToRemove));
-    if (currentTrackIndex >= indexToRemove && currentTrackIndex > 0) {
-      setCurrentTrackIndex((prev) => prev - 1);
-    }
-  };
-
   return (
     <>
       {/* Hidden Native HTML5 Audio Element */}
@@ -250,16 +217,6 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
           }
         }}
         onEnded={handleTrackEnded}
-      />
-
-      {/* Hidden File Input for Adding Custom Songs */}
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="audio/*"
-        multiple
-        onChange={handleUploadFiles}
-        className="hidden"
       />
 
       {/* Floating Victorian Gramophone & Jukebox Dock (Bottom Right) */}
@@ -307,10 +264,24 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
                 <button
                   type="button"
                   onClick={() => onExpandedChange(false)}
-                  aria-label="Minimizar Jukebox"
+                  title="Ver barra compacta"
+                  aria-label="Ver barra compacta"
                   className="p-1.5 rounded-lg border border-[#C5A46D]/40 text-[#F2E6CE] hover:bg-[#C5A46D] hover:text-[#172538] transition-colors cursor-pointer"
                 >
                   <ChevronDown className="w-4 h-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    onExpandedChange(false);
+                    setIsUltraMinimized(true);
+                  }}
+                  title="Minimizar al máximo"
+                  aria-label="Minimizar Jukebox al máximo"
+                  className="p-1.5 rounded-lg border border-[#C5A46D]/40 text-[#FFD89A] hover:bg-[#FFD89A] hover:text-[#172538] transition-colors cursor-pointer"
+                >
+                  <Minimize2 className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -447,20 +418,12 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
               </div>
             </div>
 
-            {/* Jukebox Playlist & Upload Button */}
+            {/* Jukebox Playlist */}
             <div className="p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] uppercase tracking-widest text-[#FFD89A] font-semibold">
                   Repertorio de Villancicos (Seleccioná una pista)
                 </span>
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#26372E] border border-[#C5A46D] text-[#FFD89A] text-xs font-medium hover:bg-[#C5A46D] hover:text-[#172538] transition-colors cursor-pointer"
-                >
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>Subir canción</span>
-                </button>
               </div>
 
               <div className="max-h-52 overflow-y-auto space-y-1.5 pr-1">
@@ -510,16 +473,6 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
                             Sonando
                           </span>
                         )}
-                        {track.isCustomUpload && (
-                          <button
-                            type="button"
-                            onClick={(e) => handleRemoveCustomTrack(idx, e)}
-                            title="Quitar canción subida"
-                            className="p-1 rounded text-[#F2E6CE]/60 hover:text-red-300 cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        )}
                       </div>
                     </div>
                   );
@@ -529,66 +482,116 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
           </div>
         )}
 
-        {/* Compact Floating Jukebox Pill / Bar */}
-        <div className="pointer-events-auto inline-flex items-center gap-2 rounded-2xl border-2 border-[#C5A46D] bg-[#172538]/95 backdrop-blur-md px-3.5 py-2.5 shadow-[0_12px_35px_rgba(0,0,0,0.85)]">
-          {/* Play / Pause Quick Toggle */}
+        {/* Ultra-Minimized Floating Orb vs. Compact Floating Jukebox Bar */}
+        {!isExpanded && isUltraMinimized ? (
           <button
             type="button"
-            onClick={handleTogglePlay}
-            aria-label={isPlaying ? 'Desactivar música' : 'Activar música'}
-            className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+            onClick={() => {
+              setIsUltraMinimized(false);
+              onExpandedChange(true);
+            }}
+            title={
               isPlaying
-                ? 'bg-[#FFD89A] text-[#172538] shadow-[0_0_16px_rgba(255,216,154,0.6)]'
-                : 'bg-[#26372E] text-[#FFD89A] border border-[#C5A46D]/60 hover:bg-[#C5A46D] hover:text-[#172538]'
+                ? `Jukebox sonando: ${currentTrack?.title} (Clic para abrir)`
+                : 'Abrir Jukebox musical de la aldea'
+            }
+            aria-label={
+              isPlaying
+                ? `Jukebox sonando: ${currentTrack?.title}. Abrir reproductor`
+                : 'Abrir Jukebox musical de la aldea'
+            }
+            className={`pointer-events-auto relative w-12 h-12 rounded-full border-2 flex items-center justify-center transition-all duration-300 hover:scale-110 cursor-pointer shadow-[0_10px_28px_rgba(0,0,0,0.85)] ${
+              isPlaying
+                ? 'bg-gradient-to-br from-[#702F3B] via-[#51392D] to-[#26372E] border-[#FFD89A] text-[#FFD89A] candle-glow'
+                : 'bg-[#172538]/95 border-[#C5A46D]/80 text-[#C5A46D] hover:border-[#FFD89A] hover:text-[#FFD89A]'
             }`}
           >
-            {isPlaying ? (
-              <Pause className="w-4 h-4 fill-current" />
-            ) : (
-              <Play className="w-4 h-4 fill-current ml-0.5" />
+            <Disc3
+              className={`w-6 h-6 ${isPlaying ? 'animate-spin' : ''}`}
+              style={isPlaying ? { animationDuration: '5s' } : undefined}
+            />
+            {isPlaying && (
+              <span
+                aria-hidden="true"
+                className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#FFD89A] border-2 border-[#172538]"
+              />
             )}
           </button>
+        ) : (
+          <div className="pointer-events-auto inline-flex items-center gap-2 rounded-2xl border-2 border-[#C5A46D] bg-[#172538]/95 backdrop-blur-md px-3 py-2 shadow-[0_12px_35px_rgba(0,0,0,0.85)]">
+            {/* Play / Pause Quick Toggle */}
+            <button
+              type="button"
+              onClick={handleTogglePlay}
+              aria-label={isPlaying ? 'Desactivar música' : 'Activar música'}
+              className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+                isPlaying
+                  ? 'bg-[#FFD89A] text-[#172538] shadow-[0_0_16px_rgba(255,216,154,0.6)]'
+                  : 'bg-[#26372E] text-[#FFD89A] border border-[#C5A46D]/60 hover:bg-[#C5A46D] hover:text-[#172538]'
+              }`}
+            >
+              {isPlaying ? (
+                <Pause className="w-3.5 h-3.5 fill-current" />
+              ) : (
+                <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+              )}
+            </button>
 
-          {/* Track Info & Open Jukebox Drawer Trigger */}
-          <button
-            type="button"
-            onClick={() => onExpandedChange(!isExpanded)}
-            className="text-left min-w-0 max-w-[190px] sm:max-w-[230px] pr-1 cursor-pointer group"
-          >
-            <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#FFD89A]">
-              <Music className="w-3 h-3 shrink-0" />
-              <span>{isPlaying ? 'Jukebox activo' : 'Jukebox musical (Apagado)'}</span>
-            </span>
-            <p className="font-serif-editorial text-sm font-bold text-[#F2E6CE] group-hover:text-[#FFD89A] truncate">
-              {currentTrack?.title}
-            </p>
-          </button>
+            {/* Track Info & Open Jukebox Drawer Trigger */}
+            <button
+              type="button"
+              onClick={() => onExpandedChange(!isExpanded)}
+              className="text-left min-w-0 max-w-[165px] sm:max-w-[210px] pr-1 cursor-pointer group"
+            >
+              <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#FFD89A]">
+                <Music className="w-3 h-3 shrink-0" />
+                <span>{isPlaying ? 'Jukebox activo' : 'Jukebox apagado'}</span>
+              </span>
+              <p className="font-serif-editorial text-sm font-bold text-[#F2E6CE] group-hover:text-[#FFD89A] truncate">
+                {currentTrack?.title}
+              </p>
+            </button>
 
-          {/* Next Track Quick Button */}
-          <button
-            type="button"
-            onClick={handleNextTrack}
-            title="Siguiente canción del Jukebox"
-            className="p-1.5 rounded-lg text-[#C5A46D] hover:text-[#FFD89A] hover:bg-[#101824] transition-colors cursor-pointer shrink-0"
-          >
-            <SkipForward className="w-4 h-4" />
-          </button>
+            {/* Next Track Quick Button */}
+            <button
+              type="button"
+              onClick={handleNextTrack}
+              title="Siguiente canción del Jukebox"
+              className="p-1.5 rounded-lg text-[#C5A46D] hover:text-[#FFD89A] hover:bg-[#101824] transition-colors cursor-pointer shrink-0"
+            >
+              <SkipForward className="w-4 h-4" />
+            </button>
 
-          {/* Expand / Collapse Drawer Button */}
-          <button
-            type="button"
-            onClick={() => onExpandedChange(!isExpanded)}
-            title={isExpanded ? 'Ocultar lista de canciones' : 'Abrir Jukebox y subir canciones'}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#702F3B] border border-[#C5A46D]/60 text-xs font-medium text-[#FFD89A] hover:bg-[#8a3a49] transition-colors cursor-pointer shrink-0"
-          >
-            <span>Jukebox</span>
-            {isExpanded ? (
-              <ChevronDown className="w-3.5 h-3.5" />
-            ) : (
-              <ChevronUp className="w-3.5 h-3.5" />
-            )}
-          </button>
-        </div>
+            {/* Expand / Collapse Drawer Button */}
+            <button
+              type="button"
+              onClick={() => onExpandedChange(!isExpanded)}
+              title={isExpanded ? 'Ocultar lista de canciones' : 'Abrir Jukebox de la aldea'}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#702F3B] border border-[#C5A46D]/60 text-xs font-medium text-[#FFD89A] hover:bg-[#8a3a49] transition-colors cursor-pointer shrink-0"
+            >
+              <span>Jukebox</span>
+              {isExpanded ? (
+                <ChevronDown className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronUp className="w-3.5 h-3.5" />
+              )}
+            </button>
+
+            {/* Ultra-Minimize to Floating Icon Button */}
+            <button
+              type="button"
+              onClick={() => {
+                onExpandedChange(false);
+                setIsUltraMinimized(true);
+              }}
+              title="Minimizar al máximo"
+              aria-label="Minimizar reproductor al máximo"
+              className="p-1.5 rounded-lg text-[#C5A46D] hover:text-[#FFD89A] hover:bg-[#101824] transition-colors cursor-pointer shrink-0"
+            >
+              <Minimize2 className="w-4 h-4" />
+            </button>
+          </div>
+        )}
       </div>
     </>
   );

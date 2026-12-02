@@ -197,7 +197,7 @@ export const StoryBookModal: React.FC<StoryBookModalProps> = ({
                 {isCollected ? (
                   <>
                     <BookmarkCheck className="w-4 h-4" />
-                    <span>Tesoro guardado en Mi gabinete de Navidad</span>
+                    <span>Tesoro guardado en el Armario de Navidad</span>
                   </>
                 ) : (
                   <>
@@ -233,7 +233,7 @@ export const StoryBookModal: React.FC<StoryBookModalProps> = ({
                 <span>Historia principal</span>
               </span>
               <span className="text-xs font-serif-editorial italic text-[#51392D]">
-                Érase una vez la Navidad · Folio {entry.day}
+                Veinticinco Ventanas a la Navidad · Folio {entry.day}
               </span>
             </div>
 
