@@ -20,19 +20,28 @@ import {
   Clock,
   Sparkles
 } from 'lucide-react';
-import { MUSIC_TRACKS, ArgentineMusicTrack } from '../data/musicTracks';
+import {
+  ARGENTINE_MUSIC_TRACKS,
+  EUROPEAN_MUSIC_TRACKS,
+  JukeboxMusicTrack
+} from '../data/musicTracks';
+import { CalendarEdition } from './BookCoverLanding';
 
-const JUKEBOX_PREFS_STORAGE_KEY = 'rincon_zen_navidad_argentina_jukebox_prefs_v1';
+const JUKEBOX_PREFS_STORAGE_KEY = 'rincon_zen_navidad_jukebox_prefs_v2';
 
 type RepeatMode = 'all' | 'one' | 'off';
 
 interface StoredJukeboxPrefs {
   volume?: number;
   isMuted?: boolean;
-  lastTrackId?: string;
+  lastTrackIdByEdition?: {
+    argentina?: string;
+    europe?: string;
+  };
 }
 
 interface VictorianMusicJukeboxProps {
+  edition: CalendarEdition;
   isPlaying: boolean;
   onPlayingChange: (playing: boolean) => void;
   isExpanded: boolean;
@@ -49,6 +58,7 @@ function formatSeconds(sec: number): string {
 }
 
 export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
+  edition,
   isPlaying,
   onPlayingChange,
   isExpanded,
@@ -56,18 +66,20 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
   showFullSection = false,
   onOpenFullSection
 }) => {
-  const [tracks] = useState<ArgentineMusicTrack[]>(MUSIC_TRACKS);
+  const isArgentina = edition === 'argentina';
+  const tracks: JukeboxMusicTrack[] = isArgentina
+    ? ARGENTINE_MUSIC_TRACKS
+    : EUROPEAN_MUSIC_TRACKS;
 
-  // Load persisted volume, mute, and last selected track from localStorage
+  // Load persisted last selected track for the current edition
   const [currentTrackIndex, setCurrentTrackIndex] = useState<number>(() => {
     try {
       const raw = localStorage.getItem(JUKEBOX_PREFS_STORAGE_KEY);
       if (raw) {
         const parsed: StoredJukeboxPrefs = JSON.parse(raw);
-        if (parsed.lastTrackId) {
-          const foundIdx = MUSIC_TRACKS.findIndex(
-            (t) => t.id === parsed.lastTrackId && t.available
-          );
+        const savedId = parsed.lastTrackIdByEdition?.[edition];
+        if (savedId) {
+          const foundIdx = tracks.findIndex((t) => t.id === savedId && t.available);
           if (foundIdx !== -1) return foundIdx;
         }
       }
@@ -119,19 +131,49 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
 
   const currentTrack = tracks[currentTrackIndex] || tracks[0];
 
-  // Persist volume, mute, and last selected track in localStorage
+  // Switch track index smoothly when switching between Argentina and Europe editions
+  useEffect(() => {
+    let nextIdx = 0;
+    try {
+      const raw = localStorage.getItem(JUKEBOX_PREFS_STORAGE_KEY);
+      if (raw) {
+        const parsed: StoredJukeboxPrefs = JSON.parse(raw);
+        const savedId = parsed.lastTrackIdByEdition?.[edition];
+        if (savedId) {
+          const found = tracks.findIndex((t) => t.id === savedId && t.available);
+          if (found !== -1) nextIdx = found;
+        }
+      }
+    } catch {
+      // ignore
+    }
+    setCurrentTrackIndex(nextIdx);
+    setCurrentTime(0);
+    setDuration(0);
+    setPendingNotice(null);
+  }, [edition]);
+
+  // Persist volume, mute, and last selected track per edition in localStorage
   useEffect(() => {
     try {
+      let existing: StoredJukeboxPrefs = {};
+      const raw = localStorage.getItem(JUKEBOX_PREFS_STORAGE_KEY);
+      if (raw) {
+        existing = JSON.parse(raw);
+      }
       const prefs: StoredJukeboxPrefs = {
         volume,
         isMuted,
-        lastTrackId: currentTrack?.id
+        lastTrackIdByEdition: {
+          ...(existing.lastTrackIdByEdition || {}),
+          [edition]: currentTrack?.id
+        }
       };
       localStorage.setItem(JUKEBOX_PREFS_STORAGE_KEY, JSON.stringify(prefs));
     } catch {
       // ignore
     }
-  }, [volume, isMuted, currentTrack?.id]);
+  }, [volume, isMuted, edition, currentTrack?.id]);
 
   // If user opens Jukebox drawer from header, un-minimize automatically
   useEffect(() => {
@@ -274,7 +316,7 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
     }
   };
 
-  const renderTrackCover = (track: ArgentineMusicTrack, sizeClass: string) => {
+  const renderTrackCover = (track: JukeboxMusicTrack, sizeClass: string) => {
     const hasFailed = failedCovers[track.id] || !track.available;
 
     if (!hasFailed && track.coverUrl) {
@@ -332,21 +374,31 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
       {/* FULL INDEPENDENT SECTION: "Jukebox Navideño" (Rendered when activeView === 'jukebox_section') */}
       {showFullSection && (
         <section
-          aria-label="Jukebox Navideño · Melodías de una Navidad bajo el cielo del sur"
+          aria-label={
+            isArgentina
+              ? 'Jukebox Navideño · Melodías de una Navidad bajo el cielo del sur'
+              : 'Jukebox Navideño · Melodías de la aldea europea de invierno'
+          }
           className="rounded-2xl border-2 sm:border-4 border-[#C5A46D] bg-gradient-to-b from-[#2c1b12] via-[#1f130d] to-[#130c08] text-[#F2E6CE] shadow-[0_24px_80px_rgba(0,0,0,0.9)] overflow-hidden"
         >
-          {/* Top Antique Argentine Wooden Radio / Combinado Header */}
+          {/* Top Antique Wooden Radio / Combinado Header */}
           <div className="px-5 sm:px-8 py-5 sm:py-6 bg-gradient-to-r from-[#43291b] via-[#5c3926] to-[#342015] border-b-2 border-[#C5A46D] flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#FFD89A] font-sans-ui">
                 <Radio className="w-4 h-4 shrink-0" />
-                <span>Combinado Argentino de Madera y Bronce · Colección Original</span>
+                <span>
+                  {isArgentina
+                    ? 'Combinado Argentino de Madera y Bronce · Colección en Español'
+                    : 'Fonógrafo Victoriano de Madera y Bronce · Colección Europea'}
+                </span>
               </div>
               <h2 className="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#F2E6CE]">
                 Jukebox Navideño
               </h2>
               <p className="font-serif-editorial italic text-lg sm:text-xl text-[#FFD89A]">
-                Melodías de una Navidad bajo el cielo del sur.
+                {isArgentina
+                  ? 'Melodías de una Navidad bajo el cielo del sur.'
+                  : 'Melodías de una Navidad de invierno en la aldea europea.'}
               </p>
             </div>
 
@@ -574,14 +626,18 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#C5A46D]/35 pb-3">
                 <div>
                   <h3 className="font-serif-editorial text-2xl font-bold text-[#FFD89A]">
-                    Colección Instrumental Argentina ({tracks.length} composiciones)
+                    {isArgentina
+                      ? `Colección Instrumental Argentina (${tracks.length} composiciones)`
+                      : `Colección Instrumental Europea (${tracks.length} composiciones)`}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#F2E6CE]/80 font-sans-ui">
-                    Zambas contemplativas, vidalas, villancicos andinos, chamamé suave, milonga y guitarra criolla compuestos especialmente para Rincón Zen.
+                    {isArgentina
+                      ? 'Composiciones instrumentales en español con guitarras criollas, quena, charango, bandoneón y paisajes del sur para Rincón Zen.'
+                      : 'Composiciones instrumentales clásicas de invierno, caja de música y villancicos de cámara para la aldea europea.'}
                   </p>
                 </div>
                 <span className="text-xs font-sans-ui text-[#FFD89A] bg-[#382216] border border-[#C5A46D]/50 px-3 py-1 rounded-lg shrink-0 self-start sm:self-auto">
-                  {availableIndices.length} disponibles · {tracks.length - availableIndices.length} próximas
+                  {availableIndices.length} pistas listas
                 </span>
               </div>
 
@@ -697,10 +753,14 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
                 </div>
                 <div className="min-w-0">
                   <span className="block text-[10px] uppercase tracking-[0.18em] text-[#FFD89A]">
-                    Jukebox Navideño · Radio de Madera
+                    {isArgentina
+                      ? 'Jukebox Navideño · Edición Argentina'
+                      : 'Jukebox Navideño · Edición Europea'}
                   </span>
                   <h3 className="font-serif-editorial text-sm sm:text-base font-bold text-[#F2E6CE] truncate">
-                    Melodías de una Navidad bajo el cielo del sur
+                    {isArgentina
+                      ? 'Melodías de una Navidad bajo el cielo del sur'
+                      : 'Melodías de la aldea europea de invierno'}
                   </h3>
                 </div>
               </div>
@@ -892,7 +952,9 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
             <div className="p-3.5 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] uppercase tracking-widest text-[#FFD89A] font-semibold">
-                  Colección Navideña Argentina ({tracks.length} composiciones)
+                  {isArgentina
+                    ? `Colección Navideña Argentina (${tracks.length} temas)`
+                    : `Colección Navideña Europea (${tracks.length} temas)`}
                 </span>
               </div>
 

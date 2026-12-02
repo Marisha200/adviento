@@ -811,6 +811,7 @@ export default function App() {
           }
         >
           <VictorianMusicJukebox
+            edition={edition}
             isPlaying={soundEnabled}
             onPlayingChange={handleMusicPlayingChange}
             isExpanded={jukeboxExpanded}

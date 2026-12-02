@@ -1,206 +1,245 @@
-export interface ArgentineMusicTrack {
+export interface JukeboxMusicTrack {
   id: string;
   title: string;
   description: string;
   region: string;
   musicalStyle: string;
   instruments: string;
-  /** Ruta en /public/audio/ (vacío si aún no fue incorporado el archivo MP3) */
   audioUrl: string;
-  /** Ruta en /public/images/music/ (vacío para usar arte ilustrado de vinilo criollo) */
   coverUrl: string;
-  /** Indica si el archivo MP3 ya se encuentra cargado y listo para reproducir */
   available: boolean;
 }
 
+export type ArgentineMusicTrack = JukeboxMusicTrack;
+
 /**
- * Colección musical oficial de "25 ventanas a la Navidad Argentina"
- * Jukebox Navideño — Melodías de una Navidad bajo el cielo del sur.
- *
- * Estructura fácilmente editable por la administradora del proyecto:
- * Para activar cualquiera de las composiciones originales de Rincón Zen,
- * colocá el archivo MP3 en /public/audio/, la portada en /public/images/music/
- * y cambiá `available: true` con su `audioUrl` correspondiente.
+ * Colección musical en español para la edición Argentina:
+ * 10 composiciones instrumentales originales de Rincón Zen.
  */
-export const MUSIC_TRACKS: ArgentineMusicTrack[] = [
+export const ARGENTINE_MUSIC_TRACKS: JukeboxMusicTrack[] = [
   {
     id: 'rz-arg-01',
-    title: 'Navidad bajo la Cruz del Sur',
+    title: 'Navidad entre jazmines',
     description:
-      'Preludio instrumental nocturno que evoca las primeras estrellas de diciembre sobre los patios iluminados y las galerías coloniales.',
-    region: 'Pampa y Litoral Argentino',
-    musicalStyle: 'Preludio folklórico ambiental con aire de huella',
-    instruments: 'Guitarra criolla de concierto, arpa litoraleña y cuerdas suaves',
-    audioUrl: '/assets/aistudio/A_Quiet_Christmas_Wonder_6a65cc26.mp3',
+      'Melodía íntima y perfumada que retrata las tardes de diciembre en patios floridos, entre el aroma de los jazmines blancos y la mesa familiar.',
+    region: 'Patios Argentinos · Buenos Aires y Córdoba',
+    musicalStyle: 'Canción criolla contemplativa',
+    instruments: 'Guitarra criolla solista, piano cálido y cuerdas suaves',
+    audioUrl: '/assets/aistudio/Navidad_entre_jazmines_c2bd0cbb.mp3',
     coverUrl: '',
     available: true
   },
   {
     id: 'rz-arg-02',
-    title: 'Zamba de Nochebuena',
+    title: 'Nochebuena en Buenos Aires',
     description:
-      'Zamba lenta y contemplativa inspirada en la brisa cálida que baja de los cerros salteños cuando se encienden los faroles de la medianoche.',
-    region: 'Salta y Tucumán (Noroeste)',
-    musicalStyle: 'Zamba navideña contemplativa',
-    instruments: 'Guitarra criolla, bombo legüero suave y flauta traversa de madera',
-    audioUrl: '/assets/aistudio/Candlelit_Hush_4fd1982c.mp3',
+      'Aire nostálgico de ciudad al caer la noche del 24 de diciembre, cuando los balcones se iluminan y resuenan los recuerdos porteños.',
+    region: 'Ciudad Autónoma de Buenos Aires',
+    musicalStyle: 'Milonga y aire porteño navideño',
+    instruments: 'Bandoneón expresivo, guitarra criolla, piano y cuerdas',
+    audioUrl: '/assets/aistudio/Nochebuena_en_Buenos_Aires_8f1163ab.mp3',
     coverUrl: '',
     available: true
   },
   {
     id: 'rz-arg-03',
-    title: 'Estrellas sobre la Quebrada',
+    title: 'Puesta de sol en el Sur',
     description:
-      'Melodía andina serena que recorre los senderos de adobe de Humahuaca y Tilcara en la vigilia de los pastores.',
-    region: 'Jujuy (Quebrada de Humahuaca)',
-    musicalStyle: 'Villancico andino instrumental',
-    instruments: 'Quena dulce, charango punteado y campanillas de bronce',
-    audioUrl: '/assets/aistudio/Firelit_Winter_Star_eefff7ee.mp3',
+      'Paisaje musical de los largos atardeceres del hemisferio sur, donde el cielo se enciende de oro antes de asomar la Cruz del Sur.',
+    region: 'Patagonia y Cordillera Austral',
+    musicalStyle: 'Fusión folklórica instrumental',
+    instruments: 'Quena dulce, guitarra criolla, charango y percusión suave',
+    audioUrl: '/assets/aistudio/Puesta_de_sol_en_el_Sur_3f6cfdc1.mp3',
     coverUrl: '',
     available: true
   },
   {
     id: 'rz-arg-04',
-    title: 'Villancico entre Cardones',
+    title: 'Susurros de la Quebrada',
     description:
-      'Aire de huachi-torito instrumental que celebra la procesión de los niños y artesanos frente a los pesebres de arcilla.',
-    region: 'Valles Calchaquíes y La Rioja',
-    musicalStyle: 'Villancico folklórico norteño',
-    instruments: 'Charango, guitarra acústica, caja chayera y sikus lejanos',
-    audioUrl: '/assets/aistudio/The_Music_Box_Carol_6e29fa12.mp3',
+      'Brisa nocturna entre los cerros de siete colores y las callejuelas de adobe iluminadas con farolitos de diciembre.',
+    region: 'Jujuy · Quebrada de Humahuaca',
+    musicalStyle: 'Villancico andino contemporáneo',
+    instruments: 'Charango, quena andina y guitarra acústica',
+    audioUrl: '/assets/aistudio/Susurros_de_la_Quebrada_3bfcffbe.mp3',
     coverUrl: '',
     available: true
   },
   {
     id: 'rz-arg-05',
-    title: 'Un Pesebre en los Valles',
+    title: 'Carnavalito de Navidad',
     description:
-      'Vidala instrumental íntima dedicada a las manos alfareras que modelan el barro cocido en Catamarca y Santiago del Estero.',
-    region: 'Catamarca y Santiago del Estero',
-    musicalStyle: 'Vidala instrumental de Navidad',
-    instruments: 'Guitarra criolla en temple antiguo, violín sachero y legüero',
-    audioUrl: '/assets/aistudio/Whispering_Ukrainian_Carol_3a65450c.mp3',
+      'Ritmo festivo y luminoso inspirado en las adoraciones al Niño, los bailes de cintas y la alegría comunitaria del norte argentino.',
+    region: 'Salta, Jujuy y Valles Calchaquíes',
+    musicalStyle: 'Carnavalito navideño instrumental',
+    instruments: 'Quena, charango, guitarra y pulso andino sereno',
+    audioUrl: '/assets/aistudio/Carnavalito_de_Navidad_334b0160.mp3',
     coverUrl: '',
     available: true
   },
   {
     id: 'rz-arg-06',
-    title: 'Chamamé de las Luces',
+    title: 'La estrella de la Quebrada',
     description:
-      'Arrullo litoraleño frente al río tranquilo, donde el pesebre del Niño Rupá descansa entre flores de mburucuyá y jazmines.',
-    region: 'Corrientes, Chaco y Formosa',
-    musicalStyle: 'Chamamé suave y lírico',
-    instruments: 'Acordeón de dos hileras, guitarra de siete cuerdas y arpa',
-    audioUrl: '/assets/aistudio/Whispers_of_a_Ukrainian_Carol_79478f68.mp3',
+      'Canto instrumental elevado hacia el cielo límpido del noroeste, guiando a los pastores y viajeros hacia el pesebre de arcilla.',
+    region: 'Noroeste Argentino',
+    musicalStyle: 'Melodía andina contemplativa',
+    instruments: 'Flauta andina, charango punteado, guitarra y arpa',
+    audioUrl: '/assets/aistudio/La_estrella_de_la_Quebrada_40bf4b77.mp3',
     coverUrl: '',
     available: true
   },
   {
     id: 'rz-arg-07',
-    title: 'Jazmines de Diciembre',
+    title: 'Atanor de Sol',
     description:
-      'Pieza íntima y nostálgica que retrata el perfume de los jazmines recién cortados sobre el mantel blanco de la mesa familiar en el patio.',
-    region: 'Buenos Aires, Córdoba y Santa Fe',
-    musicalStyle: 'Canción de cuna criolla y guitarra de patio',
-    instruments: 'Guitarra criolla solista, celesta cálida y violonchelo',
-    audioUrl: '/assets/aistudio/Winter_Forest_Carol_741b2f1f.mp3',
+      'Calidez solar de un diciembre luminoso en tierras cuyanas y serranas, celebrando la luz del solsticio de verano austral.',
+    region: 'Cuyo y Sierras Centrales',
+    musicalStyle: 'Aire folklórico de cámara',
+    instruments: 'Guitarra criolla, violín lírico y piano',
+    audioUrl: '/assets/aistudio/Atanor_de_Sol_dfbee1d8.mp3',
     coverUrl: '',
     available: true
   },
   {
     id: 'rz-arg-08',
-    title: 'Milonga de Navidad',
+    title: 'El viento de diciembre',
     description:
-      'Milonga campera pausada, como una charla de sobremesa bajo la parra mientras corre el mate y asoman los recuerdos de la infancia.',
-    region: 'Ciudad de Buenos Aires y Llanura Pampeana',
-    musicalStyle: 'Milonga pampeana y bandoneón nocturno',
-    instruments: 'Bandoneón nostálgico, guitarra criolla y contrabajo',
-    audioUrl: '/assets/aistudio/Candlelit_Carol_d900ef69.mp3',
+      'Recorrido sereno y emotivo por los campos, ríos y galerías abiertas mientras sopla la brisa tibia de las tardes de fin de año.',
+    region: 'Pampa y Litoral Argentino',
+    musicalStyle: 'Instrumental acústico contemplativo',
+    instruments: 'Guitarra acústica, violonchelo y ensamble de cuerdas',
+    audioUrl: '/assets/aistudio/El_viento_de_diciembre_07188615.mp3',
     coverUrl: '',
     available: true
   },
   {
     id: 'rz-arg-09',
-    title: 'La Noche de los Viñedos',
+    title: 'Navidad en el Sur',
     description:
-      'Tonada cuyana instrumental dedicada a las hileras de vid iluminadas al pie de los Andes en la tarde del 24 de diciembre.',
-    region: 'Mendoza, San Juan y San Luis (Cuyo)',
-    musicalStyle: 'Tonada cuyana instrumental',
-    instruments: 'Dúo de guitarras cuyanas y requinto',
-    audioUrl: '/audio/la-noche-de-los-vinedos.mp3',
-    coverUrl: '/images/music/la-noche-de-los-vinedos.jpg',
-    available: false
+      'Atmósfera envolvente y onírica bajo los cielos australes, evocando la inmensidad serena de los lagos, bosques y estrellas del sur.',
+    region: 'Sur Argentino · Patagonia',
+    musicalStyle: 'Ambiental navideño austral',
+    instruments: 'Piano reverberante, guitarra eléctrica limpia y texturas celestes',
+    audioUrl: '/assets/aistudio/Navidad_en_el_Sur_2e48de90.mp3',
+    coverUrl: '',
+    available: true
   },
   {
     id: 'rz-arg-10',
-    title: 'Campanas del Norte',
+    title: 'Atardecer rosado',
     description:
-      'Baguala y repique lejano de campanarios coloniales entre las quebradas al caer el sol de diciembre.',
-    region: 'Salta, Jujuy y Tucumán',
-    musicalStyle: 'Baguala instrumental y paisaje sonoro',
-    instruments: 'Quena grave, campanas de bronce, guitarra y erke suave',
-    audioUrl: '/audio/campanas-del-norte.mp3',
-    coverUrl: '/images/music/campanas-del-norte.jpg',
-    available: false
-  },
-  {
-    id: 'rz-arg-11',
-    title: 'Navidad junto al Paraná',
-    description:
-      'Guarania y gualambao sereno que acompaña el reflejo de las luces navideñas sobre las aguas del río Paraná y la selva misionera.',
-    region: 'Misiones, Entre Ríos y Santa Fe',
-    musicalStyle: 'Guarania litoraleña instrumental',
-    instruments: 'Arpa india, guitarra criolla y flauta dulce',
-    audioUrl: '/audio/navidad-junto-al-parana.mp3',
-    coverUrl: '/images/music/navidad-junto-al-parana.jpg',
-    available: false
-  },
-  {
-    id: 'rz-arg-12',
-    title: 'Una Estrella sobre la Pampa',
-    description:
-      'Estilo pampeano abierto y profundo como el horizonte de la llanura cuando se enciende el lucero de la tarde.',
-    region: 'La Pampa y Interior Bonaerense',
-    musicalStyle: 'Estilo pampeano instrumental',
-    instruments: 'Guitarra criolla punteada y armónica lejana',
-    audioUrl: '/audio/una-estrella-sobre-la-pampa.mp3',
-    coverUrl: '/images/music/una-estrella-sobre-la-pampa.jpg',
-    available: false
-  },
-  {
-    id: 'rz-arg-13',
-    title: 'Los Bosques de Diciembre',
-    description:
-      'Paisaje musical patagónico entre araucarias, arrayanes y lagos del sur iluminados por el largo atardecer del solsticio.',
-    region: 'Neuquén, Río Negro y Chubut',
-    musicalStyle: 'Loncomeo y paisaje patagónico ambiental',
-    instruments: 'Guitarra acústica, kultrún suave, cuerdas y flauta de madera',
-    audioUrl: '/audio/los-bosques-de-diciembre.mp3',
-    coverUrl: '/images/music/los-bosques-de-diciembre.jpg',
-    available: false
-  },
-  {
-    id: 'rz-arg-14',
-    title: 'Nochebuena Austral',
-    description:
-      'Coral instrumental que une la tradición de las capillas patagónicas con la inmensidad blanca y azul del extremo sur.',
-    region: 'Santa Cruz y Tierra del Fuego',
-    musicalStyle: 'Coral patagónico y dreamcore austral',
-    instruments: 'Armonio antiguo, guitarra criolla y cuerdas cálidas',
-    audioUrl: '/audio/nochebuena-austral.mp3',
-    coverUrl: '/images/music/nochebuena-austral.jpg',
-    available: false
-  },
-  {
-    id: 'rz-arg-15',
-    title: 'El Sol de la Navidad',
-    description:
-      'Himno luminoso de la mañana del 25 de diciembre que celebra la vida, la mesa compartida y la esperanza en toda la tierra argentina.',
+      'Crepúsculo cálido de diciembre pintado en tonos rosados y dorados, acompañando la paz y la gratitud de la vigilia navideña.',
     region: 'República Argentina',
-    musicalStyle: 'Aire de triunfo y carnavalito sereno de celebración',
-    instruments: 'Conjunto de guitarras criollas, charango, bombo, bandoneón y quena',
-    audioUrl: '/audio/el-sol-de-la-navidad.mp3',
-    coverUrl: '/images/music/el-sol-de-la-navidad.jpg',
-    available: false
+    musicalStyle: 'Nocturno ambiental y coral suave',
+    instruments: 'Piano cristalino, cuerdas y coros etéreos',
+    audioUrl: '/assets/aistudio/Atardecer_rosado_628824a8.mp3',
+    coverUrl: '',
+    available: true
   }
 ];
+
+/**
+ * Colección musical para la edición Europea (Aldea de Invierno):
+ * Conserva exactamente las 8 composiciones originales de la versión europea.
+ */
+export const EUROPEAN_MUSIC_TRACKS: JukeboxMusicTrack[] = [
+  {
+    id: 'rz-eu-01',
+    title: 'A Quiet Christmas Wonder',
+    description:
+      'Preludio sereno que abre las puertas de la aldea nevada cuando se encienden los primeros faroles de Adviento.',
+    region: 'Aldea de Winterbourne · Norte de Europa',
+    musicalStyle: 'Preludio invernal de cámara',
+    instruments: 'Piano suave, celesta y cuerdas cálidas',
+    audioUrl: '/assets/aistudio/A_Quiet_Christmas_Wonder_6a65cc26.mp3',
+    coverUrl: '',
+    available: true
+  },
+  {
+    id: 'rz-eu-02',
+    title: 'Candlelit Hush',
+    description:
+      'Quietud a la luz de las velas en la librería del señor Winterbourne mientras cae la nieve tras los ventanales.',
+    region: 'Inglaterra Victoriana',
+    musicalStyle: 'Nocturno navideño',
+    instruments: 'Piano íntimo, arpa y ensamble de cuerdas',
+    audioUrl: '/assets/aistudio/Candlelit_Hush_4fd1982c.mp3',
+    coverUrl: '',
+    available: true
+  },
+  {
+    id: 'rz-eu-03',
+    title: 'Firelit Winter Star',
+    description:
+      'El resplandor de la chimenea encendida y la estrella de invierno sobre los tejados cubiertos de escarcha.',
+    region: 'Alpes y Centroeuropa',
+    musicalStyle: 'Villancico instrumental de hogar',
+    instruments: 'Cuerdas, piano y campanillas de cristal',
+    audioUrl: '/assets/aistudio/Firelit_Winter_Star_eefff7ee.mp3',
+    coverUrl: '',
+    available: true
+  },
+  {
+    id: 'rz-eu-04',
+    title: 'The Music Box Carol',
+    description:
+      'Pequeña caja de música antigua que despierta recuerdos de infancia y escaparates iluminados de diciembre.',
+    region: 'Viena y Baviera',
+    musicalStyle: 'Vals de caja de música',
+    instruments: 'Celesta, caja de música y cuerdas delicadas',
+    audioUrl: '/assets/aistudio/The_Music_Box_Carol_6e29fa12.mp3',
+    coverUrl: '',
+    available: true
+  },
+  {
+    id: 'rz-eu-05',
+    title: 'Whispering Ukrainian Carol',
+    description:
+      'Evocación delicada de las campanas de invierno inspirada en la tradición coral del este europeo.',
+    region: 'Europa del Este',
+    musicalStyle: 'Villancico clásico contemplativo',
+    instruments: 'Campanas suaves, piano y cuerdas',
+    audioUrl: '/assets/aistudio/Whispering_Ukrainian_Carol_3a65450c.mp3',
+    coverUrl: '',
+    available: true
+  },
+  {
+    id: 'rz-eu-06',
+    title: 'Whispers of a Ukrainian Carol',
+    description:
+      'Variación luminosa y etérea que acompaña las vigilias de Nochebuena bajo el cielo estrellado del invierno.',
+    region: 'Europa del Este',
+    musicalStyle: 'Arreglo orquestal suave',
+    instruments: 'Arpa, violines y celesta invernal',
+    audioUrl: '/assets/aistudio/Whispers_of_a_Ukrainian_Carol_79478f68.mp3',
+    coverUrl: '',
+    available: true
+  },
+  {
+    id: 'rz-eu-07',
+    title: 'Winter Forest Carol',
+    description:
+      'Un paseo silencioso entre abetos nevados, ramas de acebo y faroles de bronce rumbo a la capilla del bosque.',
+    region: 'Alsacia y Selva Negra',
+    musicalStyle: 'Paisaje sonoro invernal',
+    instruments: 'Flauta dulce, arpa y cuerdas aterciopeladas',
+    audioUrl: '/assets/aistudio/Winter_Forest_Carol_741b2f1f.mp3',
+    coverUrl: '',
+    available: true
+  },
+  {
+    id: 'rz-eu-08',
+    title: 'Candlelit Carol',
+    description:
+      'Cierre cálido y solemne alrededor de la corona de Adviento y el árbol iluminado la noche del 24 de diciembre.',
+    region: 'Aldea Europea de Invierno',
+    musicalStyle: 'Villancico de vigilia',
+    instruments: 'Piano de cola, órgano suave y cuerdas',
+    audioUrl: '/assets/aistudio/Candlelit_Carol_d900ef69.mp3',
+    coverUrl: '',
+    available: true
+  }
+];
+
+export const MUSIC_TRACKS: JukeboxMusicTrack[] = ARGENTINE_MUSIC_TRACKS;
