@@ -12,8 +12,8 @@ export interface ChristmasSweetRecipe {
 }
 
 export const RECIPE_IMAGES_BY_DAY: Record<number, string> = {
-  1: '/assets/aistudio/puerta1_8f9d3638.jpg',
-  2: '/assets/aistudio/puerta2_a3218e9a.jpg',
+  1: '/assets/aistudio/puerta1_efbd5081.jpg',
+  2: '/assets/aistudio/puerta2_018a08ad.jpg',
   3: '/assets/aistudio/puerta3_8c3b24e1.jpg',
   4: '/assets/aistudio/puerta4_c88fb05c.jpg',
   5: '/assets/aistudio/puerta5_c323acc2.jpg',
