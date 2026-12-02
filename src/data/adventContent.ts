@@ -1,3 +1,5 @@
+import { getWindowPositionByDay } from './windowPositions';
+
 export type InteractiveExperienceType =
   | 'advent_wreath_candles'
   | 'antique_letters_flipbook'
@@ -26,7 +28,8 @@ export interface HistoricalReferenceNote {
     | 'Tradición religiosa'
     | 'Leyenda y folclore'
     | 'Interpretación simbólica'
-    | 'Fuente institucional';
+    | 'Fuente institucional'
+    | 'Patrimonio musical argentino';
   detail: string;
 }
 
@@ -39,10 +42,13 @@ export interface WorldChristmasCapsule {
 
 export interface VillageBuildingLocation {
   buildingName: string;
+  provinceOrRegion: string;
   architecturalDetail: string;
-  /** Coordinates (0-100) on the panoramic Victorian village canvas */
+  /** Coordinates (0-100) on the panoramic Argentine village canvas */
   x: number;
   y: number;
+  width?: number;
+  height?: number;
 }
 
 export interface InteractiveFolioPage {
@@ -72,1288 +78,1309 @@ export interface AdventDayEntry {
   illustrationUrl?: string;
 }
 
+function loc(day: number): VillageBuildingLocation {
+  const pos = getWindowPositionByDay(day);
+  return {
+    buildingName: pos.buildingName,
+    provinceOrRegion: pos.provinceOrRegion,
+    architecturalDetail: pos.architecturalDetail,
+    x: pos.x,
+    y: pos.y,
+    width: pos.width,
+    height: pos.height
+  };
+}
+
 export const ADVENT_DAYS: AdventDayEntry[] = [
   {
     id: 'dia-01',
     day: 1,
-    storyTitle: 'El tiempo de la espera: el significado del Adviento',
-    treasureName: 'Corona de Adviento',
-    treasureSubtitle: 'Ramas de abeto perenne y cuatro velas para medir la penumbra',
+    storyTitle: 'Cuando florecen los jazmines: el Adviento en el hemisferio sur',
+    treasureName: 'Corona de Adviento con Jazmines',
+    treasureSubtitle: 'Cuatro velas entre ramas verdes y flores blancas del verano austral',
     pageLayout: 'illuminated_chronicle',
-    villageLocation: {
-      buildingName: 'Librería del señor Winterbourne',
-      architecturalDetail: 'Escaparate principal iluminado con velas y volúmenes encuadernados en cuero',
-      x: 13,
-      y: 73
-    },
+    villageLocation: loc(1),
     winterbourneIntro:
-      '«Adelante, sacudí la nieve de tu abrigo y acercate al mostrador. Soy Arthur Winterbourne, librero de esta aldea desde hace más inviernos de los que mi memoria quisiera confesar. Sobre mi mesa de roble acabo de disponer una corona de ramas verdes con cuatro velas de cera. Antes de que suenen las campanas de la Nochebuena, toda historia verdadera comienza con el arte de saber esperar.»',
+      '«Pasá, tomá asiento bajo la galería que ya está corriendo una brisa linda. Soy Don Julián, y mientras cebo el primer mate de esta tarde quiero mostrarte mi cuaderno de recuerdos. Aquí en nuestra tierra diciembre no llega con nieve, sino con el perfume intenso de los jazmines del Cabo y las cuatro velas de la espera.»',
     mainStory: [
-      'La palabra «Adviento» proviene del término latino adventus, que significa literalmente «venida» o «llegada». En el vocabulario del mundo antiguo, ese sustantivo se empleaba para anunciar la visita solemne de un huésped esperado después de una larga ausencia. A partir de los siglos IV y V, las comunidades cristianas de la Galia e Hispania —como consta en los cánones del Concilio de Zaragoza del año 380 y en los escritos de Gregorio de Tours— comenzaron a dedicar las semanas previas a la Navidad a un tiempo de preparación interior, hospitalidad y recogimiento.',
-      'Sin embargo, el objeto que hoy asociamos de manera entrañable con esta espera —la corona de Adviento con sus cuatro velas— nació muchos siglos más tarde y surgió de un gesto profundamente compasivo. En diciembre de 1839, en Hamburgo, el pastor luterano y educador Johann Hinrich Wichern había fundado la Rauhes Haus, un hogar y escuela para niños huérfanos o que vivían en extrema pobreza en los barrios obreros de la ciudad.',
-      'A medida que se acercaba diciembre, los chicos le preguntaban todos los días con impaciencia cuánto faltaba para la Navidad. Para ayudarlos a comprender el paso del tiempo sin ansiedad, Wichern tomó la rueda de madera de un viejo carruaje, la cubrió con ramas frescas de abeto y colocó sobre ella veinte pequeñas velas rojas para los días de semana y cuatro grandes velas blancas para los domingos. Cada atardecer se reunían a encender una nueva llama, cantar y compartir relatos.',
-      'Con el correr de las décadas, aquella gran rueda de carruaje se simplificó hasta adoptar la forma de la corona doméstica de cuatro velas que se difundió primero por los hogares alemanes y luego por toda Europa y América. Su mensaje permaneció intacto: la luz no irrumpe de golpe ni enceguece; crece gradualmente en medio del invierno, una vela por semana, enseñándonos que la espera compartida ya es parte del regalo.'
+      'En la Argentina, el mes de diciembre se anuncia antes en el aire que en los almanaques. Basta caminar al atardecer por una vereda arbolada de Buenos Aires o salir al patio de una casa antigua para que el aroma dulce de los jazmines y el canto de las primeras chicharras nos avisen que el año se acerca a su momento más luminoso. En este rincón del hemisferio sur, el Adviento —palabra latina que significa «llegada» o «venida»— se vive a cielo abierto, con las ventanas de par en par y las tardes que parecen no querer terminarse nunca.',
+      'Aunque la tradición de la corona de Adviento con sus cuatro velas nació en el siglo XIX para acompañar la espera de los niños hasta la Nochebuena, en los hogares argentinos adquirió una fisonomía propia. Sobre la mesa del comedor o en el centro de la galería, las cuatro velas que marcan los domingos previos a la Navidad suelen rodearse de ramas frescas del jardín, cintas artesanales y algún pimpollo de jazmín recién cortado que perfuma toda la casa.',
+      'En los antiguos barrios porteños —desde San Telmo y Barracas hasta Villa Devoto y Belgrano—, el comienzo de diciembre marcaba también el ritual de los floristas callejeros que vendían ramitos de jazmín envueltos en papel húmedo y atados con hilo blanco. Llevar un jazmín a la mesa familiar era el primer gesto de hospitalidad navideña: preparar el corazón y la casa para celebrar el nacimiento de Jesús.',
+      'Así comienza nuestro viaje de veinticinco ventanas. No necesitamos escarcha en los cristales para comprender el misterio de la Navidad: nuestra luz es la del sol largo de diciembre y la de las velas que se encienden al caer la noche estrellada mientras compartimos la espera.'
     ],
     symbolMeaning:
-      'La forma circular de la corona, sin principio ni fin, simboliza la continuidad de la vida y la eternidad. El follaje verde perenne recuerda la esperanza que persiste en el frío, mientras que las cuatro velas marcan el ascenso progresivo de la claridad frente a la oscuridad.',
+      'La corona circular adornada con jazmines une la antigua tradición cristiana de las cuatro semanas de preparación con la flor emblemática del diciembre argentino: la pureza, la hospitalidad y la vida que florece en pleno verano.',
     historicalCuriosity:
-      'La corona original de Johann Hinrich Wichern de 1839 medía casi dos metros de diámetro y colgaba del techo del salón comedor de la Rauhes Haus en Hamburgo; recién hacia 1860 se incorporaron las ramas de pino trenzadas tal como las conocemos hoy.',
+      'El jazmín del Cabo (Gardenia jasminoides), traído al Río de la Plata en el siglo XIX, florece exactamente entre fines de noviembre y diciembre, convirtiéndose en el perfume inconfundible de las fiestas y graduaciones argentinas.',
     worldChristmas: [
       {
-        region: 'Alemania y Europa Central',
-        traditionTitle: 'El Adventskranz familiar de los domingos',
+        region: 'Ciudad Autónoma de Buenos Aires',
+        traditionTitle: 'Los jazmines del patio y los zaguanes iluminados',
         description:
-          'En las familias de tradición centroeuropea, cada domingo de diciembre por la tarde se apagan las luces principales de la casa para encender la vela correspondiente de la corona mientras se comparte té, pan especiado y lecturas.',
+          'En las antiguas casas chorizo y casonas porteñas con patio interno, las macetas de jazmines eran cuidadas todo el año para que sus flores blancas engalanaran la mesa de Adviento y Nochebuena.',
         historicalContext:
-          'Nacida en el ámbito protestante del norte de Alemania en 1839, la costumbre fue adoptada también por las comunidades católicas alemanas durante la década de 1920.'
+          'Costumbre urbana y familiar consolidada en Buenos Aires desde fines del siglo XIX y retratada en crónicas, tangos y poemas rioplatenses.'
       }
     ],
     interactiveType: 'advent_wreath_candles',
     contemplativeInvitation:
-      'Encendé las cuatro velas de la corona interactiva y detente un instante a pensar qué pequeña esperanza te gustaría cuidar durante las cuatro semanas de este recorrido.',
+      'Encendé las cuatro velas de la corona de Adviento en la mesa de Don Julián y elegí qué deseo o gratitud querés cultivar durante estos veinticinco días.',
     references: [
-      {
-        category: 'Hecho histórico',
-        detail:
-          'Creación de la primera corona de Adviento documentada por Johann Hinrich Wichern en la institución Rauhes Haus de Hamburgo en diciembre de 1839.'
-      },
       {
         category: 'Tradición religiosa',
         detail:
-          'Establecimiento litúrgico de los cuatro domingos de Adviento en la tradición occidental durante el pontificado de Gregorio Magno (siglo VI).'
+          'El tiempo litúrgico de Adviento comprende los cuatro domingos previos al 25 de diciembre como preparación espiritual para el nacimiento de Jesús.'
+      },
+      {
+        category: 'Leyenda y folclore',
+        detail:
+          'Tradición rioplatense del ramo de jazmines en diciembre como símbolo de buenos augurios, hospitalidad y comienzo de las fiestas.'
       }
     ]
   },
   {
     id: 'dia-02',
     day: 2,
-    storyTitle: 'El árbol que nunca muere: plantas perennes y simbolismo',
-    treasureName: 'Rama de pino',
-    treasureSubtitle: 'Agujas aromáticas de abeto y pino que conservan su verdor bajo la escarcha',
+    storyTitle: 'La mesa larga bajo la galería: hospitalidad en la llanura pampeana',
+    treasureName: 'Mate de Calabaza y Plata',
+    treasureSubtitle: 'Símbolo criollo de encuentro, ronda fraterna y puertas abiertas',
     pageLayout: 'botanical_herbarium',
-    villageLocation: {
-      buildingName: 'Linde del Bosque del Norte',
-      architecturalDetail: 'Sendero de abetos nevados que custodia la entrada de la aldea',
-      x: 8,
-      y: 35
-    },
+    villageLocation: loc(2),
     winterbourneIntro:
-      '«Si abrís este viejo herbario que guardo junto a la chimenea, todavía vas a sentir el perfume resinoso del bosque. Cuando los robles y los hayas pierden hasta su última hoja en noviembre, el pino y el abeto permanecen verdes bajo la nieve. Los antiguos miraban estas ramas con un respeto casi reverencial.»',
+      '«Mirá hacia aquella lomada verde: esa estancia blanca con galería profunda me recuerda las Navidades de mi infancia en la provincia de Buenos Aires. Cuando el calor de diciembre apretaba, nadie comía adentro: se sacaban los caballetes al patio, bajo la sombra del ombú o de la parra.»',
     mainStory: [
-      'Mucho antes de que los árboles decorados ocuparan el centro de los salones victorianos, los pueblos de Europa contemplaban el bosque invernal con una mezcla de asombro y temor. A medida que los días se acortaban en el hemisferio norte y los campos quedaban cubiertos de escarcha, la mayor parte de la vegetación parecía morir. Sin embargo, las coníferas —el abeto, el pino, el tejo— junto con el acebo y la hiedra, mantenían su follaje vivo y fragante.',
-      'Para las culturas antiguas del Mediterráneo y del norte europeo, las ramas perennes eran una promesa tangible de que la vida no había desaparecido bajo el hielo, sino que aguardaba el regreso de la primavera. En el mundo romano, durante las festividades de diciembre y las calendas de enero, se adornaban los pórticos con guirnaldas de laurel y pino como deseo de salud y prosperidad. En las regiones germánicas y celtas, colocar ramas verdes en los dinteles de las casas de madera buscaba ofrecer refugio a la vida del bosque y recordar a la familia que el invierno tenía un límite.',
-      'Con la cristianización de Europa durante la Edad Media, la Iglesia debatió inicialmente el uso de follaje invernal en los hogares —como lo muestra la cautela de Martín de Braga en el siglo VI—, pero pronto integró y resignificó profundamente aquel lenguaje botánico. El árbol siempre verde pasó a representar la vida imperecedera y la fidelidad divina, e incluso se lo asoció en los autos sacramentales medievales con el «Árbol del Paraíso» que se conmemoraba el 24 de diciembre.',
-      'En la Inglaterra del siglo XIX, llevar ramas frescas de pino, romero y acebo al interior de las viviendas en la víspera de Navidad era todo un ritual comunitario. Su aroma limpio transformaba el aire cerrado de las habitaciones calentadas a carbón, trayendo al corazón del hogar la quietud silenciosa de los bosques.'
+      'Una de las señas de identidad más entrañables de la Navidad argentina es que transcurre puertas afuera. En los pueblos y campos de la provincia de Buenos Aires, apenas asoma diciembre, las galerías techadas, los patios de ladrillo y los jardines bajo los árboles se transforman en el verdadero salón principal de la casa. Allí donde el verano austral regala noches templadas y perfumadas de pasto recién cortado, la Navidad se prepara armando una mesa larga donde siempre cabe un plato más.',
+      'En la tradición criolla pampeana, la hospitalidad nunca fue un protocolo solemne, sino un deber del corazón. Desde los tiempos de las antiguas estancias y chacras bonaerenses, recibir al viajero, al vecino o al pariente que venía de lejos comenzaba con un gesto invariable: ofrecer un mate recién cebado a la sombra de la galería. El mate circula de mano en mano sin distinguir edades ni jerarquías, tejiendo esa conversación pausada que prepara el espíritu para la fiesta.',
+      'Cuando caen las tardes de diciembre en la llanura, el cielo ofrece un espectáculo inmenso de tonos rosados, dorados y violetas antes de encender sus estrellas. En las quintas y casas de pueblo, las familias riegan las baldosas del patio para refrescar la tardecita, tienden el mantel blanco planchado con almidón y cuelgan guirnaldas de luces entre las columnas de la galería y las ramas de los paraísos.',
+      'Esa mesa al aire libre recuerda el sentido más profundo del Evangelio navideño: frente a un mundo que muchas veces cierra sus posadas, la casa que saca su mesa al patio bajo las estrellas declara que nadie es forastero.'
     ],
     symbolMeaning:
-      'La rama de pino simboliza la resiliencia serena, la continuidad de la vida en tiempos de adversidad y la hospitalidad que abre la casa al aliento de la naturaleza.',
+      'El mate de calabaza con virola de plata simboliza la ronda donde todos son iguales, la palabra compartida sin prisa y la hospitalidad argentina que recibe al que llega.',
     historicalCuriosity:
-      'En los dramas litúrgicos medievales llamados Paradiesbaum («Árbol del Paraíso»), representados el 24 de diciembre en plazas de Alemania, se utilizaba un abeto real decorado con manzanas rojas porque era el único árbol que conservaba follaje en pleno invierno.',
+      'Las galerías perimetrales de las estancias pampeanas del siglo XIX fueron diseñadas específicamente para crear un microclima fresco en diciembre y enero, convirtiéndose en el escenario histórico de las cenas de Nochebuena en el campo.',
     worldChristmas: [
       {
-        region: 'Islas Británicas',
-        traditionTitle: 'Decking the Halls (El adorno con acebo, hiedra y pino)',
+        region: 'Provincia de Buenos Aires (Llanura Pampeana)',
+        traditionTitle: 'La cena bajo la parra y el patio regado al atardecer',
         description:
-          'La tradición británica indicaba que las ramas verdes recién cortadas debían ingresar a la casa recién en Nochebuena y retirarse puntualmente en la Duodécima Noche (epifanía).',
+          'Mojar las baldosas o la tierra apisonada del patio antes del anochecer y armar la mesa con caballetes de madera bajo el parral es uno de los rituales domésticos más queridos del verano argentino.',
         historicalContext:
-          'Documentada en crónicas inglesas desde el siglo XV (como los registros de John Stow sobre Londres) y celebrada en villancicos tradicionales galeses e ingleses.'
+          'Fusión de la arquitectura rural hispano-criolla con la tradición de las quintas familiares de inmigrantes en la provincia de Buenos Aires.'
       }
     ],
     interactiveType: 'european_traditions_map',
     contemplativeInvitation:
-      'Explorá el mapa de tradiciones botánicas y culturales de Europa y descubrí cómo cada región honró el verdor en mitad del invierno.',
+      'Recorré en el mapa las regiones de nuestra tierra y descubrí cómo cada paisaje argentino prepara su patio y su mesa para la Navidad de verano.',
     references: [
       {
         category: 'Hecho histórico',
         detail:
-          'Registros municipales de Alsacia (Sélestat, 1521) que documentan el pago a guardabosques para custodiar el corte de ramas y pequeños abetos antes de Santo Tomás (21 de diciembre).'
+          'Evolución de la arquitectura de galerías, patios y parrales en la campaña bonaerense durante los siglos XVIII, XIX y XX.'
       },
       {
         category: 'Interpretación simbólica',
         detail:
-          'El verdor perenne como emblema de fortaleza interior y esperanza que no depende de las estaciones externas.'
+          'La ronda del mate y la mesa tendida al aire libre como expresiones vivas de fraternidad y comunión familiar.'
       }
     ]
   },
   {
     id: 'dia-03',
     day: 3,
-    storyTitle: 'Los primeros calendarios de Adviento en Alemania',
-    treasureName: 'Calendario antiguo',
-    treasureSubtitle: 'Litografía de cartón troquelado con veinticuatro pequeñas ventanas de papel',
+    storyTitle: 'El aroma del agua de azahar: panaderías artesanales del Litoral',
+    treasureName: 'Frasco de Agua de Azahar',
+    treasureSubtitle: 'Esencia destilada de flores de naranjo que anuncia las fiestas en el barrio',
     pageLayout: 'antiquarian_folio',
-    villageLocation: {
-      buildingName: 'Segundo piso de la Librería Antigua',
-      architecturalDetail: 'Ventana emplomada donde se guardan las estampas y litografías de Múnich',
-      x: 14,
-      y: 52
-    },
+    villageLocation: loc(3),
     winterbourneIntro:
-      '«Mirá con cuidado esta lámina impresa que traje hace años desde una imprenta de Múnich. Hoy nos parece natural abrir veinticuatro pequeñas puertas de papel, pero esta costumbre comenzó con trazos de tiza en las puertas de madera y con el ingenio de una madre para su hijo curioso.»',
+      '«Si pasás frente a la Panadería El Sol a esta hora de la tarde, vas a sentir un perfume que te lleva directo a la niñez. En Santa Fe y en todo el Litoral, cuando los maestros panaderos destapan los frascos de vidrio azul con agua de azahar, todo el pueblo sabe que llegó diciembre.»',
     mainStory: [
-      'Durante el siglo XIX, en numerosos hogares de Alemania, la cuenta regresiva hacia la Nochebuena se realizaba con una sencillez encantadora. En muchas familias protestantes y católicas, los padres trazaban veinticuatro líneas de tiza blanca en la parte interior de la puerta de madera de la cocina y permitían que los niños borraran una raya cada mañana a partir del 1 de diciembre. En otras casas se colgaban veinticuatro pequeñas imágenes devocionales o se colocaba cada día una brizna de paja en el pesebre vacío para preparar el lecho del Niño.',
-      'La transformación de aquellas costumbres domésticas en el calendario impreso de ventanas que hoy conocemos tiene nombre, apellido y fecha precisa. A fines del siglo XIX, en la región de Suabia, una mujer llamada Elise Langhans confeccionó para su pequeño hijo Gerhard un calendario casero pegando veinticuatro pequeños dulces sobre un cartón ilustrado.',
-      'Aquel niño, Gerhard Lang (1881–1974), jamás olvidó la emoción de descubrir una sorpresa cada mañana de diciembre. Convertido ya en adulto y socio de la imprenta litográfica Reichhold & Lang en Múnich, decidió en 1908 imprimir el primer calendario de Adviento comercial de la historia, titulado Im Lande des Christkinds («En la tierra del Niño Jesús»). Constaba de dos hojas: una lámina con veinticuatro poemas y otra con veinticuatro pequeñas ilustraciones a color que debían recortarse y pegarse día por día.',
-      'Poco después de la Primera Guerra Mundial, hacia 1920, el propio Gerhard Lang perfeccionó su invención incorporando las pequeñas puertas o ventanillas troqueladas que se abrían sobre una segunda lámina oculta. Así nació un nuevo género de arte gráfico europeo: fachadas de aldeas nevadas, talleres e iglesias cuyas ventanas escondían versos bíblicos y escenas luminosas detrás del cartón.'
+      'En cada pueblo y barrio de la Argentina existe un reloj invisible que marca la llegada de las fiestas mucho antes que las vidrieras comerciales: es el aroma que sale por las persianas entreabiertas de las cuadras de panadería a la madrugada. En la provincia de Santa Fe —cuna de las históricas colonias agrícolas como Esperanza y San Carlos, y de una riquísima tradición panadera artesanal en Rosario y la capital provincial—, diciembre es el mes en que las recetas traídas por los abuelos inmigrantes se abrazan con los frutos de nuestra tierra.',
+      'El corazón aromático de esa alquimia es el agua de azahar, un hidrolato obtenido por la destilación de los pétalos frescos de la flor del naranjo amargo. A fines del siglo XIX y comienzos del XX, los panaderos italianos, españoles, suizos y alemanes que se afincaron en el Litoral y en el Río de la Plata trajeron consigo los secretos de las masas levadas festivas. Aquí encontraron naranjales generosos a orillas del Paraná, miel de islas, huevos de granja y harinas de los molinos santafesinos.',
+      'En las semanas previas a la Navidad, muchas familias conservaban la costumbre de preparar su propia masa en la cocina de la casa y llevarla en moldes marcados con una cinta de color para cocerla en el gran horno a leña de la panadería del barrio. Mientras los panes levaban en el calor templado de diciembre, los vecinos conversaban en la vereda compartiendo recetas anotadas en cuadernos manchados de harina.',
+      'Abrir un frasco de agua de azahar hoy sigue siendo abrir una cápsula del tiempo: en apenas unas gotas caben el recuerdo de las manos de nuestras abuelas amasando y la certeza de que el pan compartido sabe mejor.'
     ],
     symbolMeaning:
-      'El calendario de Adviento simboliza la pedagogía del asombro: aprender a habitar el tiempo día por día sin devorar el futuro de una sola vez.',
+      'El frasco de agua de azahar simboliza la memoria sensorial de la familia: aquello que no se ve con los ojos pero basta respirar un instante para volver a sentirnos en casa.',
     historicalCuriosity:
-      'Durante la Segunda Guerra Mundial, la escasez de papel y las restricciones impidieron la impresión de calendarios ilustrados en Alemania, pero en 1946 Richard Sellmer volvió a imprimir en Stuttgart el famoso modelo «Die kleine Stadt» (La pequeña ciudad), revitalizando la tradición en todo el mundo.',
+      'En Esperanza (Santa Fe), fundada en 1856 como primera colonia agrícola organizada del país, convivían familias católicas y protestantes que intercambiaban cada diciembre sus recetas de panes dulces italianos, stollen alemanes y tortas suizas.',
     worldChristmas: [
       {
-        region: 'Múnich y Stuttgart (Alemania)',
-        traditionTitle: 'Las casas-calendario de fachadas iluminadas',
+        region: 'Santa Fe (Pampa Gringa y Costa del Paraná)',
+        traditionTitle: 'Los cuadernos de recetas de las colonias y el horno del barrio',
         description:
-          'En numerosos pueblos de Baviera y Baden-Wurtemberg, los propios ayuntamientos o casas históricas convierten sus veinticuatro ventanas reales en un calendario de Adviento viviente, descubriendo un vitral o pintura nueva cada tarde.',
+          'Las panaderías artesanales santafesinas combinaron la tradición del panettone milanés y el pan dulce genovés con el gusto argentino por el agua de azahar, la miel del Litoral y el glaseado cítrico.',
         historicalContext:
-          'Costumbre inspirada directamente en las litografías arquitectónicas de Gerhard Lang (1908–1920) y Richard Sellmer (1946).'
+          'Patrimonio gastronómico forjado entre 1860 y 1930 con la llegada de maestros panaderos a los pueblos ferroviarios y portuarios de Santa Fe.'
       }
     ],
     interactiveType: 'antique_letters_flipbook',
     interactiveFolios: [
       {
-        tab: 'Pergamino I · Las 24 líneas de tiza (Siglo XIX)',
-        heading: 'La puerta de madera y las briznas de paja',
-        quoteOrSource: 'Costumbre doméstica en Suabia y Baviera antes de 1900',
-        body: 'Antes de que existieran las imprentas de calendarios, las familias alemanas trazaban veinticuatro líneas de tiza blanca en el marco interior de la puerta. Cada mañana de diciembre, el hijo menor borraba una marca con la mano o depositaba una pequeña brizna de paja en el pesebre vacío para preparar la cuna de la Nochebuena.'
+        tab: 'Folio I · El cuaderno de la abuela (Esperanza, 1912)',
+        heading: 'La medida exacta de la flor del naranjo',
+        quoteOrSource: 'Manuscrito familiar conservado en la colonia agrícola de Esperanza, Santa Fe',
+        body: '«Para que la masa salga tierna en las noches de calor de diciembre, dejar descansar el fermento cubierto con un lienzo de algodón limpio lejos de las corrientes de aire. Al incorporar la manteca y la miel, perfumar con una cucharadita de agua de azahar comprada en la botica: ni una gota de más, para que acompañe la cáscara de naranja sin taparla.»'
       },
       {
-        tab: 'Pergamino II · El cartón de Elise Langhans (c. 1890)',
-        heading: 'Veinticuatro Wibele para el pequeño Gerhard',
-        quoteOrSource: 'Archivo familiar de Gerhard Lang (Maulbronn, Württemberg)',
-        body: 'Para suavizar la impaciencia de su hijo Gerhard, Elise Langhans cosió sobre un cartón veinticuatro pequeños bizcochos dulces de Suabia llamados Wibele. Aquel gesto maternal sembró la idea que Gerhard llevaría años más tarde a su taller litográfico de Múnich.'
+        tab: 'Folio II · El horno a leña de la esquina (Rosario, 1928)',
+        heading: 'Las cintas de colores en la cuadra del panadero',
+        quoteOrSource: 'Crónica de los antiguos hornos de ladrillo de barrio',
+        body: '«En las vísperas de las fiestas, los vecinos que no tenían horno grande en sus casas traían sus moldes ya leudados a la panadería después de la última horneada de pan francés. Cada familia ataba una lanita de distinto color en la base del molde para reconocer su pan dulce cuando saliera dorado y humeante.»'
       },
       {
-        tab: 'Pergamino III · Im Lande des Christkinds (1908–1920)',
-        heading: 'De las estampas recortables a las ventanas troqueladas',
-        quoteOrSource: 'Imprenta Reichhold & Lang (Múnich, 1908) · Museo Nacional Germánico',
-        body: 'El primer calendario impreso de 1908 no tenía todavía puertas que se abrieran, sino veinticuatro figuras a color para recortar y pegar sobre poemas diarios. Recién hacia 1920 Gerhard Lang troqueló las primeras ventanillas abatibles que dejaban pasar la luz cuando se colgaban frente al vidrio de una ventana.'
+        tab: 'Folio III · El secreto de la guarda (Santa Fe de la Vera Cruz)',
+        heading: 'Cómo conservar la humedad hasta la mañana del 25',
+        quoteOrSource: 'Apunte de Don Julián sobre los maestros panaderos del Litoral',
+        body: '«Una vez tibios, los panes dulces se envolvían en papel manteca y se guardaban dentro de grandes latas de galletitas junto con media manzana o una cáscara fresca de naranja. Así llegaban a la mesa de Navidad con la miga húmeda, elástica y perfumada.»'
       }
     ],
     contemplativeInvitation:
-      'Desplegá y leé los tres pergaminos del álbum litográfico del señor Winterbourne para examinar cómo evolucionaron los primeros calendarios desde las marcas de tiza hasta las ventanas troqueladas.',
+      'Desplegá los tres folios del antiguo recetario de panadería que Don Julián guarda en su biblioteca y descubrí las historias escritas a mano.',
     references: [
       {
         category: 'Hecho histórico',
         detail:
-          'Publicación en 1908 en Múnich del calendario impreso Im Lande des Christkinds por Gerhard Lang en la imprenta Reichhold & Lang (colección del Museo Nacional Germánico de Núremberg).'
+          'Fundación de las colonias agrícolas de Santa Fe a partir de 1856 y desarrollo de la industria molinera y panadera regional.'
+      },
+      {
+        category: 'Interpretación simbólica',
+        detail:
+          'El pan amasado con paciencia y perfumado para la fiesta como emblema universal de comunión y sustento compartido.'
       }
     ]
   },
   {
     id: 'dia-04',
     day: 4,
-    storyTitle: 'El mensajero de lo invisible: la Anunciación',
-    treasureName: 'Pluma blanca',
-    treasureSubtitle: 'Símbolo clásico de la noticia silenciosa y del diálogo entre el cielo y la tierra',
+    storyTitle: 'Campanas entre las sierras: la luz anunciada en los claustros de Córdoba',
+    treasureName: 'Campanilla de Bronce Colonial',
+    treasureSubtitle: 'Pequeña campana fundida a mano que convoca a la oración al caer el sol',
     pageLayout: 'illuminated_chronicle',
-    villageLocation: {
-      buildingName: 'Capilla de Piedra del Valle',
-      architecturalDetail: 'Vitral lateral que recibe la primera luz de la mañana',
-      x: 59,
-      y: 53
-    },
+    villageLocation: loc(4),
     winterbourneIntro:
-      '«Sobre el atril de la capilla encontré esta mañana una pluma blanca inmaculada. En la pintura europea, desde los frescos de Fra Angelico en Florencia hasta los grabados prerrafaelitas de nuestro propio siglo, los artistas siempre se preguntaron cómo representar el instante en que un mensaje extraordinario entra en una habitación humilde.»',
+      '«Escuchá el eco suave que viene desde la capilla blanca de la izquierda. En las sierras de Córdoba, cuando el sol se esconde detrás de los cerros y se encienden los faroles de cal y piedra, el toque del Ángelus recuerda que la Navidad empezó con un anuncio silencioso.»',
     mainStory: [
-      'En la arquitectura narrativa de los Evangelios, la historia de la Navidad no comienza con multitudes ni en los palacios de Roma, sino en el silencio de una casa sencilla de Nazaret, en la región de Galilea. Según el relato del Evangelio de Lucas (1, 26–38), el ángel Gabriel es enviado a una joven llamada María, desposada con José, para anunciarle que concebirá y dará a luz a un hijo a quien llamará Jesús.',
-      'La palabra griega ángelos (ἄγγελος) significa, en su sentido más directo, «mensajero». A lo largo de los siglos, teólogos, poetas y pintores observaron que aquel encuentro decisivo —conocido como la Anunciación— transcurre en un clima de asombrosa delicadeza. El saludo inicial del mensajero («No temas, María») reconoce la turbación humana frente a lo desconocido, y toda la escena gira en torno a la libertad de una respuesta personal: el consentimiento confiado de María («Hágase en mí según tu palabra»).',
-      'En la historia del arte occidental, representar la Anunciación se convirtió en uno de los mayores desafíos estéticos y espirituales. Cuando Fra Angelico pintó hacia 1440 el fresco del convento de San Marcos en Florencia, despojó la escena de todo lujo superfluo: colocó a María y al ángel bajo un pórtico sereno de columnas blancas, donde la luz misma parece ser la verdadera protagonista. Las alas del mensajero recordaban que ciertas verdades no llegan por la fuerza, sino con la levedad de una pluma que desciende en la quietud.',
-      'Situada en los primeros días del Adviento, la memoria de la Anunciación invita a reflexionar sobre la capacidad de escucha. En un mundo ruidoso, los grandes comienzos suelen anunciarse en voz baja, pidiendo primero hospitalidad en el corazón.'
+      'Mucho antes de que suenen las campanas de la medianoche del 24 de diciembre, el relato bíblico de la Navidad se abre con un diálogo íntimo: el anuncio del ángel Gabriel a María en Nazaret, narrado en el primer capítulo del Evangelio según San Lucas. En la historia cultural argentina, ese pasaje encontró una resonancia especial en la provincia de Córdoba, cuyos valles serranos albergan capillas, estancias jesuíticas y conventos centenarios de muros blancos encalados.',
+      'Desde el siglo XVII, en la Manzana Jesuítica de la ciudad de Córdoba y en las estancias de Alta Gracia, Santa Catalina, Jesús María, Caroya y La Candelaria, el ritmo de los días de diciembre estaba marcado por el bronce de los campanarios. Tres veces al día —al alba, al mediodía y cuando el sol de verano doraba las sierras al atardecer—, el toque del Ángelus invitaba a detener las labores por un instante para recordar aquel «Hágase en mí según tu palabra».',
+      'En los antiguos talleres coloniales y en los coros de las iglesias cordobesas se conservaron partituras, cantorales iluminados y tallas policromadas donde artistas indígenas, criollos y europeos plasmaron la escena de la Anunciación con colores de tierras serranas. La luz de diciembre que entra oblicua por las ventanas profundas de adobe y piedra parece repetir cada tarde aquella misma promesa.',
+      'En medio del vértigo de fin de año, la campanilla colonial de Córdoba nos propone un ejercicio olvidado: hacer una pausa cuando cae la tarde, respirar el aire fresco que baja de las sierras y abrir un espacio de silencio interior para escuchar.'
     ],
     symbolMeaning:
-      'La pluma blanca simboliza el mensaje que llega sin violencia, la atención interior dispuesta a escuchar y la paz que disipa el temor.',
+      'La campanilla de bronce colonial representa la voz clara que despierta la atención del alma, invitando a la serenidad y a la disponibilidad interior.',
     historicalCuriosity:
-      'En numerosos lugares de Europa durante la Edad Media, el año civil comenzaba el 25 de marzo —exactamente nueve meses antes del 25 de diciembre—, fiesta de la Anunciación; este sistema cronológico, llamado «Estilo de la Encarnación», se utilizó en Florencia y en Inglaterra hasta mediados del siglo XVIII.',
+      'La Manzana y las Estancias Jesuíticas de Córdoba, declaradas Patrimonio de la Humanidad por la UNESCO en el año 2000, conservan campanarios y archivos musicales de los siglos XVII y XVIII donde se cantaban villancicos y motetes de Adviento.',
+    worldChristmas: [
+      {
+        region: 'Córdoba (Sierras Chicas, Traslasierra y Capital)',
+        traditionTitle: 'El repique de las capillas serranas al atardecer',
+        description:
+          'En pueblos serranos como Candonga, Tulumba, San Javier o Yacanto, las pequeñas capillas coloniales de muros blancos siguen convocando a los vecinos en las tardes de diciembre con sus campanas históricas.',
+        historicalContext:
+          'Arquitectura religiosa colonial cordobesa desarrollada entre los siglos XVII y XVIII a lo largo del antiguo Camino Real al Alto Perú.'
+      }
+    ],
     interactiveType: 'antique_letters_flipbook',
     interactiveFolios: [
       {
-        tab: 'Pergamino I · El texto de Lucas (1, 26–38)',
-        heading: 'El diálogo en el silencio de Nazaret',
-        quoteOrSource: 'Evangelio según San Lucas, capítulo 1, versículos 28–38',
-        body: '«Entrando el ángel a donde ella estaba, dijo: "Alégrate, llena de gracia, el Señor está contigo". Ella se turbó al oír estas palabras y se preguntaba qué significaría aquel saludo. El ángel le dijo: "No temas, María... concebirás en tu seno y darás a luz un hijo, y le pondrás por nombre Jesús". Dijo entonces María: "He aquí la esclava del Señor; hágase en mí según tu palabra".»'
+        tab: 'Pergamino I · El Evangelio de Lucas (Lc 1, 26–38)',
+        heading: 'El diálogo que inauguró la primera Navidad',
+        quoteOrSource: 'Evangelio según San Lucas, capítulo 1',
+        body: 'El relato de San Lucas sitúa el origen de la Navidad lejos de los palacios imperiales, en una pequeña aldea de Galilea llamada Nazaret. Allí el saludo «No temas, María» transforma la incertidumbre en confianza serena y abre el camino hacia Belén.'
       },
       {
-        tab: 'Pergamino II · El fresco de Fra Angelico (c. 1440)',
-        heading: 'La arquitectura de la luz en San Marcos de Florencia',
-        quoteOrSource: 'Convento de San Marcos, Florencia (Pasillo superior norte)',
-        body: 'Al pintar la Anunciación en lo alto de la escalera del convento, Fra Angelico evitó los brocados ostentosos y situó el encuentro bajo una logia renacentista bañada por una claridad suave. Una pequeña ventana abierta en el muro del fondo recuerda que la noticia interior abre un horizonte nuevo en medio de la vida cotidiana.'
+        tab: 'Pergamino II · Los cantorales de Córdoba (Siglo XVIII)',
+        heading: 'La música en las antiguas estancias serranas',
+        quoteOrSource: 'Archivos históricos de las Estancias Jesuíticas de Córdoba',
+        body: 'En los inventarios coloniales de las estancias cordobesas figuran órganos, arpas, violines y chirimías ejecutados por músicos locales que interpretaban piezas de Adviento y Navidad mientras el eco se extendía por los valles serranos.'
       },
       {
-        tab: 'Pergamino III · El Año de la Encarnación (25 de marzo)',
-        heading: 'Los nueve meses que conducen a diciembre',
-        quoteOrSource: 'Cómputo cronológico medieval (Stile dell’Incarnazione)',
-        body: 'Durante siglos, ciudades como Florencia, Pisa y toda Inglaterra iniciaban su calendario anual el 25 de marzo (Lady Day), fiesta de la Anunciación. Aquella fecha, situada exactamente nueve meses antes de la Navidad, unía el anuncio silencioso de la primavera boreal con el nacimiento en pleno invierno.'
+        tab: 'Pergamino III · La Capilla de Candonga (1762)',
+        heading: 'Cal, piedra y silencio en las Sierras Chicas',
+        quoteOrSource: 'Patrimonio Monumental de la Provincia de Córdoba',
+        body: 'Construida como oratorio de la estancia de Santa Gertrudis y posta del Camino Real hacia el norte, su bóveda blanca rodeada de algarrobos y arroyos serranos sigue siendo uno de los refugios espirituales más bellos del diciembre cordobés.'
       }
     ],
     contemplativeInvitation:
-      'Desplegá el pergamino iluminado de la capilla y cambiá entre sus tres folios para leer el pasaje bíblico de Lucas, la lectura iconográfica de Fra Angelico y la historia del calendario del 25 de marzo.',
+      'Abrí los tres pergaminos iluminados de la capilla serrana para recorrer el texto bíblico, la historia musical de Córdoba y la arquitectura de sus oratorios.',
     references: [
       {
         category: 'Relato bíblico',
-        detail: 'Evangelio según San Lucas, capítulo 1, versículos 26 al 38.'
+        detail:
+          'Evangelio según San Lucas (1, 26–38): relato de la Anunciación en Nazaret.'
       },
       {
         category: 'Fuente institucional',
         detail:
-          'Museo Nazionale di San Marco (Florencia): análisis iconográfico de la Anunciación de Fra Angelico (c. 1440).'
+          'UNESCO (2000): Declaratoria de la Manzana y las Estancias Jesuíticas de Córdoba como Patrimonio Cultural de la Humanidad.'
       }
     ]
   },
   {
     id: 'dia-05',
     day: 5,
-    storyTitle: 'Los zapatos junto a la puerta: Sinterklaas',
-    treasureName: 'Zapato en miniatura',
-    treasureSubtitle: 'Pequeño zueco tallado en madera de álamo con heno y dulces especiados',
-    pageLayout: 'cartographer_ledger',
-    villageLocation: {
-      buildingName: 'Posada del Viajero',
-      architecturalDetail: 'Umbral de madera junto al farol de gas donde descansan las botas de los huéspedes',
-      x: 37,
-      y: 71
-    },
+    storyTitle: 'La noche de los viñedos: el fruto de la tierra y el brindis en Cuyo',
+    treasureName: 'Racimo y Copa de Cristal Cuyano',
+    treasureSubtitle: 'Fruto madurado al sol de los Andes que celebra la gratitud por la cosecha',
+    pageLayout: 'botanical_herbarium',
+    villageLocation: loc(5),
     winterbourneIntro:
-      '«Anoche, al pasar frente a la Posada del Viajero, vi que los hijos del posadero habían dejado sus pequeños zuecos de madera perfectamente lustrados junto a la chimenea, rellenos con un puñado de heno y una zanahoria. Es la víspera del 6 de diciembre, y en las costas del Mar del Norte esta noche nadie duerme sin mirar hacia los tejados.»',
+      '«Si mirás hacia la derecha del pueblo, al pie de los cerros, vas a ver las hileras verdes de los viñedos iluminadas por pequeñas luces. En Mendoza, diciembre es el mes en que los racimos empiezan a crecer bajo el sol andino alimentados por el agua pura del deshielo.»',
     mainStory: [
-      'Cada año, en la noche del 5 de diciembre —conocida en los Países Bajos como Sinterklaasavond o Pakjesavond («la noche de los paquetes»)—, millones de hogares celebran una de las tradiciones familiares más antiguas y vivas de Europa: la visita de Sinterklaas, figura nacida de la memoria medieval de San Nicolás de Mira.',
-      'La costumbre de colocar un zapato junto a la chimenea o la puerta de entrada está documentada en los Países Bajos y Flandes desde al menos el siglo XV. Los archivos históricos de la iglesia de San Nicolás en Utrecht mencionan ya en 1427 que el 5 de diciembre se colocaban zapatos en el templo para que los vecinos más pudientes depositaran monedas que luego se repartían entre las familias pobres el día 6, festividad del santo.',
-      'Dentro del ámbito doméstico, la tradición adquirió con los siglos un encanto poético singular. Antes de irse a dormir, los niños colocan su zapato (het schoentje zetten) junto al hogar y dejan dentro una zanahoria, un terrón de azúcar o un poco de heno para el caballo blanco de Sinterklaas, mientras entonan antiguas canciones tradicionales. A la mañana siguiente, el heno ha desaparecido y en su lugar aparecen monedas de chocolate, mandarinas, letras de mazapán con la inicial de cada integrante de la familia y galletas especiadas llamadas pepernoten o speculaas.',
-      'Cuando en el siglo XVII los colonos neerlandeses fundaron Nueva Ámsterdam —la actual Nueva York— en América del Norte, llevaron consigo las historias y canciones de Sinterklaas. Con el paso de dos siglos y la influencia de escritores neoyorquinos como Washington Irving y Clement Clarke Moore en el siglo XIX, aquel nombre neerlandés se transformaría fonéticamente en «Santa Claus».'
+      'En la provincia de Mendoza, la Navidad transcurre en medio de un milagro agrícola: el desierto transformado en oasis gracias al agua que baja de las nieves eternas de la Cordillera de los Andes y corre murmurando por las acequias arboladas. En diciembre, las vides están en pleno esplendor verde, cubiertas de hojas anchas que dan sombra a los racimos jóvenes mientras el sol cuyano prepara la futura vendimia.',
+      'Desde la antigüedad bíblica y mediterránea, la vid y el vino han sido símbolos universales de alegría, alianza y celebración fraterna. Cuando los primeros viñedos llegaron a Cuyo en el siglo XVI —originalmente cultivados junto a las capillas para proveer el vino de misa— y luego florecieron en el siglo XIX con el trabajo de criollos e inmigrantes italianos, españoles y franceses, la cultura de la vid se volvió parte inseparable de las fiestas de fin de año en toda la Argentina.',
+      'En las bodegas familiares y en las casas mendocinas rodeadas de parrales, la víspera de Navidad tiene un ritual propio: bajar al sótano fresco o a la cava de adobe para elegir aquellas botellas guardadas con cariño para la noche del 24 y el mediodía del 25. No se trata solo de una bebida, sino del trabajo de todo un año condensado en una copa que se alza mirando a los seres queridos.',
+      'Brindar en una noche cálida de diciembre, con la silueta azul del Aconcagua y del Cordón del Plata recortada contra las estrellas, es agradecer a la tierra y al cielo por los frutos compartidos y desear paz para el año que nace.'
     ],
     symbolMeaning:
-      'El zapato junto al umbral o la chimenea simboliza la confianza, la reciprocidad (dejar alimento para el caballo del viajero antes de recibir) y la generosidad que entra discretamente en el hogar.',
+      'El racimo de vid y la copa de brindis simbolizan el fruto de la paciencia, la alegría compartida en comunidad y la bendición del trabajo humano unido a la naturaleza.',
     historicalCuriosity:
-      'Una pintura al óleo de Jan Steen de circa 1665, conservada en el Rijksmuseum de Ámsterdam y titulada «La fiesta de San Nicolás», muestra ya exactamente la misma escena familiar: niños encontrando dulces y panes especiados dentro de sus zapatos en la mañana de diciembre.',
+      'Las primeras cepas de vid ingresaron al territorio argentino a mediados del siglo XVI desde Chile y el Alto Perú hacia Santiago del Estero y Cuyo, conducidas por sacerdotes y colonos para celebrar la liturgia.',
     worldChristmas: [
       {
-        region: 'Países Bajos y Bélgica',
-        traditionTitle: 'Pakjesavond y los poemas humorísticos de Sinterklaas',
+        region: 'Mendoza (Luján de Cuyo, Maipú, Valle de Uco y San Rafael)',
+        traditionTitle: 'La mesa navideña junto a las acequias y los parrales cuyanos',
         description:
-          'Entre los adultos de los Países Bajos es tradición intercambiar el 5 de diciembre pequeños regalos envueltos en construcciones artesanales ingeniosas (surprises), acompañados siempre por un poema rimado firmado por Sinterklaas que comenta con afecto y buen humor algún episodio vivido por el destinatario durante el año.',
+          'En los hogares mendocinos, las cenas de diciembre se sirven bajo el fresco de los parrales domésticos, acompañadas por frutas de estación —damascos, duraznos y cerezas recién cosechadas— y vinos de guarda familiar.',
         historicalContext:
-          'Tradición consolidada en la burguesía neerlandesa entre los siglos XVII y XIX para enfatizar el ingenio y la dedicación personal por encima del valor monetario del obsequio.'
+          'Cultura de oasis y vitivinicultura andina desarrollada en Mendoza desde el período colonial y expandida a fines del siglo XIX.'
       }
     ],
     interactiveType: 'european_traditions_map',
     contemplativeInvitation:
-      'Recorré en el mapa histórico el viaje de Sinterklaas desde los puertos de los Países Bajos hasta su transformación cultural en los siglos XVII y XIX.',
+      'Explorá en el mapa interactivo las tradiciones de las distintas regiones argentinas y los frutos que cada provincia aporta a la mesa navideña.',
     references: [
-      {
-        category: 'Fuente institucional',
-        detail:
-          'Rijksmuseum (Ámsterdam): pintura Het Sint-Nicolaasfeest de Jan Steen (c. 1665–1668, SK-A-385).'
-      },
       {
         category: 'Hecho histórico',
         detail:
-          'Registros parroquiales de Utrecht (1427) sobre la colecta caritativa en zapatos en la víspera de San Nicolás.'
+          'Historia de la vitivinicultura cuyana desde el siglo XVI y el sistema de riego por acequias heredado de la cultura Huarpe.'
+      },
+      {
+        category: 'Interpretación simbólica',
+        detail:
+          'El brindis familiar de Navidad como gesto ancestral de comunión, memoria de los ausentes y bendición para los presentes.'
       }
     ]
   },
   {
     id: 'dia-06',
     day: 6,
-    storyTitle: 'El verdadero San Nicolás',
-    treasureName: 'Tres monedas de oro',
-    treasureSubtitle: 'Tres piezas acuñadas en oro antiguo dentro de una bolsa de lino',
-    pageLayout: 'antiquarian_folio',
-    villageLocation: {
-      buildingName: 'Relojería y Casa de Monedas',
-      architecturalDetail: 'Vitrina iluminada bajo el reloj astronómico de bronce',
-      x: 28,
-      y: 71
-    },
+    storyTitle: 'San Nicolás bajo el sol de Cuyo y los juguetes de madera de la infancia',
+    treasureName: 'Caballito de Madera Tallada',
+    treasureSubtitle: 'Juguete artesanal pintado a mano que evoca la generosidad secreta',
+    pageLayout: 'illuminated_chronicle',
+    villageLocation: loc(6),
     winterbourneIntro:
-      '«Hoy es 6 de diciembre. Detrás de los abrigos rojos modernos y los trineos de fantasía existió un hombre real de carne y hueso que caminó por las costas de Asia Menor hace mil setecientos años. Tocá estas tres monedas de oro sobre el paño: guardan el secreto de cómo nació el regalo navideño anónimo.»',
+      '«Un 6 de diciembre como hoy se recuerda en todo el mundo a San Nicolás de Bari, aquel obispo generoso que dejaba regalos en secreto. Al mirar la galería colonial de San Juan, pienso en los juguetes sencillos de madera y hojalata que nos esperaban en los zapatos cuando éramos chicos.»',
     mainStory: [
-      'Para comprender quién fue el verdadero San Nicolás debemos viajar al siglo IV, a la provincia marítima de Licia, en la costa meridional de la actual Turquía. Nicolás nació alrededor del año 270 en el puerto de Patara y fue elegido más tarde obispo de la ciudad de Mira (hoy Demre). Vivió durante una época turbulenta: atravesó las últimas persecuciones imperiales contra los cristianos bajo Diocleciano y fue contemporáneo del emperador Constantino y del primer Concilio de Nicea (325).',
-      'Desde los primeros siglos posteriores a su muerte —ocurrida un 6 de diciembre hacia el año 343—, su figura quedó indisolublemente ligada a un rasgo distintivo: la caridad ejercida en absoluto secreto, de modo que quien recibía la ayuda no se sintiera humillado ni endeudado con su benefactor.',
-      'El relato más célebre sobre su vida, recogido por cronistas bizantinos como Miguel el Archimandrita en el siglo IX y difundido en toda Europa por la Leyenda Áurea de Santiago de la Vorágine en el siglo XIII, narra la historia de un vecino de Patara que había perdido toda su fortuna. Desesperado porque no tenía medios para dotar a sus tres hijas ni asegurarles un porvenir digno, el padre temía por el destino de las jóvenes.',
-      'Enterado de aquella angustia, Nicolás esperó a que cayera la noche cerrada, se acercó en silencio hasta la ventana de la casa y arrojó hacia el interior una pequeña bolsa con monedas de oro —herencia de sus propios padres— para la dote de la hija mayor. Repitió el mismo gesto anónimo en una segunda y una tercera noche para las otras dos hermanas. En la tercera ocasión, el padre logró alcanzarlo para agradecerle de rodillas, pero Nicolás le pidió con firmeza que no revelara a nadie el origen de aquel auxilio mientras él viviera.'
+      'La fecha del 6 de diciembre guarda desde hace diecisiete siglos la memoria de Nicolás de Mira (venerado también como San Nicolás de Bari), un obispo del siglo IV famoso por su bondad silenciosa hacia los necesitados y los niños. Cuenta la antigua tradición que, enterado de la desesperación de un vecino empobrecido que no podía sostener a sus tres hijas, Nicolás se acercó de noche a su ventana y dejó caer tres pequeñas bolsas con monedas de oro sin revelar jamás su nombre.',
+      'En la Argentina, la figura de San Nicolás tiene una historia profunda y entrañable: da nombre a ciudades históricas como San Nicolás de los Arroyos y es el santo patrono de la provincia de La Rioja, mientras que en los valles soleados de San Juan y en los pueblos del interior su espíritu de generosidad anónima se fundió con las costumbres navideñas de nuestras familias.',
+      'Si cerramos los ojos y volvemos a las Navidades argentinas de décadas pasadas, descubrimos que la verdadera magia no dependía del lujo de los regalos, sino del amor con que habían sido preparados. En muchas casas de pueblo, los abuelos o los carpinteros vecinos pasaban las tardes de principios de diciembre en el galpón del fondo lijando a escondidas un caballito de madera, un camioncito pintado a pincel o una cuna de mimbre para las muñecas.',
+      'Dejar los zapatos bien lustrados junto a la ventana o al pie del pesebre en las noches de diciembre era un acto de fe infantil en la bondad del mundo. Hoy, rescatar ese espíritu de San Nicolás significa volver a regalar desde la sencillez y el afecto sincero.'
     ],
     symbolMeaning:
-      'Las tres monedas o esferas de oro (emblema clásico de San Nicolás en la heráldica y la pintura europea) simbolizan la generosidad silenciosa que protege la dignidad del otro sin buscar aplauso.',
+      'El juguete artesanal de madera simboliza el regalo hecho con tiempo y dedicación: la generosidad que no busca aplausos sino despertar una sonrisa.',
     historicalCuriosity:
-      'En el año 1087, marineros italianos trasladaron gran parte de los restos del obispo desde Mira hasta la ciudad de Bari, en el sur de Italia, donde se construyó la gran Basílica de San Nicolás, convirtiéndolo en uno de los santos más venerados tanto en el Oriente ortodoxo como en el Occidente latino.',
+      'Durante la primera mitad del siglo XX, talleres artesanales argentinos de madera y hojalata litografiada producían juguetes emblemáticos que hoy se conservan como piezas de museo en colecciones históricas del país.',
+    worldChristmas: [
+      {
+        region: 'San Juan (Valles de Tulum, Jáchal y Calingasta)',
+        traditionTitle: 'Las artesanías en madera y los zapatos junto a la galería',
+        description:
+          'En los hogares sanjuaninos, la brisa tibia que baja tras los días de sol radiante acompaña la tradición de dejar los zapatos infantiles bajo la galería de adobe a la espera de las sorpresas navideñas.',
+        historicalContext:
+          'Herencia hispano-criolla del regalo nocturno vinculada tanto a la tradición de San Nicolás como al Niño Dios y los Reyes Magos.'
+      }
+    ],
     interactiveType: 'discover_coins',
     contemplativeInvitation:
-      'Descubrí las tres monedas de oro ocultas en la vitrina de la relojería para revelar las tres enseñanzas históricas de Nicolás de Mira.',
+      'Descubrí los tres tesoros dorados de generosidad ocultos en el cofre interactivo de Don Julián y conocé el origen histórico de los regalos navideños.',
     references: [
       {
         category: 'Hecho histórico',
         detail:
-          'Episcopado histórico de Nicolás de Mira en la provincia romana de Licia (primera mitad del siglo IV; fallecimiento conmemorado el 6 de diciembre c. 343).'
+          'Memoria histórica y litúrgica de San Nicolás de Mira (c. 270–343), celebrada el 6 de diciembre.'
       },
       {
-        category: 'Tradición religiosa',
+        category: 'Interpretación simbólica',
         detail:
-          'Vita per Michaelem (siglo IX) y Legenda Aurea de Jacobo de la Vorágine (c. 1260), fuentes documentales del relato de las tres bolsas de oro.'
+          'La dádiva anónima como origen ético y espiritual de la costumbre de entregar obsequios en Navidad.'
       }
     ]
   },
   {
     id: 'dia-07',
     day: 7,
-    storyTitle: 'El misterio del muérdago',
-    treasureName: 'Rama de muérdago',
-    treasureSubtitle: 'Hojas verdes lanceoladas y bayas blancas translúcidas como perlas de invierno',
-    pageLayout: 'botanical_herbarium',
-    villageLocation: {
-      buildingName: 'Tienda de Antigüedades y Herbario',
-      architecturalDetail: 'Arco de madera tallada en el callejón empedrado central',
-      x: 42,
-      y: 56
-    },
+    storyTitle: 'Faroles en el Camino Real: las postas serranas y el encuentro en San Luis',
+    treasureName: 'Farol de Posta Serrana',
+    treasureSubtitle: 'Lámpara de hierro y vidrio templado que guía al viajero en la noche',
+    pageLayout: 'cartographer_ledger',
+    villageLocation: loc(7),
     winterbourneIntro:
-      '«Levantá la vista hacia el dintel de esta puerta. Ahí cuelga un ramillete de Viscum album, el muérdago europeo de bayas blancas como pequeñas perlas de escarcha. Pocas plantas en la historia del continente despertaron tanta fascinación entre naturalistas, poetas y familias victorianas.»',
+      '«Vení, acercate al segundo arco de la galería donde brilla ese farol antiguo. En los caminos serranos de San Luis, cuando un viajero divisaba a lo lejos una luz encendida en la galería de una posta, sabía que había llegado a puerto seguro: había agua fresca, pan y abrigo.»',
     mainStory: [
-      'El muérdago (Viscum album) posee una biología singular que desconcertó a los observadores de la Antigüedad: es una planta hemiparásita que no hunde sus raíces en la tierra, sino que crece suspendida en lo alto de las ramas de robles, manzanos y álamos, alimentándose de su savia mientras realiza su propia fotosíntesis. Cuando en diciembre los árboles caducos quedan completamente desnudos, el muérdago resplandece en las copas como una esfera verde coronada de bayas blancas.',
-      'El historiador y naturalista romano Plinio el Viejo, en el libro XVI de su Historia Natural (siglo I d. C.), dejó el testimonio escrito más antiguo sobre la veneración que los druidas de la Galia profesaban hacia el muérdago que crecía sobre el roble. Según Plinio, lo llamaban en su lengua «el que todo lo sana» y lo recolectaban con una hoz de oro en el sexto día de la luna, viéndolo como un don caído del cielo.',
-      'También en la mitología escandinava, recopilada en el siglo XIII en la Edda prosaica de Snorri Sturluson, el muérdago ocupa un lugar dramático en el relato del dios luminoso Balder y la promesa de paz de su madre Frigg, según una de las versiones tardías del folclore nórdico que asoció la planta con el compromiso de que nunca más sería utilizada para causar daño.',
-      'Sin embargo, la costumbre doméstica de colgar una rama de muérdago en el techo durante la Navidad y saludarse con un beso de paz y reconciliación debajo de ella se documenta con claridad recién en la Inglaterra del siglo XVIII y alcanzó su apogeo en la época victoriana. Washington Irving, en su obra The Sketch Book (1819–1820), y Charles Dickens en Los papeles póstumos del Club Pickwick (1836) describieron con humor y ternura el ritual: por cada saludo bajo la rama se retiraba una baya blanca; cuando ya no quedaban bayas, la rama conservaba su lugar como emblema de tregua y concordia familiar.'
+      'La geografía de la Argentina es inmensa, y por eso nuestra historia navideña está atravesada por la emoción del viaje y del reencuentro. En el corazón del país, la provincia de San Luis fue desde los tiempos virreinales e independentistas una tierra de postas y encrucijadas: el paso obligado del antiguo Camino Real que unía Buenos Aires con Cuyo y Chile, al pie de las sierras de San Luis y de los Comechingones.',
+      'En aquellas antiguas postas de paredes anchas de adobe y techos de teja o paja embarrada, era costumbre colgar un farol encendido bajo el alero de la galería apenas caía la noche. Esa pequeña llama visible a leguas de distancia entre la oscuridad del monte de chañares y algarrobos cumplía una promesa sagrada: avisar a los jinetes, arrieros y familias en carruaje que allí había una puerta abierta donde descansar.',
+      'Con el paso de los siglos, los caminos de tierra se transformaron en rutas y vías férreas, pero diciembre en la Argentina sigue siendo el mes de las valijas preparadas con ilusión, de los kilómetros recorridos para abrazar a los padres o a los abuelos en el pueblo natal, y de la luz del porche o de la galería que queda encendida esperando a los que están por llegar.',
+      'El relato del nacimiento de Jesús en Belén transcurre también en medio de un viaje y de la búsqueda de posada en la noche. Encender un farol en nuestra ventana cada diciembre es recordar que el hogar verdadero se construye saliendo al encuentro del otro.'
     ],
     symbolMeaning:
-      'El muérdago suspendido en el umbral simboliza la tregua, el encuentro pacífico y la reconciliación que deja afuera las disputas antes de entrar al hogar.',
+      'El farol de posta serrana simboliza la guía fiel en medio de la noche, la espera afectuosa de la familia y la casa que permanece iluminada para recibir a los suyos.',
     historicalCuriosity:
-      'El nombre inglés del muérdago, mistletoe, proviene del anglosajón mistel (muérdago) y tan (ramita), porque los antiguos campesinos habían observado con exactitud que sus semillas germinaban sobre las ramas tras ser transportadas por las aves, especialmente por el zorzal charlo (Turdus viscivorus).',
+      'Las postas históricas del Camino Real en San Luis y Córdoba estaban separadas entre sí por cuatro a seis leguas (unos 20 a 30 kilómetros), la distancia que los caballos podían recorrer antes de necesitar descanso y agua fresca.',
     worldChristmas: [
       {
-        region: 'Inglaterra Victoriana',
-        traditionTitle: 'El Kissing Bough (El ramo de bienvenida inglés)',
+        region: 'San Luis (Sierras de San Luis, Carolina y Merlo)',
+        traditionTitle: 'El farol encendido en la galería y las hierbas aromáticas serranas',
         description:
-          'Antes de que el árbol de Navidad alemán se popularizara en toda Gran Bretaña en la década de 1840, el adorno central de las casas inglesas era el Kissing Bough: una esfera trenzada con aros de sauce, ramas de pino, manzanas, velas y un ramillete de muérdago colgando en su base.',
+          'En los pueblos serranos puntanos, las galerías iluminadas con faroles cálidos se perfuman en diciembre con peperina, cedrón y poleo recién recolectados junto a los arroyos.',
         historicalContext:
-          'Tradición ampliamente difundida en Inglaterra durante los períodos georgiano y temprano victoriano (siglos XVIII y XIX).'
+          'Tradición hospitalaria de las postas cuyanas y serranas nacida en el siglo XVIII a lo largo de la ruta hacia Mendoza y San Juan.'
       }
     ],
     interactiveType: 'antique_letters_flipbook',
     interactiveFolios: [
       {
-        tab: 'Pergamino I · Plinio el Viejo (Siglo I d. C.)',
-        heading: 'El Viscum album sobre el roble sagrado',
-        quoteOrSource: 'Naturalis Historia, Libro XVI, capítulo 95',
-        body: '«No debemos olvidar la admiración que los galos sienten por el muérdago. Los druidas no consideran nada más sagrado que el muérdago y el árbol sobre el que crece, siempre que sea un roble... Lo llaman en su lengua con un nombre que significa "el que todo lo cura".»'
+        tab: 'Crónica I · Las postas del Camino Real (1785)',
+        heading: 'La luz que se veía a dos leguas en la travesía',
+        quoteOrSource: 'Relatos de viajeros del Camino Real entre el Río de la Plata y Cuyo',
+        body: '«Cuando la noche cerraba sobre los montes puntanos y sólo quedaba el brillo de las estrellas australes, el maestro de posta mandaba encender el farol de sebo o aceite en el horcón principal de la galería. Ningún viajero que llamara a esa puerta en vísperas de Navidad quedaba sin su plato caliente ni su jarro de agua fresca de pozo.»'
       },
       {
-        tab: 'Pergamino II · Washington Irving (1820)',
-        heading: 'El ritual de las bayas blancas en la casa inglesa',
-        quoteOrSource: 'The Sketch Book of Geoffrey Crayon, Gent. ("Christmas Eve")',
-        body: '«El muérdago sigue colgado en las granjas y cocinas antiguas, donde cada joven tiene el privilegio de saludar con un beso de paz bajo sus ramas, arrancando cada vez una baya blanca, hasta que cuando se terminan las bayas cesa el encantamiento de la rama.»'
+        tab: 'Crónica II · Las cartas de diciembre',
+        heading: 'El aviso de llegada para las fiestas',
+        quoteOrSource: 'Archivo epistolar familiar de Don Julián',
+        body: '«Querida madre: si Dios quiere estaremos llegando en el coche del día 23 por la tarde. No se ponga en gastos grandes; con que nos espere el mate con peperina bajo la galería y el pan casero recién sacado del horno ya tendremos la mejor Navidad del mundo.»'
       },
       {
-        tab: 'Pergamino III · Charles Dickens (1836)',
-        heading: 'La reconciliación bajo la rama en Dingley Dell',
-        quoteOrSource: 'The Pickwick Papers, Capítulo XXVIII ("A Good-Humoured Christmas Chapter")',
-        body: 'En su primera gran novela, Dickens retrató al bondadoso señor Pickwick siendo recibido con alegría bajo la rama de muérdago colgada en el salón de Manor Farm, consagrando la planta en el imaginario victoriano como emblema de hospitalidad y concordia.'
+        tab: 'Crónica III · El símbolo del umbral iluminado',
+        heading: 'La luz que aguarda en la ventana',
+        quoteOrSource: 'Reflexión de Rincón Zen – Espacios Liminales',
+        body: '«Todo umbral iluminado es un espacio liminal entre el camino y el abrazo. Dejar una luz encendida en el patio o en el balcón durante las noches de diciembre es decirle a la vida que seguimos esperando con el corazón abierto.»'
       }
     ],
     contemplativeInvitation:
-      'Desplegá los tres pergaminos botánicos y literarios del herbario de Winterbourne para leer los fragmentos históricos de Plinio el Viejo, Washington Irving y Charles Dickens.',
+      'Leé las tres crónicas de viajeros y cartas de diciembre guardadas en el cuaderno de ruta de las postas serranas.',
     references: [
       {
         category: 'Hecho histórico',
         detail:
-          'Plinio el Viejo, Naturalis Historia (Libro XVI, 95), siglo I d. C., sobre el ritual celta de recolección del muérdago.'
+          'Sistema colonial de postas reales establecido en el Virreinato del Río de la Plata en la segunda mitad del siglo XVIII.'
       },
       {
-        category: 'Fuente institucional',
+        category: 'Relato bíblico',
         detail:
-          'Royal Botanic Gardens, Kew (Londres): archivo histórico y etnobotánico del Viscum album en las tradiciones invernales británicas.'
+          'El viaje de José y María desde Nazaret hasta Belén y la búsqueda de posada (Evangelio según San Lucas 2, 1–7).'
       }
     ]
   },
   {
     id: 'dia-08',
     day: 8,
-    storyTitle: 'María y la Inmaculada Concepción',
-    treasureName: 'Lirio blanco',
-    treasureSubtitle: 'Flor de azucena o lirio blanco, emblema tradicional en la iconografía mariana',
+    storyTitle: 'El 8 de diciembre en la Argentina: el día en que se arma el arbolito',
+    treasureName: 'Flor de Jacarandá y Estrella del Árbol',
+    treasureSubtitle: 'El ritual familiar argentino que une la fe mariana con las flores de diciembre',
     pageLayout: 'illuminated_chronicle',
-    villageLocation: {
-      buildingName: 'Iglesia Parroquial de la Aldea',
-      architecturalDetail: 'Rosetón y portal gótico iluminado en el centro de la plaza',
-      x: 61,
-      y: 35
-    },
+    villageLocation: loc(8),
     winterbourneIntro:
-      '«Hoy, 8 de diciembre, las campanas de nuestra iglesia suenan desde temprano y en muchísimos hogares —particularmente en España, Italia y América Latina— es el día elegido para armar el árbol y el pesebre. Junto al altar florece un lirio blanco; permitime contarte la historia y el significado exacto de esta celebración, que a menudo suele confundirse.»',
+      '«¡Hoy es 8 de diciembre! Preguntale a cualquier argentino qué se hace este día y te va a contestar sin dudar: hoy se saca la caja con los adornos, se desenredan las lucecitas y se arma en familia el arbolito y el pesebre. Mirá los jacarandás en flor de Tucumán brillando con las primeras guirnaldas.»',
     mainStory: [
-      'El 8 de diciembre ocupa un lugar muy especial en el calendario cultural y religioso de numerosos países de tradición católica, entre ellos la Argentina, donde marca tradicionalmente el día en que las familias reúnen las cajas de adornos para armar el árbol de Navidad y disponer las figuras del pesebre.',
-      'Desde el punto de vista histórico y teológico, es fundamental realizar una distinción precisa que con frecuencia se presta a confusión en el lenguaje popular: la festividad de la Inmaculada Concepción no se refiere a la concepción virginal de Jesús en Nazaret (que se conmemora el 25 de marzo en la fiesta de la Anunciación), sino al nacimiento e inicio de la vida de la propia María, madre de Jesús.',
-      'Según la doctrina católica —cuyas raíces litúrgicas se remontan en Oriente al siglo VII con la fiesta de la Concepción de Santa Ana y que se difundió en Europa occidental entre los siglos IX y XV, siendo definida formalmente por Pío IX en 1854 en la bula Ineffabilis Deus—, María fue preservada de toda mancha de pecado original desde el primer instante de su concepción por sus padres, Joaquín y Ana, en atención a su futura misión como madre del Redentor.',
-      'En la historia de la pintura europea, especialmente durante el Siglo de Oro español con artistas como Bartolomé Esteban Murillo, Francisco de Zurbarán y Diego Velázquez, esta celebración dio origen a una iconografía luminosa y serena: María joven vestida de blanco y manto azul celeste, rodeada de luz dorada, estrellas y azucenas o lirios blancos (Lilium candidum), flor que desde la Edad Media simbolizaba la transparencia del alma y la disposición interior.'
+      'Si hay una fecha que marca el comienzo oficial de la Navidad en cada rincón de la República Argentina, esa es el 8 de diciembre. A diferencia de otros países donde el árbol se decora recién en la víspera del 24 o después de fines de noviembre, en la Argentina el armado del arbolito y del pesebre está indisolublemente unido al Día de la Inmaculada Concepción de María, feriado nacional y jornada de profunda tradición familiar.',
+      'En Tucumán —el «Jardín de la República»—, el 8 de diciembre se vive rodeado de un paisaje deslumbrante: las copas lilas de los jacarandás, el perfume embriagador de los azahares de los limoneros y las primeras flores rojas del ceibo y del lapacho. En las casas tucumanas, como en las de todo el país, la tarde del día 8 es el momento de bajar del altillo o del armario las cajas donde durmieron todo el año las esferas de colores, las guirnaldas y las figuritas del pesebre.',
+      'La historia del árbol de Navidad en nuestro territorio tiene además un capítulo pionero documentado: ya en diciembre de 1807 y luego en la década de 1820, familias británicas e irlandesas residentes en Buenos Aires y más tarde los inmigrantes centroeuropeos e italianos introdujeron la costumbre del árbol decorado, que se entrelazó rápidamente con la tradición hispano-criolla del pesebre al pie del tronco.',
+      'Armar el arbolito el 8 de diciembre con los hijos o los nietos —recordando de quién era cada adorno antiguo y colocando el pesebre debajo con el Niño guardado hasta la medianoche del 24— es el verdadero pórtico emocional de nuestra Navidad.'
     ],
     symbolMeaning:
-      'El lirio o azucena blanca simboliza la limpidez de intención, la integridad del corazón y la preparación luminosa del hogar para recibir la Navidad.',
+      'El árbol encendido el 8 de diciembre junto a las flores de jacarandá y azahar simboliza el puente entre las generaciones: cada adorno colgado guarda la memoria de una Navidad vivida en familia.',
     historicalCuriosity:
-      'El color azul de los mantos marianos en las pinturas del Renacimiento y del Barroco se obtenía moliendo lapislázuli traído desde las montañas de Afganistán (azul ultramar), un pigmento más costoso que el propio oro que los pintores reservaban como signo de máximo honor.',
+      'En la Argentina existe una regla no escrita en millones de hogares: el arbolito se arma puntualmente el 8 de diciembre (Día de la Virgen) y se desarma el 6 o el 8 de enero, tras el paso de los Reyes Magos.',
     worldChristmas: [
       {
-        region: 'Argentina, Italia y España',
-        traditionTitle: 'El 8 de diciembre como inicio del armado navideño en el hogar',
+        region: 'Tucumán y Noroeste Argentino',
+        traditionTitle: 'El pesebre al pie del árbol entre flores de verano',
         description:
-          'En la Argentina y gran parte del mundo hispanohablante e italiano, el 8 de diciembre es el día tradicional en que las familias arman juntas el árbol de Navidad y el pesebre doméstico, iniciando formalmente el clima festivo en las casas.',
+          'En Tucumán y en todo el norte argentino, el árbol decorado nunca está solo: a su base se extiende el pesebre familiar rodeado de musgo, piedras de cerro, ramitas frescas y flores de estación.',
         historicalContext:
-          'Costumbre familiar consolidada entre fines del siglo XIX y mediados del siglo XX al coincidir el feriado litúrgico de la Inmaculada Concepción con el inicio de las semanas centrales del Adviento.'
+          'Síntesis cultural argentina entre la devoción mariana del 8 de diciembre, el pesebre hispano-andino y el árbol navideño introducido en el siglo XIX.'
       }
     ],
     interactiveType: 'contemplative_seal',
     contemplativeInvitation:
-      'Estampá el sello de lacre dorado sobre esta página del manuscrito para conservar el lirio blanco en tu Armario de Navidad y reflexionar sobre qué rincón de tu casa o de tu día querés preparar con serenidad.',
+      'Estampá el sello dorado del 8 de diciembre en el libro de Don Julián para dejar inaugurado simbólicamente el arbolito y el pesebre de nuestro pueblo.',
     references: [
       {
         category: 'Tradición religiosa',
         detail:
-          'Distinción teológica e histórica entre la Inmaculada Concepción de María (8 de diciembre, bula Ineffabilis Deus de 1854) y la Anunciación o concepción virginal de Jesús (25 de marzo, Lucas 1, 26–38).'
+          'Solemnidad de la Inmaculada Concepción de María (8 de diciembre), fecha adoptada en la Argentina e Italia para el armado familiar del árbol y del pesebre.'
       },
       {
-        category: 'Fuente institucional',
+        category: 'Hecho histórico',
         detail:
-          'Museo Nacional del Prado (Madrid): colección iconográfica de Las Inmaculadas de Bartolomé Esteban Murillo (siglo XVII).'
+          'Registros del siglo XIX sobre los primeros árboles de Navidad decorados en el Río de la Plata y su adopción popular en todo el país.'
       }
     ]
   },
   {
     id: 'dia-09',
     day: 9,
-    storyTitle: 'La estrella que guio a los Magos',
-    treasureName: 'Estrella dorada',
-    treasureSubtitle: 'Rosa estelar de ocho puntas forjada en latón dorado por los astrónomos de la aldea',
-    pageLayout: 'cartographer_ledger',
-    villageLocation: {
-      buildingName: 'Observatorio Astronómico de la Torre',
-      architecturalDetail: 'Cúpula de cobre y piedra donde el telescopio apunta al cielo invernal',
-      x: 77,
-      y: 23
-    },
+    storyTitle: 'Guitarras y bombos en la noche cálida: los villancicos de Salta',
+    treasureName: 'Guitarra Criolla y Bombo Legüero',
+    treasureSubtitle: 'El latido folklórico que transforma el villancico en oración de nuestra tierra',
+    pageLayout: 'antiquarian_folio',
+    villageLocation: loc(9),
     winterbourneIntro:
-      '«Subamos por la escalera de caracol hasta la torre del observatorio. El viejo astrónomo de nuestra aldea tiene abiertos sus mapas celestes sobre la mesa. Desde hace dos mil años, tanto los creyentes como los científicos se han detenido a contemplar el misterio de la Estrella de Belén.»',
+      '«Acercate a ese balcón colonial de madera tallada. ¿Escuchás ese rasgueo de guitarra criolla acompañado por el latido profundo del bombo legüero? En Salta, la Navidad se canta con ritmo de zamba, de bailecito y de villancico norteño bajo las estrellas.»',
     mainStory: [
-      'Pocas imágenes navideñas poseen una fuerza poética tan universal como la de unos viajeros sabios que atraviesan el desierto nocturno guiados por un astro en el cielo. El relato procede exclusivamente del Evangelio según San Mateo (2, 1–12), donde se cuenta que unos magos (mágoi en griego, término que designaba a los eruditos, sacerdotes y astrónomos de tradición persa o babilónica) llegaron desde Oriente a Jerusalén preguntando por el rey recién nacido, pues habían «visto levantarse su estrella».',
-      'A lo largo de la historia, la Estrella de Belén ha sido estudiada desde dos perspectivas complementarias: su profundo sentido teológico y simbólico dentro del texto bíblico, y las hipótesis astronómicas formuladas por observadores del cielo para identificar posibles fenómenos celestes ocurridos hacia el final del reinado de Herodes el Grande (entre los años 7 y 4 a. C.).',
-      'En el ámbito del arte y la astronomía, dos grandes hitos marcaron esta búsqueda. El primero ocurrió hacia el año 1305, cuando el pintor italiano Giotto di Bondone, al pintar la Adoración de los Magos en la Capilla de los Scrovegni en Padua, representó la estrella de Belén con una brillante cola dorada, inspirado con gran probabilidad por el paso del cometa Halley que él mismo había observado a simple vista en 1301.',
-      'El segundo gran hito tuvo lugar en diciembre de 1603, cuando el célebre astrónomo alemán Johannes Kepler observó desde Praga una extraordinaria conjunción planetaria entre Júpiter y Saturno en la constelación de Piscis. Al calcular las órbitas hacia el pasado, Kepler descubrió que en el año 7 a. C. se había producido una triple conjunción rarísima de Júpiter y Saturno. Ya se trate de un fenómeno astronómico real, de una supernova registrada por cronistas orientales en el año 5 a. C. o de un signo teológico de luz universal, la estrella recuerda a toda la humanidad la vocación de levantar la mirada y ponerse en camino.'
+      'La Navidad argentina posee uno de los tesoros musicales más ricos y originales de América Latina: el cancionero folklórico navideño. Mientras en otros lugares los villancicos suenan a campanas de trineo, en la provincia de Salta y en todo el noroeste argentino el nacimiento de Jesús se celebra con guitarra criolla, bombo legüero, charango y quena, en melodías que brotan directamente del paisaje de los valles y cerros.',
+      'Desde la época colonial, las familias salteñas conservaron los antiguos romances y coplas navideñas españolas, pero con el correr de las generaciones el oído criollo e indígena les imprimió los ritmos de la tierra. En los patios de Salta capital, de Cafayate, de Cachi y de San Carlos, durante las nueve noches previas a la Navidad se reza y se canta la Novena del Niño Dios: los vecinos y los chicos del barrio se reúnen frente al pesebre familiar para entonar villancicos tradicionales acompañados por guitarras y cajas.',
+      'Grandes poetas y músicos salteños del siglo XX —como Jaime Dávalos, Eduardo Falú, Gustavo «Cuchi» Leguizamón, Juan Carlos Dávalos y Los Chalchaleros— llevaron esa sensibilidad navideña del norte a toda la Argentina. Sus poesías describen a un Niño Jesús que nace entre pastores de poncho, cerros colorados y estrellas calchaquíes.',
+      'Escuchar una guitarra criolla punteando un villancico en la penumbra tibia de una galería salteña demuestra que la fe y la belleza hablan siempre con el acento del lugar donde se ama.'
     ],
     symbolMeaning:
-      'La estrella dorada simboliza la orientación interior, el diálogo entre la fe y el conocimiento, y la luz que guía a quienes se animan a buscar más allá de sus fronteras conocidas.',
+      'La guitarra criolla y el bombo legüero simbolizan la identidad musical argentina puesta al servicio del misterio navideño: la madera y el cuero que cantan la alegría del pueblo.',
     historicalCuriosity:
-      'En recuerdo de aquella observación histórica de Giotto en la Capilla de los Scrovegni (1305), la Agencia Espacial Europea bautizó con el nombre de «Misión Giotto» a la sonda espacial que en 1986 fotografió por primera vez de cerca el núcleo del cometa Halley.',
-    interactiveType: 'solstice_astronomy',
+      'El musicólogo argentino Juan Alfonso Carrizo recopiló en sus monumentales Cancioneros Populares de Salta, Jujuy, Tucumán, Catamarca y La Rioja cientos de coplas y villancicos tradicionales transmitidos oralmente desde los siglos XVII y XVIII.',
+    worldChristmas: [
+      {
+        region: 'Salta (Valles Calchaquíes y Valle de Lerma)',
+        traditionTitle: 'Las novenas cantadas y los coros de niños en los patios',
+        description:
+          'Entre el 16 y el 24 de diciembre, los patios salteños abren sus puertas para que los niños del barrio canten villancicos frente al pesebre, recibiendo al final jugo fresco, masas caseras y empanadillas dulces.',
+        historicalContext:
+          'Tradición documentada en los cancioneros folklóricos del Noroeste Argentino por Juan Alfonso Carrizo y Carlos Vega en la primera mitad del siglo XX.'
+      }
+    ],
+    interactiveType: 'antique_letters_flipbook',
+    interactiveFolios: [
+      {
+        tab: 'Cancionero I · Las coplas del Niño en los Valles',
+        heading: 'La tradición oral recopilada por Juan Alfonso Carrizo',
+        quoteOrSource: 'Cancionero Popular de Salta (1933)',
+        body: 'En los valles salteños, los pastores y cantores populares conservaron durante más de tres siglos cuartetas octosílabas donde se le ofrecen al Niño recién nacido dones propios de la tierra: un corderito blanco, miel de los montes, quesillos frescos y flores de cardón.'
+      },
+      {
+        tab: 'Cancionero II · Jaime Dávalos y la poesía navideña salteña',
+        heading: 'El pesebre con paisaje de cerros y algarrobos',
+        quoteOrSource: 'Patrimonio poético y musical de Salta (Siglo XX)',
+        body: 'Los grandes poetas salteños renovaron el villancico argentino al situar la Nochebuena bajo el cielo del trópico de Capricornio: allí los Reyes Magos bajan por las cuestas pedregosas guiados por el lucero del alba y los pastores tocan la quena junto al río.'
+      },
+      {
+        tab: 'Cancionero III · Los instrumentos del villancico criollo',
+        heading: 'Madera de algarrobo, parche de cuero y cuerdas',
+        quoteOrSource: 'Archivo musical de Don Julián',
+        body: 'A diferencia del órgano europeo, el villancico criollo se sostiene sobre el diálogo entre el rasgueo rítmico de la guitarra de seis cuerdas y el golpe grave en el aro y el parche del bombo legüero, cuyo sonido puede oírse a leguas en el silencio de la noche.'
+      }
+    ],
     contemplativeInvitation:
-      'Utilizá el astrolabio del observatorio para explorar las hipótesis históricas de Giotto (1301) y Johannes Kepler (1603) sobre el cielo de Belén.',
+      'Consultá los tres pliegos del Cancionero Folklórico Navideño de Salta para conocer la historia de sus coplas, poetas e instrumentos.',
     references: [
       {
-        category: 'Relato bíblico',
-        detail: 'Evangelio según San Mateo, capítulo 2, versículos 1 al 12.'
+        category: 'Patrimonio musical argentino',
+        detail:
+          'Juan Alfonso Carrizo (1933): Cancionero Popular de Salta, relevamiento documental de romances y villancicos tradicionales del Noroeste.'
       },
       {
-        category: 'Hecho histórico',
+        category: 'Leyenda y folclore',
         detail:
-          'Johannes Kepler, De Stella Nova in Pede Serpentarii (Praga, 1606), cálculo histórico de la triple conjunción de Júpiter y Saturno del año 7 a. C.'
-      },
-      {
-        category: 'Fuente institucional',
-        detail:
-          'Cappella degli Scrovegni (Padua) y Agencia Espacial Europea (ESA): documentación sobre el fresco de la Adoración de los Magos de Giotto (c. 1305).'
+          'La Novena del Niño Dios cantada con guitarra y bombo en los hogares y capillas de los Valles Calchaquíes.'
       }
     ]
   },
   {
     id: 'dia-10',
     day: 10,
-    storyTitle: 'Los mercados navideños europeos',
-    treasureName: 'Casita de madera',
-    treasureSubtitle: 'Miniatura artesanal de un puesto de madera con tejado nevado y farolillo cálido',
-    pageLayout: 'antiquarian_folio',
-    villageLocation: {
-      buildingName: 'Plaza del Mercado Navideño',
-      architecturalDetail: 'Puestos de madera iluminados junto al gran abeto central de la plaza',
-      x: 67,
-      y: 73
-    },
+    storyTitle: 'Adoraciones entre cardones: el Huachitorito y las cintas de Jujuy',
+    treasureName: 'Quena y Charango de la Quebrada',
+    treasureSubtitle: 'Instrumentos andinos que acompañan la danza de los pastores frente al pesebre',
+    pageLayout: 'illuminated_chronicle',
+    villageLocation: loc(10),
     winterbourneIntro:
-      '«Escuchá el murmullo que llega desde la plaza empedrada. Los carpinteros han levantado las casitas de madera alrededor del abeto y el aire huele a almendras tostadas, canela y madera recién tallada. Estos mercados de invierno tienen más de seiscientos años de historia.»',
+      '«Mirá hacia los cerros colorados con cardones que abrazan nuestro pueblo. En la Quebrada de Humahuaca y en toda la provincia de Jujuy, la Navidad no solo se canta: se baila frente al pesebre trenzando cintas de colores al compás del Huachitorito.»',
     mainStory: [
-      'Cuando cae la tarde en las plazas históricas de Europa central, las pequeñas casitas de madera con techos a dos aguas e iluminación cálida transforman el frío de diciembre en un espacio de encuentro comunitario. Los mercados navideños —conocidos en alemán como Christkindlmärkte o Weihnachtsmärkte— no nacieron como una atracción turística moderna, sino como ferias medievales indispensables para que los habitantes de las ciudades amuralladas pudieran abastecerse antes de las grandes nevadas.',
-      'El antecedente documentado más antiguo se remonta al año 1296 en Viena, cuando el duque Alberto I de Habsburgo concedió a los comerciantes y artesanos locales el privilegio de organizar un «Mercado de Diciembre» (Dezembermarkt) de catorce días. Poco más de un siglo después, en 1434, el elector Federico II de Sajonia autorizó en la ciudad de Dresde un mercado de un solo día en la víspera de Navidad para la venta de carne y panes festivos: el célebre Striezelmarkt, que toma su nombre del Striezel o Stollen, el pan dulce navideño relleno de frutas secas y mazapán.',
-      'A lo largo de los siglos XVI y XVII, mercados como el Christkindlesmarkt de Núremberg (documentado con certeza hacia 1628) y el Christkindelsmärik de Estrasburgo (1570) dejaron de ser únicamente puestos de alimentos para convertirse en escaparates del trabajo artesanal de las familias montañesas.',
-      'Durante los largos meses de otoño, los habitantes de regiones boscosas como los Montes Metálicos (Erzgebirge) tallaban a mano figuras de madera para el pesebre, candelabros, juguetes articulados y pirámides giratorias impulsadas por el calor de las velas, que luego llevaban a vender a las plazas iluminadas en diciembre. Así, el mercado navideño unió el oficio paciente de las manos con la alegría de reunirse en la plaza pública.'
+      'En la provincia de Jujuy —desde San Salvador y los valles hasta Tilcara, Purmamarca, Maimará, Humahuaca y la Puna—, la Navidad es una fiesta comunitaria que inunda las calles de música, color y devoción. Allí, el pesebre no es un simple adorno estático: es el centro vivo de las llamadas «adoraciones», donde grupos de niños y jóvenes conocidos como «pastorcitos» recorren los barrios bailando al son de quenas, sikus, charangos, violines y redoblantes.',
+      'El himno indiscutido de estas celebraciones norteñas es el «Huachitorito», uno de los villancicos folklóricos más famosos y queridos de la Argentina. Con su ritmo vivaz de bailecito andino y su estribillo entrañable («Al Niño Dios le llevamos / un ponchito de color, / un chulito muy serrano, / zapatitos de algodón... / ¡Huachi-torito, torito del corralito!»), la canción expresa con ternura infinita cómo el pueblo abriga a Jesús recién nacido con sus propias prendas andinas.',
+      'Junto al canto se despliega en Jujuy la danza tradicional del palo de cintas frente al pesebre: los adoradores sostienen largas cintas de colores sujetas a un mástil y, mientras giran danzando al compás de la música, van tejiendo y destejiendo una trenza multicolor que simboliza la unión de toda la comunidad alrededor del Niño.',
+      'Ver bailar a los pastorcitos jujeños bajo el cielo azul profundo de la Quebrada nos enseña que la alegría espiritual también se expresa con el cuerpo entero y en comunidad.'
     ],
     symbolMeaning:
-      'La casita de madera del mercado simboliza la calidez de la comunidad en medio del invierno, la valoración del oficio artesanal y la alegría del encuentro en la plaza.',
+      'La quena y el charango simbolizan la ofrenda humilde y alegre del mundo andino: la caña y la madera que transforman el viento de la montaña en alabanza.',
     historicalCuriosity:
-      'El tradicional pan dulce Stollen de Dresde debía su forma alargada y su cobertura blanca de azúcar impalpable a un simbolismo medieval muy preciso: representaba al Niño Jesús envuelto en sus pañales blancos.',
+      'En Tilcara y Humahuaca existen familias que custodian «Niños Dios» centenarios de madera o pasta policromada; las bandas de sikuris y cuadrillas de pastorcitos ensayan desde fines de noviembre los pasos de adoración y el trenzado de cintas.',
     worldChristmas: [
       {
-        region: 'Montes Metálicos (Erzgebirge, Alemania)',
-        traditionTitle: 'Las pirámides navideñas artesanales (Weihnachtspyramiden)',
+        region: 'Jujuy (Quebrada de Humahuaca y Puna)',
+        traditionTitle: 'El baile de las cintas y las cuadrillas de pastorcitos adoradores',
         description:
-          'Estructuras de madera tallada de varios pisos con escenas del nacimiento o del bosque, coronadas por una hélice superior. Al encender las velas en la base, el aire caliente asciende y hace girar suavemente los carruseles de figuras pintadas a mano.',
+          'Durante diciembre y hasta el Día de Reyes, las cuadrillas de adoradores visitan los pesebres de las casas jujeñas realizando figuras coreográficas como la trenza, el remolino y la canasta en honor al Niño Jesús.',
         historicalContext:
-          'Desarrolladas en el siglo XVIII por los mineros de la región de Sajonia, quienes aplicaron el diseño de los malacates mineros a la artesanía navideña familiar.'
+          'Patrimonio cultural vivo de la Quebrada de Humahuaca (declarada Paisaje Cultural de la Humanidad por la UNESCO en 2003).'
       }
     ],
     interactiveType: 'european_traditions_map',
     contemplativeInvitation:
-      'Explorá en el mapa los mercados históricos de Viena (1296), Dresde (1434), Estrasburgo (1570) y Núremberg (1628) y sus artesanías tradicionales.',
+      'Explorá en el mapa cultural de Don Julián las tradiciones navideñas del Noroeste y de cada región de nuestro país.',
     references: [
       {
-        category: 'Hecho histórico',
+        category: 'Patrimonio musical argentino',
         detail:
-          'Privilegio ducal de Alberto I en Viena (1296) y decreto de Federico II de Sajonia autorizando el Striezelmarkt de Dresde en 1434 (Archivo Estatal de Sajonia).'
+          'El «Huachitorito», villancico tradicional del norte argentino en ritmo de bailecito, difundido nacionalmente por recopiladores y conjuntos folklóricos en el siglo XX.'
+      },
+      {
+        category: 'Fuente institucional',
+        detail:
+          'UNESCO (2003): Declaratoria de la Quebrada de Humahuaca (Jujuy) como Patrimonio Cultural y Natural de la Humanidad.'
       }
     ]
   },
   {
     id: 'dia-11',
     day: 11,
-    storyTitle: 'El fuego de Yule',
-    treasureName: 'Tronco encendido',
-    treasureSubtitle: 'Leño de roble crepitante cuyas brasas abrigan la noche más larga',
+    storyTitle: 'Bajo la sombra del algarrobo: vidalas navideñas de Santiago del Estero',
+    treasureName: 'Caja Vidala y Vaina de Algarrobo',
+    treasureSubtitle: 'El canto ancestral de la Madre de Ciudades entre el monte y el río Dulce',
     pageLayout: 'botanical_herbarium',
-    villageLocation: {
-      buildingName: 'Chimenea Mayor de la Posada',
-      architecturalDetail: 'Hogar de piedra donde arde el gran tronco de roble durante las noches de diciembre',
-      x: 47,
-      y: 67
-    },
+    villageLocation: loc(11),
     winterbourneIntro:
-      '«Sentate cerca del hogar de piedra y mirá cómo saltan las chispas doradas sobre el leño de roble. En toda Europa, desde las tierras altas de Escocia hasta los valles de Cataluña y Provenza, elegir un gran tronco para encenderlo en la víspera de la Navidad fue durante siglos el corazón mismo de la casa.»',
+      '«En esa casa de adobe color ocre que ves junto a la calle empedrada se respira el alma de Santiago del Estero, nuestra Madre de Ciudades. Allí la Navidad huele a algarroba madura, a pan casero en horno de barro y a vidalas cantadas en castellano y en quichua.»',
     mainStory: [
-      'Antes de la electricidad y de las estufas modernas, la chimenea o el hogar central no era un elemento decorativo: era el centro vital donde se cocinaba, se contaban historias, se secaban las ropas húmedas de nieve y se reunía toda la familia cuando caía la noche a las cuatro de la tarde. En ese contexto nació en diversas regiones de Europa la tradición del «Tronco de Navidad» o «Leño de Yule».',
-      'La palabra inglesa Yule procede del término germánico y nórdico antiguo Jól, que designaba los meses invernales de diciembre y enero y las fiestas de mitad de invierno en Escandinavia (mencionadas en sagas medievales como la Heimskringla de Snorri Sturluson). Con la cristianización de las islas británicas y Escandinavia entre los siglos VIII y XI, el término Yule pasó a utilizarse como sinónimo vernáculo del tiempo de Navidad.',
-      'Costumbres muy similares, con raíces rurales propias, florecieron en toda la Europa mediterránea y alpina: el Cacho Fio en la Provenza francesa, el Ceppo en la Toscana italiana, el Badnjak en los Balcanes y el Tió de Nadal en Cataluña y Aragón. En la Inglaterra del siglo XVII —como lo describió el poeta Robert Herrick en 1648 en su poema Ceremonies for Christmasse—, la familia iba al bosque a elegir un gran tronco de roble o fresno, lo llevaba a la casa entre cantos y lo encendía utilizando un fragmento de carbón guardado del tronco del año anterior.',
-      'El leño debía arder lentamente, sin apagarse del todo, durante los doce días de la Navidad hasta la Epifanía. Aquel fuego continuo representaba la hospitalidad ininterrumpida del hogar y la continuidad afectiva entre el año que terminaba y el que estaba por nacer. En el siglo XIX, cuando las pequeñas estufas de hierro reemplazaron a las grandes chimeneas abiertas, los pasteleros franceses transformaron aquel antiguo leño en el famoso postre enrollado de chocolate llamado Bûche de Noël.'
+      'Fundada en 1553, Santiago del Estero es la ciudad más antigua del territorio argentino, el punto desde donde partieron las expediciones que fundaron gran parte de las capitales del norte y del centro del país. En los patios de tierra barrida del monte santiagueño, a la sombra fresca del algarrobo blanco —a quien los antiguos llamaban reverencialmente «el Árbol» por excelencia—, diciembre tiene una musicalidad y una hondura espiritual únicas.',
+      'En diciembre maduran las vainas doradas del algarrobo, con las que desde tiempos prehispánicos y coloniales se elaboran la harina dulce de algarroba, el patay y la aloja fresca para las fiestas. Alrededor de los pesebres armados bajo el alero de los ranchos y casonas, los cantores santiagueños entonan vidalas navideñas y villancicos bilingües donde el castellano se entrelaza dulcemente con el quichua santiagueño (*Runa Simi*), lengua viva que late en el corazón de la provincia.',
+      'Autores fundamentales de la cultura santiagueña —como Andrés Chazarreta, don Sixto Palavecino, Homero Manzi, los Hermanos Ábalos y Cristóforo Juárez— rescataron y compusieron villancicos, chacareras y vidalas dedicadas a la Nochebuena en el monte. En esos versos, el Niño Dios duerme en una cunita de quebracho y mistol mientras el violín sachero y la caja vidalera lo arrullan bajo el calor estival.',
+      'La Navidad santiagueña nos recuerda nuestras raíces más antiguas: la sabiduría de una tierra que sabe transformar la austeridad del monte en fiesta, poesía y hospitalidad sin límites.'
     ],
     symbolMeaning:
-      'El tronco encendido simboliza el calor de la hospitalidad familiar, la memoria que une a las generaciones y la luz que abriga en la intemperie.',
+      'La caja vidalera y el fruto del algarrobo simbolizan la raíz profunda de la tierra argentina: la memoria ancestral que alimenta el cuerpo con su fruto y el alma con su canto.',
     historicalCuriosity:
-      'El poema de Robert Herrick de 1648 (publicado en su libro Hesperides) especificaba que conservar un pequeño trozo carbonizado del tronco de Navidad bajo la cama durante el resto del año era considerado por los campesinos ingleses como una protección simbólica para que ningún incendio dañara la casa.',
+      'El patriarca del folklore argentino, el santiagueño Andrés Chazarreta (1876–1960), recopiló a comienzos del siglo XX antiguos villancicos y danzas de adoración que las familias santiagueñas conservaban desde el siglo XVII.',
     worldChristmas: [
       {
-        region: 'Cataluña y Aragón (España)',
-        traditionTitle: 'El Tió de Nadal',
+        region: 'Santiago del Estero (Río Dulce, Salavina y Loreto)',
+        traditionTitle: 'Los villancicos en quichua santiagueño y el pesebre de monte',
         description:
-          'Un tronco de madera al que los niños de la casa cuidan durante diciembre cubriéndolo con una manta para que no pase frío y alimentándolo cada noche con cáscaras de fruta, hasta que en Nochebuena «entrega» turrones, barquillos y dulces bajo la manta al compás de canciones tradicionales.',
+          'En comunidades rurales y urbanas de Santiago del Estero se cantan coplas al Niño Jesús combinando versos en quichua y castellano, acompañados por violín sachero, guitarra y bombo.',
         historicalContext:
-          'Evolución lúdica y familiar del antiguo tizón o tronco de Navidad pirenaico que daba calor y luz al hogar campesino en invierno.'
+          'Permanencia histórica del quichua santiagueño y del cancionero religioso popular en la diócesis y ciudad más antigua de la Argentina (siglo XVI).'
       }
     ],
     interactiveType: 'european_traditions_map',
     contemplativeInvitation:
-      'Explorá en el mapa las distintas tradiciones europeas del leño navideño: el Yule Log británico, el Tió catalán y el Cacho Fio provenzal.',
+      'Recorré el mapa interactivo de las regiones argentinas y descubrí cómo el monte santiagueño celebra la llegada de la Navidad.',
     references: [
       {
         category: 'Hecho histórico',
         detail:
-          'Robert Herrick, Hesperides (Londres, 1648): primer registro literario detallado de las costumbres inglesas del Christmas Log.'
+          'Santiago del Estero (1553), primera ciudad permanente fundada en territorio argentino y cuna histórica de las misiones y tradiciones del norte.'
       },
       {
-        category: 'Leyenda y folclore',
+        category: 'Patrimonio musical argentino',
         detail:
-          'Tradiciones regionales europeas del leño invernal: Tió de Nadal (Cataluña), Cacho Fio (Provenza) y Ceppo (Italia).'
+          'Recopilaciones folklóricas de Andrés Chazarreta y tradición poético-musical bilingüe (quichua-castellano) de Santiago del Estero.'
       }
     ]
   },
   {
     id: 'dia-12',
     day: 12,
-    storyTitle: 'El primer pesebre de Greccio',
-    treasureName: 'Pesebre en miniatura',
-    treasureSubtitle: 'Pequeño establo de madera y piedra con el pesebre iluminado bajo la gruta',
+    storyTitle: 'El pesebre de arcilla roja y el Tinkunaco de La Rioja',
+    treasureName: 'Pesebre Artesanal de Arcilla',
+    treasureSubtitle: 'Figuras modeladas en barro cocido que celebran la paz y el encuentro',
     pageLayout: 'illuminated_chronicle',
-    villageLocation: {
-      buildingName: 'Atrio de la Iglesia Parroquial',
-      architecturalDetail: 'Arco de piedra iluminado con antorchas donde se dispone el nacimiento',
-      x: 59,
-      y: 61
-    },
+    villageLocation: loc(12),
     winterbourneIntro:
-      '«Acercate a esta lámina miniada con bordes de oro. Hace exactamente ochocientos años, en una aldea montañosa de Italia muy parecida a la nuestra, un hombre sencillo pensó que las personas necesitaban ver con sus propios ojos la humildad de Belén. Así nació en Greccio el primer pesebre de la historia.»',
-    illustrationUrl: '/src/assets/images/greccio_nativity_scene_illustration_1796141559135.jpg',
+      '«Hoy quiero detenerme con vos frente a esta lámina tan especial. Así como en 1223 San Francisco de Asís armó en Greccio el primer pesebre viviente de la historia, en La Rioja esa semilla franciscana dio a luz los pesebres de arcilla roja y la emocionante ceremonia del Tinkunaco.»',
     mainStory: [
-      'En el invierno del año 1223, Francisco de Asís —quien pocos años antes había viajado como peregrino a Tierra Santa— llegó a la pequeña localidad montañosa de Greccio, en el valle de Rieti, en el centro de Italia. Faltaban quince días para la Navidad cuando Francisco llamó a un amigo y vecino del lugar, un noble llamado Juan Velita, y le confió un deseo que cambiaría para siempre las tradiciones navideñas del mundo.',
-      'Según relata su primer biógrafo, Tomás de Celano, en la Vita Prima escrita apenas cinco años después (1228), Francisco le dijo a Juan: «Quiero celebrar contigo la memoria de aquel Niño que nació en Belén y contemplar, de alguna manera, con mis propios ojos la estrechez en que se halló por la falta de las cosas necesarias a un recién nacido, cómo fue reclinado en un pesebre y cómo descansó sobre el heno entre el buey y el asno».',
-      'En la noche del 24 de diciembre de 1223, los campesinos y pastores de las colinas vecinas acudieron a la gruta rocosa de Greccio portando antorchas y velas encendidas que iluminaban el bosque oscuro. Allí no había estatuas de porcelana ni figuras lujosas: solamente una cuna o comedero de madera relleno de heno fresco, un buey y un asno reales. Sobre aquel pesebre se celebró la Eucaristía de medianoche y el propio Francisco, que era diácono, cantó el Evangelio de la Natividad y predicó con inmensa ternura sobre el «Rey humilde de Belén».',
-      'A partir de aquella noche en Greccio, la costumbre de representar plásticamente el nacimiento se extendió por toda Europa. En 1291, el escultor Arnolfo di Cambio talló las primeras figuras de mármol para la basílica de Santa María la Mayor en Roma, y en los siglos XVII y XVIII los artesanos de Nápoles llevaron el arte del presepe a un nivel de virtuosismo extraordinario.'
+      'La historia universal del pesebre navideño nació en la Nochebuena de 1223 en Greccio, Italia, cuando San Francisco de Asís quiso representar con sencillez palpable la humildad del nacimiento de Jesús en Belén. Tres siglos y medio más tarde, en las Pascuas de 1593, otro franciscano —San Francisco Solano— protagonizó en tierra riojana un acontecimiento histórico que marcó para siempre la Navidad y el fin de año en la provincia de La Rioja.',
+      'Frente a un inminente enfrentamiento armado entre los conquistadores españoles y los pueblos originarios diaguitas, la mediación pacífica y el violín de Francisco Solano lograron un acuerdo de paz sellado alrededor de la figura del Niño Jesús, proclamado como «Niño Dios Alcalde» (autoridad suprema de paz y justicia). De aquel suceso histórico nació el Tinkunaco —palabra quechua que significa «encuentro»—, celebrado cada 31 de diciembre al mediodía bajo el sol ardiente de La Rioja, donde San Nicolás de Bari se inclina tres veces ante el Niño Alcalde.',
+      'Ese profundo amor riojano por el Niño Dios se refleja también en las manos de sus alfareros y artesanos. En los barrios y pueblos al pie del Velasco y del Famatina, cada diciembre se modelan con arcilla colorada de la tierra pesebres criollos donde María, José y los pastores visten tejidos norteños y están rodeados de tinajas, cabritos y cardones.',
+      'El pesebre de barro riojano nos deja una enseñanza luminosa: cuando colocamos al Niño en el centro, las divisiones ceden lugar al Tinkunaco, el verdadero encuentro entre hermanos.'
     ],
     symbolMeaning:
-      'El pesebre simboliza el asombro ante la sencillez: recordar que lo más sagrado y luminoso elige nacer en la humildad y la cercanía.',
+      'El pesebre de arcilla roja simboliza la paz nacida de la humildad: la tierra misma modelada por manos artesanas para recibir la luz del nacimiento.',
     historicalCuriosity:
-      'La presencia del buey y el asno junto al pesebre —aunque no se menciona en el relato del nacimiento de Lucas 2— fue tomada por los primeros cristianos y por San Francisco de un pasaje simbólico del profeta Isaías (1, 3): «El buey conoce a su dueño, y el asno el pesebre de su señor».',
+      'Durante el Tinkunaco riojano se entona aún hoy el «Año Nuevo Pacari», un antiquísimo himno del siglo XVI cantado en lengua quechua que celebra al Niño Jesús como lucero del alba que trae la paz.',
     worldChristmas: [
       {
-        region: 'Nápoles y Umbría (Italia)',
-        traditionTitle: 'El Presepe napolitano de la calle San Gregorio Armeno',
+        region: 'La Rioja (Capital, Chilecito y Valles del Famatina)',
+        traditionTitle: 'Los pesebres riojanos, las Pacotas y el Tinkunaco',
         description:
-          'En la tradición napolitana del siglo XVIII, el pesebre no solo muestra la gruta del nacimiento, sino que la sitúa en medio de toda una ciudad viviente: panaderos, músicos, pastores, puentes, tabernas y oficios cotidianos tallados en madera y terracota.',
+          'Durante diciembre, grupos de cantores llamados «Pacotas» visitan de noche los pesebres artesanales de los barrios riojanos entonando villancicos con guitarra y caja, preparando el espíritu para la Navidad y el Tinkunaco.',
         historicalContext:
-          'Expresa la idea cultural de que el nacimiento de Jesús no ocurre en un pasado lejano, sino en mitad de la vida cotidiana de la gente común.'
+          'Tradición histórica documentada en La Rioja desde 1593, nacida del encuentro entre la espiritualidad franciscana y el pueblo diaguita.'
       }
     ],
     interactiveType: 'nativity_explorer',
     contemplativeInvitation:
-      'Explorá los puntos interactivos de la escena de Greccio para conocer el origen histórico y simbólico de cada elemento del pesebre.',
+      'Explorá los cinco puntos interactivos del pesebre criollo para descubrir la historia de Greccio, el Tinkunaco riojano y el simbolismo de cada figura.',
+    illustrationUrl: '/src/assets/images/argentine_pesebre_quebrada_plate_1796224640735.jpg',
     references: [
       {
         category: 'Hecho histórico',
         detail:
-          'Tomás de Celano, Vita Prima S. Francisci (1228, capítulos 84–87): crónica contemporánea de la Nochebuena de Greccio del 24 de diciembre de 1223.'
+          'Primer pesebre de San Francisco de Asís en Greccio (1223) y origen histórico del Tinkunaco en La Rioja (1593) con el himno quechua Año Nuevo Pacari.'
       },
       {
-        category: 'Relato bíblico',
-        detail: 'Evangelio según San Lucas (2, 7) e Isaías (1, 3).'
+        category: 'Tradición religiosa',
+        detail:
+          'Ceremonia del Encuentro (Tinkunaco) entre el Niño Dios Alcalde y San Nicolás de Bari en la Catedral de La Rioja.'
       }
     ]
   },
   {
     id: 'dia-13',
     day: 13,
-    storyTitle: 'Santa Lucía y las tradiciones escandinavas',
-    treasureName: 'Corona de velas',
-    treasureSubtitle: 'Diadema de hojas de arándano rojo y velas encendidas que anuncian la claridad',
+    storyTitle: 'El telar y la luz de Santa Lucía en los valles de Catamarca',
+    treasureName: 'Manto Tejido en Telar Criollo',
+    treasureSubtitle: 'Urdimbre artesanal de lana y algodón que abriga la cuna de la Nochebuena',
     pageLayout: 'illuminated_chronicle',
-    villageLocation: {
-      buildingName: 'Panadería de la Plaza',
-      architecturalDetail: 'Ventana superior de donde desciende el aroma de los bollos de azafrán',
-      x: 78,
-      y: 61
-    },
+    villageLocation: loc(13),
     winterbourneIntro:
-      '«Hoy es 13 de diciembre. Antes de que amanezca, en las tierras del norte donde la noche invernal dura casi veinte horas, se abre una puerta y entra una joven vestida de blanco llevando una corona de velas encendidas sobre su cabeza. Su mismo nombre, Lucía, significa luz.»',
+      '«Un 13 de diciembre, día de Santa Lucía —protectora de la vista y de la luz—, quiero invitarte al puesto de telares de la plaza. En Catamarca, las tejedoras necesitan buena luz para cruzar hilo por hilo los mantos y ponchos que son orgullo de nuestra tierra.»',
     mainStory: [
-      'Pocas paradojas históricas son tan bellas como la de Santa Lucía: una joven nacida a fines del siglo III bajo el sol mediterráneo de Siracusa, en la isla de Sicilia, que terminó convirtiéndose en la figura más entrañable del invierno escandinavo en Suecia, Noruega, Finlandia y Dinamarca.',
-      'Históricamente, Lucía de Siracusa fue una joven cristiana siciliana que murió mártir hacia el año 304 durante la persecución de Diocleciano, tras haber repartido su dote entre los pobres de su ciudad. Su nombre deriva del sustantivo latino lux (luz). Cuando en la Edad Media los misioneros cristianos llevaron el calendario litúrgico a los países nórdicos, la festividad del 13 de diciembre adquirió allí una resonancia astronómica y simbólica extraordinaria.',
-      'Bajo el antiguo calendario juliano —que estuvo vigente en Suecia hasta mediados del siglo XVIII—, el desfase acumulado de los siglos hacía que el 13 de diciembre coincidiera prácticamente con el solsticio de invierno, la noche más larga y oscura de todo el año boreal (llamada en el folclore nórdico Lussinatten). En medio de aquella oscuridad profunda, la fiesta de la «portadora de la luz» se transformó en un ritual de esperanza y hospitalidad.',
-      'Según la tradición consolidada en Suecia desde el siglo XVIII, en la madrugada del 13 de diciembre la hija mayor de la casa —o un coro de jóvenes en escuelas, hospitales y plazas— viste una túnica blanca ceñida con una cinta roja y lleva sobre la cabeza una corona de ramas verdes con velas encendidas. Dejando sus manos libres gracias a la corona, sirve a la familia café caliente, galletas de jengibre (pepparkakor) y unos bollos dorados en forma de espiral horneados con azafrán llamados lussekatter.'
+      'El 13 de diciembre la tradición cristiana conmemora a Santa Lucía, cuyo nombre proviene del latín *lux* («luz»). En numerosos pueblos de la Argentina —desde los santuarios de Corrientes, San Juan y Buenos Aires hasta los valles de Catamarca—, Santa Lucía es venerada como protectora de los ojos y de todos aquellos oficios artesanales que requieren una mirada paciente y luminosa.',
+      'En la provincia de Catamarca —tierra de Belén, Santa María, Londres y Tinogasta, reconocida como la «Capital Nacional del Poncho»—, el arte del telar criollo es una herencia sagrada transmitida de madres a hijas durante siglos. Bajo la sombra fresca de los nogales y las galerías de adobe, las teleras catamarqueñas hilan a mano la lana de oveja, de llama o de vicuña, la tiñen con tintes naturales de cáscara de nuez, jarilla y cochinilla, y tejen al compás rítmico de la pala de madera.',
+      'Cuando llega diciembre, muchas tejedoras de los valles catamarqueños preparan un pequeño lienzo, un camino de mesa o una mantita tejida especialmente para vestir el altar del pesebre familiar en la Nochebuena. Cada hebra cruzada en la urdimbre lleva horas de silencio, oración y cariño.',
+      'La luz de Santa Lucía y el telar catamarqueño nos recuerdan que las cosas más valiosas de la vida —los vínculos, la paz familiar, la fe— se tejen igual que un manto artesanal: hebra por hebra, con paciencia y a plena luz.'
     ],
     symbolMeaning:
-      'La corona de velas simboliza el coraje de llevar claridad y servicio amable allí donde la noche parece más extensa.',
+      'El manto tejido en telar criollo simboliza el abrigo fraterno, la paciencia artesanal y la trama que une a todas las vidas de una familia en un mismo diseño.',
     historicalCuriosity:
-      'Una antigua leyenda popular explica el origen práctico de la corona de velas: cuando Lucía bajaba de noche a las catacumbas de Siracusa para llevar alimentos a los perseguidos, sujetaba las velas sobre una guirnalda en su cabeza para poder tener ambas manos libres y cargar los cestos de pan.',
+      'Los ponchos y tejidos artesanales de Belén (Catamarca) han sido distinguidos internacionalmente a lo largo de la historia por la fineza de su hilado manual, capaz de pasar entero por el aro de un anillo.',
     worldChristmas: [
       {
-        region: 'Suecia y Escandinavia',
-        traditionTitle: 'Los Lussekatter (Bollos dorados de azafrán)',
+        region: 'Catamarca (Belén, Londres y Valle Central)',
+        traditionTitle: 'Los tejidos de telar para el altar del Niño y la fiesta de la luz',
         description:
-          'Panes dulces tiernos teñidos de amarillo intenso con hebras de azafrán y adornados con dos pasas de uva en el centro de sus espirales, que se hornean exclusivamente para la mañana del 13 de diciembre.',
+          'En los hogares catamarqueños, el pesebre familiar se apoya sobre mantas o caminos tejidos en telar criollo con guardas tradicionales, iluminados por velas de cera en la novena navideña.',
         historicalContext:
-          'El color dorado del azafrán fue elegido en la repostería sueca del siglo XVII para evocar el brillo de la luz solar en el mes más oscuro del año.'
+          'Tradición textil prehispánica y colonial de los valles catamarqueños, preservada ininterrumpidamente hasta nuestros días.'
       }
     ],
     interactiveType: 'advent_wreath_candles',
     contemplativeInvitation:
-      'Encendé las velas de la corona de Santa Lucía para iluminar la sala y descubrir la letra y la historia de la procesión nórdica de la luz.',
+      'Encendé las cuatro luminarias de Santa Lucía en el módulo interactivo y contemplá el simbolismo de la claridad que guía las manos artesanas.',
     references: [
+      {
+        category: 'Tradición religiosa',
+        detail:
+          'Memoria litúrgica de Santa Lucía de Siracusa (13 de diciembre), patrona de la vista y de los oficios manuales.'
+      },
       {
         category: 'Hecho histórico',
         detail:
-          'Inscripción funeraria griega de Euskia hallada en las catacumbas de San Juan en Siracusa (siglo IV/V), que atestigua la antigüedad del culto histórico a Santa Lucía en Sicilia.'
-      },
-      {
-        category: 'Fuente institucional',
-        detail:
-          'Nordiska Museet (Estocolmo): archivo histórico sobre la primera aparición documentada de la procesión de Lucía en una casa señorial de Västergötland en 1764.'
+          'Patrimonio textil artesanal de Belén y los valles de Catamarca, cuna histórica del telar criollo en la Argentina.'
       }
     ]
   },
   {
     id: 'dia-14',
     day: 14,
-    storyTitle: 'La leyenda italiana de la Befana',
-    treasureName: 'Escoba antigua',
-    treasureSubtitle: 'Pequeña escoba de ramas de brezo atada con cordel de cáñamo',
-    pageLayout: 'cartographer_ledger',
-    villageLocation: {
-      buildingName: 'Casa del Tejado Borgoña',
-      architecturalDetail: 'Chimenea de ladrillo que asoma sobre los techos nevados del este',
-      x: 91,
-      y: 50
-    },
+    storyTitle: 'El Niño Rupá y el chamamé de las luces en Corrientes',
+    treasureName: 'Flor de Mburucuyá y Acordeón',
+    treasureSubtitle: 'La cuna guaraní perfumada con flores de verano y melodías del Paraná',
+    pageLayout: 'botanical_herbarium',
+    villageLocation: loc(14),
     winterbourneIntro:
-      '«Apoyada junto al rincón de la chimenea encontré esta pequeña escoba de brezo. Si viajás por los pueblos de Italia desde los Alpes hasta Sicilia, te contarán la historia de una anciana hospitalaria que una noche de invierno dejó escapar la oportunidad de su vida… y desde entonces sigue caminando en busca del Niño.»',
+      '«Mirá ese muro blanco cubierto de jazmines y pasionarias. En Corrientes la Navidad tiene un nombre guaraní lleno de ternura: Niño Rupá, que significa literalmente "la cuna del Niño". Allí el pesebre se arma con hojas verdes del monte, flores frescas y música de chamamé.»',
     mainStory: [
-      'En el folclore navideño de Italia existe un personaje entrañable cuyo nombre guarda una pista lingüística fascinante: la Befana. La palabra proviene de una deformación popular en italiano antiguo del término griego Epifanía (Ἐπιφάνεια, «manifestación»), la festividad del 6 de enero que conmemora la visita de los Magos de Oriente al Niño Jesús.',
-      'Según la antigua leyenda cristiana popularizada en las regiones de las Marcas, Umbría y el Lacio desde la Edad Media, los Reyes Magos atravesaban una noche fría los caminos montañosos guiados por la estrella cuando perdieron momentáneamente el sendero hacia Belén. Llamaron entonces a la puerta de una pequeña casa donde vivía una anciana viuda, famosa en toda la comarca por tener su hogar impecablemente barrido y su mesa siempre dispuesta.',
-      'La anciana los recibió con hospitalidad, les ofreció abrigo y les indicó el camino. Antes de partir, los Magos la invitaron a sumarse a la caravana para conocer al Niño recién nacido. Sin embargo, ella se excusó diciendo que todavía tenía demasiadas tareas domésticas pendientes y que terminaría primero de barrer su casa. Apenas los viajeros se perdieron en el horizonte, la mujer comprendió su error: tomó su escoba, llenó un cesto con dulces, nueces y frutas secas, y salió corriendo tras ellos.',
-      'Cuenta el relato que la Befana nunca logró alcanzar la caravana de los Magos. Desde aquella noche, cada víspera de la Epifanía (la noche del 5 al 6 de enero), recorre todas las casas donde duerme un niño, dejando dulces en las medias colgadas junto a la chimenea —o un trocito de carbón dulce de azúcar— con la esperanza de encontrar en cada pequeño al Niño que salió a buscar.'
+      'En el corazón del Litoral argentino, la provincia de Corrientes conserva una de las expresiones navideñas más poéticas de nuestra cultura: el *Niño Rupá*. En lengua guaraní —idioma oficial de la provincia junto con el castellano—, *rupá* significa «cuna» o «lecho». Así llaman las familias correntinas al pesebre que se prepara en las galerías y salas perfumadas por la brisa tibia del río Paraná y de los esteros del Iberá.',
+      'A diferencia de los pesebres invernales que imitan la nieve con algodón, el *Niño Rupá* correntino celebra con orgullo la naturaleza exuberante del verano subtropical. Las familias arman una pequeña gruta o enramada utilizando ramas frescas de sauce o espartillo, hojas de palmera, flores de mburucuyá (pasionaria), jazmines del Paraguay, claveles del aire y frutas maduras de la huerta —sandías, melones, naranjas y espigas de maíz— colocadas como ofrenda al pie del Niño Dios.',
+      'Cuando llega la noche, frente a esa cuna florida suenan las guitarras y el acordeón de dos hileras o el bandoneón entonando un chamamé suave, casi en susurro, como una canción de cuna litoraleña. En el universo guaraní y correntino, la música y la oración son una misma cosa: se reza cantando y se honra a Dios con la belleza viva de la creación.',
+      'El *Niño Rupá* nos enseña que cada tierra tiene derecho a ofrecerle al Niño su propio paisaje: un pesebre que huele a flor de mburucuyá, a río y a verano.'
     ],
     symbolMeaning:
-      'La escoba de la Befana simboliza dos cosas a la vez: la invitación a no postergar lo esencial por las ocupaciones rutinarias, y el gesto simbólico de «barrer» las penas del año viejo para abrir paso al nuevo.',
+      'La flor de mburucuyá y el acordeón litoraleño simbolizan la síntesis cultural hispano-guaraní: la naturaleza en flor convertida en cuna y la música como ofrenda del corazón.',
     historicalCuriosity:
-      'En la Piazza Navona de Roma, desde mediados del siglo XIX, se celebra durante todo diciembre y hasta el 6 de enero la famosa Feria de la Befana, cuyos puestos artesanales venden pequeñas figuras de la anciana junto a figuras para el pesebre.',
+      'El Chamamé fue declarado por la UNESCO en diciembre de 2020 como Patrimonio Cultural Inmaterial de la Humanidad, destacando su papel en las celebraciones familiares, religiosas y comunitarias del Litoral argentino.',
     worldChristmas: [
       {
-        region: 'Roma y Urbania (Italia)',
-        traditionTitle: 'La Festa della Befana y el carbón dulce',
+        region: 'Corrientes (Cuenca del Paraná y Esteros del Iberá)',
+        traditionTitle: 'El pesebre florido del Niño Rupá y las ofrendas de frutas de verano',
         description:
-          'En toda Italia, la mañana del 6 de enero los niños encuentran en sus medias chocolates, mandarinas y un trozo de carbone dolce (azúcar caramelizada teñida de negro), recuerdo humorístico de las cenizas del hogar.',
+          'Los niños correntinos visitan los pesebres de los vecinos para saludar al Niño Dios entre flores frescas y frutas de estación, recibiendo dulces cítricos, chipá y refrescos.',
         historicalContext:
-          'Documentada en poemas italianos renacentistas (como los versos de Agnolo Firenzuola en el siglo XVI) como cierre festivo del ciclo de los doce días de Navidad.'
+          'Tradición nacida en las antiguas reducciones y pueblos hispano-guaraníes de la región mesopotámica desde los siglos XVII y XVIII.'
       }
     ],
     interactiveType: 'european_traditions_map',
     contemplativeInvitation:
-      'Consultá en el mapa de tradiciones europeas el recorrido de la Befana italiana y otras figuras del ciclo invernal como los trece muchachos de Yule en Islandia.',
+      'Explorá en el mapa interactivo las tradiciones del Litoral guaraní y de las demás regiones de la Argentina.',
     references: [
       {
         category: 'Leyenda y folclore',
         detail:
-          'Folclore tradicional italiano documentado desde el Renacimiento (etimología derivada del latín vulgar epifania > bifania > befana).'
+          'Tradición correntina y guaraní del Niño Rupá («la cuna del Niño»), pesebre confeccionado con ramas verdes, flores y frutos de verano.'
+      },
+      {
+        category: 'Fuente institucional',
+        detail:
+          'UNESCO (2020): Inscripción del Chamamé en la Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad.'
       }
     ]
   },
   {
     id: 'dia-15',
     day: 15,
-    storyTitle: 'El aroma de la Navidad: especias y repostería europea',
-    treasureName: 'Galleta de jengibre',
-    treasureSubtitle: 'Galleta dorada con relieve de molde de madera, perfumada con jengibre, canela y clavo',
-    pageLayout: 'botanical_herbarium',
-    villageLocation: {
-      buildingName: 'Horno de la Panadería Antigua',
-      architecturalDetail: 'Escaparate inferior con panes recién horneados y moldes de madera de peral',
-      x: 78,
-      y: 76
-    },
+    storyTitle: 'Tierra colorada y selva en flor: la Navidad multicultural de Misiones',
+    treasureName: 'Arpa Misionera y Rama de Yerba Mate',
+    treasureSubtitle: 'El encuentro de la herencia guaraní y las colectividades en la selva paranaense',
+    pageLayout: 'antiquarian_folio',
+    villageLocation: loc(15),
     winterbourneIntro:
-      '«No hacía falta ver el cartel de la panadería para saber qué puerta tocaba abrir hoy: el perfume a miel tibia, jengibre, cardamomo y canela inunda toda la calle empedrada. En los siglos pasados, estas especias eran tan valiosas como las joyas y se reservaban en un cofre bajo llave para hornearlas únicamente en Navidad.»',
+      '«Si seguimos el camino arbolado de tierra colorada, llegamos a la ventana de Misiones. En pocas provincias argentinas la Navidad reúne tantos acentos juntos: allí la herencia histórica de las misiones guaraníes convive con los villancicos de inmigrantes ucranianos, polacos, alemanes y suizos bajo el cielo de la selva.»',
     mainStory: [
-      'Si cerramos los ojos y pensamos en la Navidad, es muy probable que antes que una imagen aparezca un aroma: la mezcla cálida de canela, clavo de olor, nuez moscada, anís estrellado, cáscara de naranja y jengibre. La asociación de estas especias con el mes de diciembre no es casual; es el resultado de siglos de rutas comerciales, farmacopea monástica y tradiciones gremiales europeas.',
-      'Durante la Edad Media, las especias llegaban a Europa desde la India, Ceilán y las islas Molucas a través de largas travesías marítimas y terrestres que terminaban en puertos como Venecia o Génova. Debido a su altísimo costo, una familia común no podía utilizarlas a diario; las guardaba como un tesoro para celebrar la fiesta más importante del invierno: la Natividad.',
-      'Los primeros grandes maestros del pan de jengibre y miel fueron los monjes de los monasterios franconios y flamencos en los siglos XIII y XIV. En ciudades como Ulm y Núremberg —situada estratégicamente en el cruce de las rutas de las especias y rodeada de bosques ricos en colmenas de abejas silvestres—, surgió un gremio especializado de panaderos llamados Lebküchner. Ellos horneaban el Lebkuchen sobre obleas para evitar que la masa de miel y almendras se pegara a las bandejas de hierro, y tallaban a mano exquisitos moldes en madera de peral o haya para estampar escenas bíblicas, estrellas y figuras en relieve sobre las galletas.',
-      'Más tarde, en el siglo XIX, tras la publicación del cuento de Hansel y Gretel por los hermanos Jacob y Wilhelm Grimm en 1812, los panaderos alemanes e ingleses popularizaron la costumbre de construir pequeñas casitas de pan de jengibre decoradas con glaseado blanco como si fueran los tejados nevados de una aldea encantada.'
+      'La provincia de Misiones guarda en su propio nombre una página extraordinaria de la historia cultural y musical de América. Durante los siglos XVII y XVIII, en los treinta pueblos de las Misiones Jesuítico-Guaraníes —como San Ignacio Miní, Nuestra Señora de Loreto, Santa Ana y Santa María la Mayor—, los artesanos y músicos guaraníes construyeron arpas, violines, órganos y chirimías con maderas de la selva paranaense, interpretando villancicos y música barroca que asombraron a los viajeros de toda Europa.',
+      'Dos siglos más tarde, a fines del siglo XIX y principios del XX, aquella tierra colorada rodeada de ríos y selva subtropical abrió sus brazos a familias inmigrantes llegadas de Ucrania, Polonia, Alemania, Suiza, Escandinavia, Brasil y Paraguay, que se afincaron en pueblos como Apóstoles, Oberá, Eldorado y Montecarlo.',
+      'Por eso la Navidad misionera es un mosaico único de fraternidad: en una misma cuadra se comparte el tereré bien frío o el mate cebado con yerba misionera bajo los lapachos, se arman pesebres con flor de coco y helechos del monte, y se escuchan tanto las polcas y guaranias en arpa como las antiguas melodías eslavas y centroeuropeas que los nietos siguen honrando en pleno verano.',
+      'Misiones nos muestra el rostro más generoso de la Argentina: una tierra donde las tradiciones más diversas del mundo pudieron echar raíces sin perder su memoria, unidas bajo la sombra verde de la yerba mate.'
     ],
     symbolMeaning:
-      'La galleta de jengibre simboliza el calor hospitalario de la cocina familiar, donde ingredientes venidos de tierras lejanas se unen para agasajar a quienes llegan a la mesa.',
+      'El arpa misionera y la rama de yerba mate simbolizan la armonía entre culturas distintas que aprenden a sonar juntas en una misma tierra.',
     historicalCuriosity:
-      'En el año 1643, el gremio de panaderos de pan de jengibre de Núremberg obtuvo un estatuto oficial propio, y el emperador Federico III ya había mandado hornear en 1487 miles de pequeñas galletas de jengibre con su efigie para repartir entre los niños de la ciudad durante el Adviento.',
+      'El compositor y sacerdote Domenico Zipoli (1688–1726), cuyas obras se copiaron e interpretaron en las misiones guaraníes, dejó un legado musical barroco-americano cuyas partituras se conservaron durante siglos en archivos indígenas.',
     worldChristmas: [
       {
-        region: 'Provenza (Francia) y Polonia',
-        traditionTitle: 'Los trece postres provenzales y el plato vacío de Wigilia',
+        region: 'Misiones (San Ignacio, Oberá y Apóstoles)',
+        traditionTitle: 'Los coros de las colectividades y la flor de coco en el pesebre',
         description:
-          'En las mesas navideñas de Provenza se sirven trece postres sencillos (frutos secos, higos, turrón y el pan dulce pompe à l’huile) en memoria de Jesús y los doce apóstoles. En Polonia, durante la cena de Nochebuena (Wigilia), siempre se coloca un cubierto y un plato vacío adicional en la mesa por si un viajero inesperado o alguien necesitado llama a la puerta.',
+          'En Misiones, el aroma dulce de la flor de palmera o coco anuncia la llegada de la Navidad, mientras los encuentros corales reúnen villancicos criollos, guaraníes y de las colectividades inmigrantes.',
         historicalContext:
-          'Tradiciones gastronómicas europeas que vinculan la mesa festiva con la memoria espiritual y la hospitalidad hacia el forastero.'
+          'Confluencia del patrimonio histórico de las Misiones Guaraníes (UNESCO, 1984) con la colonización agrícola multicultural de fines del siglo XIX.'
       }
     ],
-    interactiveType: 'gingerbread_recipe_card',
+    interactiveType: 'antique_letters_flipbook',
+    interactiveFolios: [
+      {
+        tab: 'Archivo I · Los talleres de luthería en San Ignacio Miní',
+        heading: 'Arpas y violines tallados en cedro misionero (Siglo XVIII)',
+        quoteOrSource: 'Crónicas históricas de las Misiones Jesuítico-Guaraníes',
+        body: 'En los portales esculpidos en piedra arenisca roja de San Ignacio Miní aún pueden verse ángeles músicos tallados con arpas, violines y maracas indígenas: testimonio en piedra de aquellas Navidades donde la música unía dos mundos.'
+      },
+      {
+        tab: 'Archivo II · El oro verde de la hospitalidad',
+        heading: 'La yerba mate como puente entre criollos e inmigrantes',
+        quoteOrSource: 'Historia social de Apóstoles y Oberá, Misiones',
+        body: 'Cuando las familias ucranianas, polacas y alemanas llegaron a la tierra colorada misionera, adoptaron rápidamente el mate guaraní y criollo, sumando sus propios panes trenzados y dulces navideños a la ronda de la tarde.'
+      },
+      {
+        tab: 'Archivo III · Los parques y fiestas navideñas de la selva',
+        heading: 'Una Navidad sustentable con identidad misionera',
+        quoteOrSource: 'Crónicas contemporáneas del Litoral argentino',
+        body: 'Pueblos misioneros como Leandro N. Alem, Capioví y Oberá son hoy célebres en toda la Argentina por sus decoraciones comunitarias realizadas íntegramente por los vecinos durante todo el año, iluminando las avenidas de diciembre.'
+      }
+    ],
     contemplativeInvitation:
-      'Consultá e imprimí la tarjeta de receta histórica del señor Winterbourne para preparar galletas especiadas de Navidad en tu propia cocina.',
+      'Abrí los tres folios históricos sobre la música en las misiones guaraníes y el encuentro de culturas en la tierra colorada.',
     references: [
       {
         category: 'Fuente institucional',
         detail:
-          'Germanisches Nationalmuseum (Núremberg): colección histórica de moldes de madera de Lebkuchen de los siglos XVI al XIX.'
+          'UNESCO (1984): Declaratoria de las Misiones Jesuíticas de los Guaraníes (San Ignacio Miní, Santa Ana, Loreto y Santa María la Mayor) como Patrimonio de la Humanidad.'
+      },
+      {
+        category: 'Patrimonio musical argentino',
+        detail:
+          'Tradición del arpa litoraleña, el gualambao y la música barroca misional en la provincia de Misiones.'
       }
     ]
   },
   {
     id: 'dia-16',
     day: 16,
-    storyTitle: 'El cascanueces encantado',
-    treasureName: 'Cascanueces',
-    treasureSubtitle: 'Soldadito tallado en madera de tilo y pintado a mano en los talleres de Sajonia',
-    pageLayout: 'antiquarian_folio',
-    villageLocation: {
-      buildingName: 'Juguetería Artesanal de la Aldea',
-      architecturalDetail: 'Escaparate con soldados de madera, caballos mecedores y cajas de música',
-      x: 42,
-      y: 71
-    },
+    storyTitle: 'El andén de los abrazos: la antigua estación de tren en Entre Ríos',
+    treasureName: 'Boleto de Cartón y Reloj de Estación',
+    treasureSubtitle: 'El silbato de la locomotora que anunciaba el regreso de la familia para las fiestas',
+    pageLayout: 'cartographer_ledger',
+    villageLocation: loc(16),
     winterbourneIntro:
-      '«Detengámonos frente a la vidriera de la juguetería. Ahí, firme con su chaqueta borgoña y su corona dorada, aguarda un cascanueces de madera tallada. Su historia une a los antiguos mineros de las montañas sajonas con uno de los cuentos literarios y musicales más hermosos del siglo XIX.»',
+      '«Mirá la estación de ladrillo visto en el centro del pueblo y esa locomotora negra que acaba de detenerse junto al andén. En Entre Ríos y en tantos pueblos argentinos, diciembre tenía un sonido inolvidable: el silbato del tren que traía de vuelta a casa a los hijos que estudiaban o trabajaban lejos.»',
     mainStory: [
-      'A fines del siglo XVII y comienzos del XVIII, en la región montañosa de Erzgebirge (los Montes Metálicos, en la frontera entre Sajonia y Bohemia), las vetas de plata y estaño comenzaron a agotarse. Para sostener a sus familias durante los duros meses de invierno, los mineros se volcaron a un oficio que dominaban con maestría: el torneado y tallado de la madera de los bosques locales.',
-      'En pueblos como Seiffen y Sonneberg comenzaron a tallar juguetes de madera pintados a mano y, hacia 1735, aparecieron los primeros cascanueces con forma de soldados, reyes y guardabosques. Para los artesanos humildes, había también una pizca de humor amable en aquel diseño: poner a las figuras de autoridad de la época a hacer el trabajo duro de partir las cáscaras de las nueces con la mandíbula accionada por una palanca dorsal.',
-      'El paso de aquel utensilio artesanal al reino de la literatura universal ocurrió en Berlín en el año 1816, cuando el escritor, jurista y compositor romántico E. T. A. Hoffmann publicó su cuento El cascanueces y el rey de los ratones (Nussknacker und Mausekönig). En el relato, durante la noche del 24 de diciembre, la pequeña Marie Stahlbaum recibe de su padrino, el relojero e inventor Drosselmeyer, un sencillo cascanueces de madera. Cuando el reloj del salón da la medianoche, los juguetes cobran vida junto al árbol de Navidad y el leal cascanueces despierta la valentía y la compasión de la niña.',
-      'Décadas más tarde, a partir de una adaptación francesa realizada por Alejandro Dumas padre en 1844, el compositor ruso Piotr Ilich Chaikovski compuso la música del célebre ballet El cascanueces, estrenado en el Teatro Mariinski de San Petersburgo el 18 de diciembre de 1892. Desde entonces, sus melodías se convirtieron en el paisaje sonoro inseparable de las vísperas navideñas.'
+      'Durante más de un siglo, la vida de cientos de pueblos argentinos latió alrededor del andén de su estación ferroviaria. En la provincia de Entre Ríos —cruzada por cuchillas verdes, arroyos, palmares y los grandes ríos Paraná y Uruguay—, las estaciones de ladrillo visto de estilo inglés y las campanas de bronce del andén fueron el escenario de los reencuentros más emocionantes de cada diciembre.',
+      'A partir de mediados del mes, cuando terminaban las clases y comenzaba el receso de verano, los trenes partían colmados de jóvenes, familias con valijas de cuero y paquetes atados con hilo sisal que llevaban el pan dulce, las sidras y los regalos para los abuelos del pueblo. En el andén esperaban las madres con vestidos frescos de verano, los padres con sombrero y los hermanos más chicos asomándose a las vías para ver quién divisaba primero la columna de humo en el horizonte.',
+      'Aquel pequeño boleto de cartón duro tipo Edmondson, picado por el guarda con su tenaza metálica, era mucho más que un pasaje: era el puente que acortaba las distancias de un país enorme para que nadie pasara las fiestas lejos de sus afectos.',
+      'Aunque los medios de transporte hayan cambiado con las décadas, el espíritu de aquel andén entrerriano permanece intacto cada diciembre en las terminales, en las rutas y en la puerta de cada casa donde alguien sale a la vereda a esperar el abrazo que tanto extrañaba.'
     ],
     symbolMeaning:
-      'El cascanueces simboliza la nobleza oculta detrás de una apariencia modesta y la capacidad de la imaginación infantil para descubrir maravillas donde los ojos distraídos solo ven madera.',
+      'El boleto de cartón y el reloj de estación simbolizan el valor sagrado del reencuentro: el tiempo y la distancia vencidos por el deseo de abrazar a los seres queridos.',
     historicalCuriosity:
-      'Para dar un timbre mágico e inédito a la «Danza del Hada de Azúcar» en el estreno de 1892, Chaikovski hizo traer en secreto desde París un instrumento recién inventado en 1886 por Auguste Mustel: la celesta, cuyas placas metálicas golpeadas por martillos de fieltro suenan como gotas de cristal.',
+      'Los antiguos boletos ferroviarios argentinos de cartón rígido (sistema inventado por Thomas Edmondson en 1836 e introducido en nuestros ferrocarriles desde 1857) llevaban grabada la fecha en seco y hoy son atesorados como reliquias familiares.',
+    worldChristmas: [
+      {
+        region: 'Entre Ríos (Paraná, Concepción del Uruguay, Concordia y Gualeguaychú)',
+        traditionTitle: 'El regreso al pueblo en diciembre y la sobremesa junto al río',
+        description:
+          'En los pueblos entrerrianos, la llegada de los familiares que viven lejos se celebra con tardes de mate en la costanera del río o bajo las galerías de las quintas cítricas.',
+        historicalContext:
+          'Red ferroviaria mesopotámica del Ferrocarril Entre Ríos (desde 1866) y del Ferrocarril General Urquiza, columna vertebral de la comunicación entre los pueblos del Litoral.'
+      }
+    ],
     interactiveType: 'antique_letters_flipbook',
     interactiveFolios: [
       {
-        tab: 'Pergamino I · Los torneros de Seiffen (c. 1735)',
-        heading: 'De las minas de estaño al torno de madera de tilo',
-        quoteOrSource: 'Registros artesanales de los Montes Metálicos (Erzgebirge, Sajonia)',
-        body: 'Cada cascanueces tradicional de Sajonia se ensambla a partir de más de sesenta piezas individuales de madera de tilo o abeto torneadas y encoladas a mano, decoradas con piel de conejo para la barba y pinturas minerales brillantes.'
+        tab: 'Estación I · El boleto Edmondson de diciembre',
+        heading: 'Cartón prensado con destino a casa',
+        quoteOrSource: 'Colección ferroviaria del Baúl de Don Julián',
+        body: 'Cada boleto medía exactamente 57 por 30 milímetros. Cuando el boletero lo pasaba por la máquina fechadora de bronce y sonaba el golpe seco del metal, comenzaba oficialmente el viaje de regreso al hogar para pasar la Nochebuena.'
       },
       {
-        tab: 'Pergamino II · E. T. A. Hoffmann (Berlín, 1816)',
-        heading: 'La Nochebuena en casa de la familia Stahlbaum',
-        quoteOrSource: 'Nussknacker und Mausekönig (El cascanueces y el rey de los ratones)',
-        body: 'En el cuento original de Hoffmann, Marie no se enamora de un juguete lujoso, sino de la expresión bondadosa y leal pintada en los ojos del pequeño hombrecillo de madera, a quien vendas la mandíbula rota con la cinta blanca de su propio vestido.'
+        tab: 'Estación II · La campana de bronce del andén',
+        heading: 'Tres toques que anunciaban la llegada del tren',
+        quoteOrSource: 'Memoria oral de las estaciones de pueblo en Entre Ríos',
+        body: 'El jefe de estación salía a la galería con su gorra y hacía sonar la campana de pared cuando el convoy entraba al cuadro de la estación. En pocos minutos, el silencio de la siesta de diciembre se transformaba en una fiesta de saludos, pañuelos y abrazos.'
       },
       {
-        tab: 'Pergamino III · Chaikovski y la celesta (1892)',
-        heading: 'El instrumento secreto traído de París',
-        quoteOrSource: 'Carta de Piotr Ilich Chaikovski a su editor Piotr Jurgenson (junio de 1891)',
-        body: '«He descubierto en París un nuevo instrumento de sonido divinamente maravilloso llamado Celesta Mustel... Quiero utilizarlo para el Hada de Azúcar en El cascanueces; encargalo en secreto para que nadie más en San Petersburgo lo emplee antes del estreno.»'
+        tab: 'Estación III · La carta que viajaba en el furgón postal',
+        heading: 'Tarjetas navideñas ilustradas del correo argentino',
+        quoteOrSource: 'Archivo postal rioplatense (Década de 1940)',
+        body: 'Para quienes no podían viajar, el vagón postal del ferrocarril llevaba miles de tarjetas navideñas con deseos manuscritos en tinta azul: «Que la Nochebuena nos encuentre unidos en el corazón aunque nos separen las leguas».'
       }
     ],
     contemplativeInvitation:
-      'Desplegá los tres pergaminos de la juguetería para leer la historia de los artesanos de Seiffen, el relato de E. T. A. Hoffmann (1816) y la carta de Chaikovski (1891).',
+      'Recorré las tres memorias ferroviarias de la antigua estación del pueblo y pensá a quién te gustaría ir a buscar hoy al andén.',
     references: [
       {
         category: 'Hecho histórico',
         detail:
-          'Publicación de Nussknacker und Mausekönig de E. T. A. Hoffmann en Berlín (1816) y estreno del ballet Op. 71 de P. I. Chaikovski en San Petersburgo el 18 de diciembre de 1892.'
+          'Desarrollo de los ferrocarriles en Entre Ríos y la Mesopotamia argentina a partir de la segunda mitad del siglo XIX.'
       },
       {
-        category: 'Fuente institucional',
+        category: 'Interpretación simbólica',
         detail:
-          'Erzgebirgisches Spielzeugmuseum Seiffen (Museo del Juguete de Seiffen, Alemania): archivo histórico del torneado de madera sajón.'
+          'La estación de tren como símbolo de arraigo, retorno a los orígenes y comunión familiar en las fiestas.'
       }
     ]
   },
   {
     id: 'dia-17',
     day: 17,
-    storyTitle: 'La historia de Noche de paz',
-    treasureName: 'Partitura',
-    treasureSubtitle: 'Manuscrito musical de 1818 escrito para dos voces y acompañamiento de guitarra',
+    storyTitle: 'Navidad Nuestra y Misa Criolla: cuando la fe cantó con voz argentina',
+    treasureName: 'Partitura de «Navidad Nuestra»',
+    treasureSubtitle: 'El hito de Ariel Ramírez y Félix Luna que llevó los ritmos argentinos al mundo',
     pageLayout: 'illuminated_chronicle',
-    villageLocation: {
-      buildingName: 'Campanario de la Iglesia',
-      architecturalDetail: 'Torre alta desde donde desciende la melodía en el silencio de la nieve',
-      x: 61,
-      y: 21
-    },
+    villageLocation: loc(17),
     winterbourneIntro:
-      '«Subí conmigo un momento cerca del coro de la iglesia. Sobre el atril descansa una partitura amarillenta titulada Stille Nacht! Heilige Nacht! Nació en una pequeña aldea austríaca castigada por la guerra y el hambre, una noche en que el órgano del templo no podía sonar.»',
+      '«Acercate a la glorieta iluminada en el corazón de la plaza, donde representa su ventana la provincia del Chaco. Allí los coros del pueblo están ensayando una obra que cambió para siempre la historia musical de nuestra Navidad: la Misa Criolla y Navidad Nuestra, de Ariel Ramírez y Félix Luna.»',
     mainStory: [
-      'En diciembre del año 1818, la pequeña localidad ribereña de Oberndorf bei Salzburg, en Austria, atravesaba tiempos sumamente difíciles. Europa acababa de salir de la devastación de las guerras napoleónicas, las fronteras habían cambiado y el mundo entero sufría todavía las consecuencias climáticas y agrícolas del «año sin verano» de 1816, provocado por la erupción del volcán Tambora.',
-      'En aquel pueblo de barqueros del río Salzach vivía un joven sacerdote auxiliar de veintiséis años llamado Joseph Mohr. Dos años antes, en 1816, mientras servía en la aldea alpina de Mariapfarr, Mohr había escrito un poema de seis estrofas en alemán que comenzaba con las palabras Stille Nacht! Heilige Nacht! («¡Noche silenciosa! ¡Noche santa!»).',
-      'En la mañana del 24 de diciembre de 1818, con el órgano de la iglesia de San Nicolás de Oberndorf averiado e inutilizable para la misa de medianoche, Joseph Mohr caminó tres kilómetros bajo la nieve hasta la aldea vecina de Arnsdorf para visitar a su amigo Franz Xaver Gruber, maestro de escuela y organista de treinta y un años. Mohr le entregó su poema y le pidió si podía componer antes de que cayera la noche una melodía sencilla a dos voces que pudiera acompañarse únicamente con una guitarra.',
-      'Pocas horas después, Gruber le mostró la partitura en compás de 6/8, con un movimiento suave de canción de cuna pastoral. Aquella misma Nochebuena de 1818, al finalizar la liturgia en la iglesia de San Nicolás, Joseph Mohr (cantando la voz de tenor y tocando su guitarra) y Franz Xaver Gruber (cantando la voz de bajo) interpretaron por primera vez Noche de paz frente a los barqueros y sus familias. A través de los constructores de órganos tiroleses como Karl Mauracher y de familias de cantores populares como los Rainer y los Strasser, aquella humilde canción de cuna cruzó fronteras y océanos hasta ser declarada Patrimonio Cultural Inmaterial de la Humanidad.'
+      'Hasta comienzos de la década de 1960, la mayoría de los cantos religiosos que se escuchaban en los templos argentinos provenían del repertorio europeo tradicional. Sin embargo, en 1964 ocurrió un acontecimiento artístico y espiritual sin precedentes: el pianista y compositor santafesino Ariel Ramírez y el poeta e historiador Félix Luna —con los arreglos corales del padre Jesús Gabriel Segade— grabaron dos obras hermanas que conmovieron al país y al mundo entero: la *Misa Criolla* y la cantata *Navidad Nuestra*.',
+      'En *Navidad Nuestra*, cada episodio del Evangelio de la infancia de Jesús fue narrado a través de un ritmo y una región diferente de nuestra geografía: «La Anunciación» es un chamamé litoraleño donde el ángel Gabriel llega como un jinete correntino o chaqueño; «La Peregrinación» («A la huella, a la huella / José y María...») es una huella pampeana que retrata el andar de los esposos por un campo escarchado o polvoriento; «El Nacimiento» es una vidala catamarqueña; «Los Pastores», una chaya riojana; «Los Reyes Magos», un takirari norteño; y «La Huida», una vidala tucumana.',
+      'En el Chaco —tierra de coros memorables, de esculturas al aire libre en Resistencia y de monte de quebracho y algarrobo donde cantan las chicharras en diciembre—, las retretas corales en las plazas públicas hicieron de estas obras un verdadero himno popular.',
+      'Escuchar *La Peregrinación* o *El Nacimiento* al caer la noche en una plaza argentina nos recuerda que el Evangelio no ocurrió solo hace dos mil años en una tierra lejana: vuelve a caminar por nuestras propias huellas, ríos y quebradas.'
     ],
     symbolMeaning:
-      'La partitura de Noche de paz simboliza cómo, de la escasez de recursos y la sencillez de una guitarra, puede nacer una obra capaz de llevar consuelo a todo el mundo.',
+      'La partitura de Navidad Nuestra simboliza la madurez cultural y espiritual de un pueblo que supo contar la historia sagrada con sus propios ritmos, paisajes y palabras.',
     historicalCuriosity:
-      'Durante décadas la canción circuló como una melodía popular tirolesa de autor anónimo e incluso se atribuyó erróneamente a Michael Haydn, hasta que en 1854, a pedido de la Capilla Real de Berlín, el propio Franz Xaver Gruber redactó su «Autenticación» manuscrita narrando exactamente cómo habían creado la obra él y su amigo Joseph Mohr en 1818.',
+      'Grabada originalmente en 1964 por Los Fronterizos junto a Jaime Torres en charango, Chito Zeballos, Domingo Cura y la Cantoría de la Basílica del Socorro, la obra de Ariel Ramírez y Félix Luna superó los millones de copias y fue interpretada en los cinco continentes.',
+    worldChristmas: [
+      {
+        region: 'Chaco y Litoral Argentino',
+        traditionTitle: 'Los encuentros corales en las plazas bajo las estrellas de diciembre',
+        description:
+          'En Resistencia y en las plazas de toda la provincia del Chaco, los coros polifónicos y agrupaciones folklóricas celebran conciertos abiertos al aire libre interpretando Navidad Nuestra y la Misa Criolla.',
+        historicalContext:
+          'Estreno y grabación histórica de Misa Criolla y Navidad Nuestra en Buenos Aires en 1964 por Ariel Ramírez y Félix Luna.'
+      }
+    ],
     interactiveType: 'silent_night_music_box',
     contemplativeInvitation:
-      'Activá la caja musical de la aldea para escuchar los acordes de Noche de paz en timbre de celesta y campanas mientras leés el manuscrito original de 1818.',
+      'Activá la caja musical interactiva en la glorieta de la plaza y leé la guía cultural de los seis movimientos folklóricos de «Navidad Nuestra».',
     references: [
+      {
+        category: 'Patrimonio musical argentino',
+        detail:
+          'Ariel Ramírez y Félix Luna (1964): Cantata folklórica «Navidad Nuestra» y «Misa Criolla», obras cumbres de la música sacra y popular argentina.'
+      },
       {
         category: 'Hecho histórico',
         detail:
-          'Authentische Veranlassung (Documento de autenticación firmado por Franz Xaver Gruber el 30 de diciembre de 1854, conservado en el Museo de Salzburgo).'
-      },
-      {
-        category: 'Fuente institucional',
-        detail:
-          'UNESCO (2011): inscripción de Stille Nacht! Heilige Nacht! en la lista del Patrimonio Cultural Inmaterial de Austria.'
+          'Renovación litúrgica y musical impulsada tras el Concilio Vaticano II (1962–1965), que permitió la incorporación de las lenguas e instrumentos vernáculos.'
       }
     ]
   },
   {
     id: 'dia-18',
     day: 18,
-    storyTitle: 'Charles Dickens, Scrooge y el espíritu de la Navidad',
-    treasureName: 'Libro antiguo',
-    treasureSubtitle: 'Edición encuadernada en tela color carmesí con cantos dorados, Londres, diciembre de 1843',
-    pageLayout: 'antiquarian_folio',
-    villageLocation: {
-      buildingName: 'Gabinete de Lectura de la Librería',
-      architecturalDetail: 'Ventanal superior del primer piso donde arde la lámpara de lectura del señor Winterbourne',
-      x: 10,
-      y: 63
-    },
+    storyTitle: 'Cestería y frutas de verano: la feria ribereña de Formosa',
+    treasureName: 'Canasto Artesanal de Palma',
+    treasureSubtitle: 'Tejido vegetal de las manos formoseñas colmado de frutos para compartir',
+    pageLayout: 'botanical_herbarium',
+    villageLocation: loc(18),
     winterbourneIntro:
-      '«Este es, sin duda, el volumen más preciado de mi biblioteca personal. Mirá su encuadernación en tela rojiza y sus bordes dorados: salió de las prensas de Londres el 19 de diciembre de 1843. Su autor, Charles Dickens, tenía apenas treinta y un años cuando lo escribió en seis semanas febriles caminando de noche por las calles cubiertas de niebla.»',
+      '«Bajo los toldos iluminados del mercado regional en la plaza, hoy abrimos la ventana de Formosa. En el norte del Litoral, junto a los ríos Pilcomayo, Bermejo y Paraguay, diciembre es tiempo de canastos tejidos con hoja de palma o carandillo rebosantes de frutas frescas.»',
     mainStory: [
-      'A comienzos de la década de 1840, en plena Revolución Industrial británica, las antiguas tradiciones comunitarias de la Navidad parecían estar desvaneciéndose en las grandes ciudades. Las jornadas extenuantes en las fábricas, el trabajo infantil en las minas y la fría filosofía utilitarista de la época dejaban poco espacio para la celebración o la compasión social.',
-      'En la primavera de 1843, el joven novelista Charles Dickens leyó un informe parlamentario sobre las condiciones de trabajo de los niños pobres en Gran Bretaña. Profundamente conmovido e indignado, pensó primero en escribir un folleto político, pero pronto comprendió que una historia que hablara directamente a la conciencia y a la imaginación tendría un impacto infinitamente más poderoso. Durante seis semanas de octubre y noviembre de 1843, Dickens caminó entre quince y veinte millas cada noche por las calles oscuras de Londres mientras componía en su mente A Christmas Carol (Cuento de Navidad).',
-      'Dickens supervisó personalmente cada detalle del libro para que fuera en sí mismo un regalo accesible y bello: eligió una encuadernación en tela color rojizo con estampados dorados, guardas de papel verde e ilustraciones grabadas y coloreadas a mano por John Leech. Cuando el libro salió a la venta el 19 de diciembre de 1843 a cinco chelines, los seis mil ejemplares de la primera tirada se agotaron antes de la Nochebuena.',
-      'A través de la transformación del avaro Ebenezer Scrooge, visitado en la víspera de Navidad por el fantasma de Jacob Marley y por los tres Espíritus de las Navidades Pasadas, Presentes y Futuras, Dickens logró algo extraordinario: revitalizó la Navidad en el mundo moderno no como una fiesta de consumo, sino como un tiempo de examen de conciencia, memoria agradecida, reconciliación familiar y responsabilidad solidaria hacia los más vulnerables.'
+      'A medida que nos acercamos al último tramo de diciembre, los mercados y ferias de los pueblos argentinos se llenan de aromas, colores y murmullos. En la provincia de Formosa —tierra de palmares infinitos, bañados como La Estrella y riberas subtropicales—, la preparación de la mesa navideña tiene un sello de frescura y artesanía ancestral.',
+      'En las comunidades indígenas Qom, Wichí y Pilagá, así como entre las familias criollas formoseñas, el arte de la cestería en fibras vegetales —hojas de palma carandillo, totora y chaguar— es un saber milenario. Con esas fibras trenzadas a mano se confeccionan paneras, canastos y fuentes que en diciembre ocupan el centro de la mesa familiar, colmados de los frutos que regala el verano del norte: mangos recién caídos de los árboles de las veredas, ananás, mamones en almíbar, sandías enfriadas en agua fresca y cítricos.',
+      'En nuestra tradición argentina, uno de los gestos más hermosos de los días previos a la Nochebuena es preparar una pequeña canasta navideña para llevar de regalo a un vecino mayor, a quien trabajó con nosotros durante el año o a una familia amiga. No importa el tamaño del canasto, sino la intención de que en ninguna mesa falte el dulce y el brindis.',
+      'La ventana de Formosa nos invita a mirar nuestras propias manos: siempre tenemos algún fruto, algún talento o alguna palabra buena para poner en la canasta común.'
     ],
     symbolMeaning:
-      'El libro antiguo simboliza la capacidad de la literatura para despertar la empatía dormida y recordarnos que ningún corazón humano está cerrado para siempre.',
+      'El canasto artesanal de fibra de palma simboliza la abundancia compartida y el respeto por la tierra que provee sus frutos en pleno verano.',
     historicalCuriosity:
-      'El célebre novelista William Makepeace Thackeray, al reseñar Cuento de Navidad pocos días después de su aparición, escribió que el pequeño libro de Dickens parecía «un beneficio nacional y, para cada hombre o mujer que lo lee, una bondad personal».',
+      'En la ciudad de Formosa, las avenidas y veredas están arboladas con frondosos árboles de mango cuyos frutos maduran exactamente en diciembre, perfumando las calles durante las fiestas de Navidad.',
     worldChristmas: [
       {
-        region: 'Londres e Inglaterra Victoriana',
-        traditionTitle: 'Las tarjetas navideñas de 1843 y los Christmas Crackers',
+        region: 'Formosa (Ribera del Río Paraguay y Bañado La Estrella)',
+        traditionTitle: 'La mesa de frutas frescas de verano y la artesanía en fibras nativas',
         description:
-          'En el mismo mes de diciembre de 1843 en que Dickens publicó Cuento de Navidad, Sir Henry Cole y el pintor John Callcott Horsley imprimieron en Londres la primera tarjeta de Navidad comercial de la historia. Cuatro años después, en 1847, el confitero londinense Tom Smith inventó los Christmas Crackers: cilindros de papel decorado que se abren con un pequeño chasquido al tirar de ambos extremos, revelando una corona de papel de seda, un lema y un pequeño obsequio.',
+          'Para aliviar el calor húmedo de diciembre, la mesa navideña formoseña prioriza las ensaladas de frutas tropicales frescas, los dulces de mamón caseros y los jugos naturales servidos en el patio.',
         historicalContext:
-          'Expansión del servicio postal británico (el Penny Post de 1840) y florecimiento de las costumbres familiares victorianas.'
+          'Confluencia del patrimonio artesanal de los pueblos originarios del Gran Chaco (Qom, Wichí y Pilagá) con las costumbres criollas y guaraníticas.'
       }
     ],
     interactiveType: 'victorian_cracker',
     contemplativeInvitation:
-      'Tirá de los extremos del Christmas Cracker victoriano de 1847 para abrirlo y descubrir en su interior una cita literaria de Charles Dickens y un pequeño recuerdo.',
+      'Abrí el paquete sorpresa del mercado regional de Don Julián para descubrir una copla tradicional argentina y un deseo de paz.',
     references: [
       {
-        category: 'Hecho histórico',
+        category: 'Leyenda y folclore',
         detail:
-          'Publicación de A Christmas Carol. In Prose. Being a Ghost Story of Christmas por Chapman & Hall en Londres el 19 de diciembre de 1843.'
+          'Patrimonio artesanal de cestería en palma carandillo y tejido en fibra de chaguar de las comunidades de la provincia de Formosa.'
       },
       {
-        category: 'Fuente institucional',
+        category: 'Interpretación simbólica',
         detail:
-          'Charles Dickens Museum (48 Doughty Street, Londres) y The Morgan Library & Museum (Nueva York, custodia del manuscrito autógrafo original de 1843).'
+          'La canasta navideña compartida como expresión concreta de fraternidad y gratitud al concluir el año.'
       }
     ]
   },
   {
     id: 'dia-19',
     day: 19,
-    storyTitle: 'Los regalos de los Magos: oro, incienso y mirra',
-    treasureName: 'Cofre',
-    treasureSubtitle: 'Arqueta de madera y latón repujado que custodia los tres dones de Oriente',
-    pageLayout: 'illuminated_chronicle',
-    villageLocation: {
-      buildingName: 'Boticario y Tienda de Especias Orientales',
-      architecturalDetail: 'Ventana arqueada junto al callejón de los mercaderes',
-      x: 49,
-      y: 55
-    },
+    storyTitle: 'La antigua pulpería de La Pampa: relatos de fogón y guitarra',
+    treasureName: 'Farol y Cuaderno de Pulpería',
+    treasureSubtitle: 'La memoria de los antiguos almacenes de campo donde el pueblo se reunía a conversar',
+    pageLayout: 'antiquarian_folio',
+    villageLocation: loc(19),
     winterbourneIntro:
-      '«Abramos con cuidado el cerrojo de este pequeño cofre de latón repujado. En su interior descansan tres compartimentos: una lámina de oro bruñido, lágrimas doradas de resina de olíbano y fragmentos rojizos de mirra aromática. ¿Por qué aquellos sabios de Oriente eligieron precisamente estos tres regalos?»',
+      '«¿Ves esa esquina pintada de azul añil frente a las vías? Es la antigua pulpería y almacén de ramos generales, donde hoy late la ventana de la provincia de La Pampa. Cuántas historias de Nochebuena en la llanura se contaron apoyados en su mostrador de madera.»',
     mainStory: [
-      'Cuando el Evangelio de Mateo (2, 11) narra la llegada de los Magos a Belén, menciona con sobriedad que, al entrar en la casa y ver al Niño con María su madre, se postraron y, abriendo sus cofres, le ofrecieron tres dones: oro, incienso y mirra. El texto bíblico no especifica cuántos eran los viajeros ni menciona sus nombres, pero el número de los tres regalos llevó a la tradición cristiana posterior a fijar en tres la cifra de los sabios y, hacia el siglo VI —como se observa en los mosaicos bizantinos de San Apolinar el Nuevo en Rávena—, a darles los nombres de Melchor, Gaspar y Baltasar.',
-      'Desde el punto de vista histórico y comercial del mundo antiguo, el oro, el incienso y la mirra no eran objetos fortuitos: constituían los tres bienes más preciados de las rutas caravaneras que atravesaban la península arábiga hacia el Mediterráneo. Tanto el incienso (resina aromática extraída del árbol Boswellia sacra) como la mirra (gomorresina rojiza obtenida del árbol Commiphora myrrha) crecían casi exclusivamente en el sur de Arabia (el actual Yemen y Omán) y en el Cuerno de África, y su valor por peso llegaba a igualar al del oro.',
-      'Desde el siglo II, escritores cristianos como Ireneo de Lyon (en su obra Adversus Haereses, c. 180) y Orígenes leyeron en aquellos tres presentes un triple retrato simbólico de la identidad de Jesús. El oro, metal incorruptible de las coronas, honraba su realeza espiritual (una realeza que no se basaba en ejércitos, sino en el servicio y la verdad). El incienso, cuyo humo perfumado se elevaba en los templos junto con las plegarias, reconocía su dimensión divina. Y la mirra —utilizada en la Antigüedad como bálsamo medicinal, analgésico y perfume para ungir los cuerpos mortales— recordaba su plena condición humana, capaz de compartir la fragilidad y el dolor de los hombres.',
-      'Más tarde, en la Edad Media, los tres Magos fueron representados también como las tres edades de la vida humana (juventud, madurez y ancianidad) y los distintos pueblos de la Tierra reunidos en paz alrededor del pesebre.'
+      'En la inmensidad horizontal de la provincia de La Pampa —donde el cielo ocupa casi todo el paisaje y los caldenes centenarios extienden su copa como paraguas verdes sobre el pastizal—, las antiguas pulperías y almacenes de ramos generales fueron durante décadas el corazón social de la campaña. Allí no solo se iba a buscar la yerba, el azúcar, la harina o las pasas de uva para el pan de Navidad: se iba, sobre todo, a escuchar la voz humana y a vencer la soledad de las leguas.',
+      'En los días previos al 24 de diciembre, los puesteros, chacareros y peones rurales llegaban a caballo o en sulky hasta el almacén de la esquina para retirar las cartas que había traído el correo y hacer las compras de fin de año. Al caer el sol, mientras los caballos descansaban atados al palenque, alguien descolgaba la guitarra criolla y empezaba a puntear un estilo pampeano o una milonga pausada.',
+      'En aquellos cuadernos de tapas negras de los almacenes de campo no solo quedaban anotadas las libretas de fiado —que se saldaban con la palabra empeñada, sin necesidad de papeles firmados—, sino también la crónica viva del pueblo: quién había tenido familia, quién necesitaba una mano con la cosecha de diciembre y en qué estancia se iba a armar el gran asado de Navidad.',
+      'La ventana pampeana de Don Julián rescata ese valor que nuestra cultura criolla puso siempre por encima de todo: la palabra dada, la amistad leal y el tiempo dedicado a escuchar la historia del otro.'
     ],
     symbolMeaning:
-      'El cofre de los tres dones simboliza ofrecer lo más valioso y sincero que cada uno lleva consigo: nuestra nobleza (oro), nuestra gratitud y oración (incienso) y nuestra humanidad vulnerable (mirra).',
+      'El cuaderno y el farol de la pulpería simbolizan la memoria comunitaria, el valor de la palabra empeñada y la amistad que abriga las grandes distancias.',
     historicalCuriosity:
-      'En la Capilla Real del Palacio de St. James en Londres se conserva todavía una costumbre medieval ininterrumpida desde hace siglos: cada 6 de enero, fiesta de la Epifanía, se presenta simbólicamente en el altar en nombre del monarca británico una pequeña ofrenda real de oro, incienso y mirra.',
+      'El árbol emblemático de La Pampa es el caldén (Neltuma caldenia), especie endémica única en el mundo que forma bosques abiertos donde los viajeros pampeanos hacían alto para sombrear en las tardes de diciembre.',
+    worldChristmas: [
+      {
+        region: 'La Pampa (Bosque de Caldenes y Llanura Central)',
+        traditionTitle: 'El fogón criollo bajo los caldenes y la guitarra pampeana',
+        description:
+          'En las estancias y pueblos pampeanos, las noches cálidas de diciembre reúnen a la familia alrededor del asador en el patio, acompañadas por guitarras que entonan milongas y estilos de la llanura.',
+        historicalContext:
+          'Cultura de los almacenes de ramos generales y pulperías pampeanas de fines del siglo XIX y primera mitad del siglo XX.'
+      }
+    ],
     interactiveType: 'antique_letters_flipbook',
     interactiveFolios: [
       {
-        tab: 'Compartimento I · El Oro (Aurum)',
-        heading: 'El metal incorruptible y la realeza del servicio',
-        quoteOrSource: 'Ireneo de Lyon, Adversus Haereses (Libro III, 9, 2 · c. 180 d. C.)',
-        body: 'En el mundo antiguo, el oro era el tributo reservado a los reyes porque no se oxida ni pierde su fulgor con el paso de los siglos. Ofrecido ante un niño en un establo, invirtió el concepto antiguo del poder: señaló una realeza fundada en la verdad y la entrega.'
+        tab: 'Relato I · El almacén de ramos generales en diciembre',
+        heading: 'Cajones de sidra, turrones y cartas esperadas',
+        quoteOrSource: 'Crónica de los antiguos almacenes de campo en La Pampa',
+        body: 'Desde principios de diciembre, las estanterías altas del almacén exhibían las latas litografiadas de galletitas, las barras de turrón y los cajones de madera con botellas envueltas en papel de seda. El almacenero guardaba detrás del mostrador la correspondencia para cada familia de la zona.'
       },
       {
-        tab: 'Compartimento II · El Incienso (Boswellia sacra)',
-        heading: 'Las lágrimas doradas de la ruta del desierto',
-        quoteOrSource: 'Resina de Olíbano procedente de Dhofar (Omán) y Hadramaut (Yemen)',
-        body: 'El incienso verdadero se obtiene realizando pequeñas incisiones en la corteza del árbol Boswellia sacra; la savia brota como gotas lechosas que al secarse al sol forman cristales ambarinos. Su perfume al arder simbolizó en todas las culturas mediterráneas la oración que se eleva.'
+        tab: 'Relato II · La huella pampeana de José y María',
+        heading: '«A la huella, a la huella...» por los caminos del sur',
+        quoteOrSource: 'Félix Luna y Ariel Ramírez · La Peregrinación (1964)',
+        body: 'No es casualidad que Félix Luna y Ariel Ramírez eligieran la «huella» —danza y canción típica de la región pampeana nacida del rastro que dejaban las carretas en la llanura— para retratar el caminar de José y María hacia Belén.'
       },
       {
-        tab: 'Compartimento III · La Mirra (Commiphora myrrha)',
-        heading: 'El bálsamo rojizo que abraza la fragilidad humana',
-        quoteOrSource: 'Farmacopea antigua y Evangelio según San Mateo (2, 11)',
-        body: 'De sabor ligeramente amargo y aroma cálido y terroso, la mirra se empleaba como medicina cicatrizante y como óleo para ungir a los difuntos. Entre los regalos de Belén, recordaba que aquel Niño compartía de verdad la condición mortal y vulnerable de los seres humanos.'
+        tab: 'Relato III · La sombra del caldén en Nochebuena',
+        heading: 'El árbol que cobija la mesa en la llanura',
+        quoteOrSource: 'Apuntes de viaje de Don Julián por Toay y General Acha',
+        body: 'Bajo la copa ancha de un caldén abuelo, el viento cálido de la pampa mueve las lámparas colgadas de las ramas. Allí la familia entera se sienta en rueda mirando encenderse una por una las estrellas del sur.'
       }
     ],
     contemplativeInvitation:
-      'Desplegá los tres pergaminos del cofre antiguo para explorar la botánica, la ruta histórica y la lectura simbólica del oro, el incienso y la mirra.',
+      'Leé los tres relatos de la antigua pulpería pampeana en el cuaderno desplegable de Don Julián.',
     references: [
       {
-        category: 'Relato bíblico',
-        detail: 'Evangelio según San Mateo (2, 11) e Isaías (60, 6).'
+        category: 'Hecho histórico',
+        detail:
+          'Historia social de las pulperías y almacenes de ramos generales en la región pampeana durante los siglos XIX y XX.'
       },
       {
-        category: 'Tradición religiosa',
+        category: 'Patrimonio musical argentino',
         detail:
-          'Ireneo de Lyon, Adversus Haereses (Libro III, 9, 2, siglo II): interpretación clásica de los tres dones (oro, incienso y mirra).'
-      },
-      {
-        category: 'Fuente institucional',
-        detail:
-          'Basílica de Sant’Apollinare Nuovo (Rávena, siglo VI, Patrimonio Mundial UNESCO): primer mosaico conservado con las inscripciones Balthassar, Melchior y Gaspar.'
+          'La huella, el estilo y la milonga pampeana como expresiones líricas de la llanura argentina.'
       }
     ]
   },
   {
     id: 'dia-20',
     day: 20,
-    storyTitle: 'El árbol de Navidad victoriano',
-    treasureName: 'Esfera de cristal',
-    treasureSubtitle: 'Adorno de vidrio soplado y plateado por dentro en los talleres de Lauscha',
+    storyTitle: 'Bosques milenarios del sur: el pehuén y las luces de Neuquén',
+    treasureName: 'Piña de Pehuén Iluminada',
+    treasureSubtitle: 'El árbol sagrado de los Andes patagónicos que custodia la vida a través de los siglos',
     pageLayout: 'botanical_herbarium',
-    villageLocation: {
-      buildingName: 'Gran Abeto de la Plaza y Salón Victoriano',
-      architecturalDetail: 'Árbol iluminado frente a las ventanas del salón principal',
-      x: 89,
-      y: 73
-    },
+    villageLocation: loc(20),
     winterbourneIntro:
-      '«Sostené con delicadeza esta esfera de cristal soplado: es tan liviana como una burbuja de aire y refleja las llamas de la chimenea. ¿Sabías que fue un grabado publicado en un periódico de Londres en diciembre de 1848 el que hizo que millones de hogares en todo el mundo quisieran tener un árbol iluminado en su sala?»',
-    illustrationUrl: '/src/assets/images/victorian_christmas_tree_parlor_1796141559661.jpg',
+      '«Levantá la vista hacia aquella cabaña de madera encendida sobre la colina verde de la derecha. Allí nos espera la provincia del Neuquén, tierra de lagos cristalinos y de un árbol sagrado que ya existía hace millones de años: el pehuén o araucaria.»',
     mainStory: [
-      'La tradición de decorar un abeto dentro de la casa o en las salas gremiales nació en las regiones del Rin —en ciudades de Alsacia y del suroeste de Alemania como Estrasburgo, Friburgo y Bremen— durante el siglo XVI. Un manuscrito de Estrasburgo del año 1605 describe ya con precisión cómo los habitantes llevaban abetos a sus salones en Navidad y los adornaban con «rosas recortadas en papel de muchos colores, manzanas, obleas, pan de oro y azúcar».',
-      'Durante más de dos siglos aquella fue una costumbre eminentemente alemana. Aunque la reina Carlota (esposa de Jorge III y nacida en Mecklemburgo-iglesia) había armado un árbol de tejo para los niños de la corte en Windsor en diciembre de 1800, la tradición no se había extendido al resto de la sociedad británica ni americana.',
-      'El gran punto de inflexión ocurrió en la década de 1840 gracias al matrimonio entre la joven reina Victoria del Reino Unido y el príncipe Alberto de Sajonia-Coburgo-Gotha. Alberto extrañaba profundamente los árboles iluminados con velas de su infancia en Coburgo y, cada Nochebuena, adornaba él mismo varios abetos en el Castillo de Windsor con velas de cera, almendras confitadas y pequeños juguetes para sus hijos. En diciembre de 1848, la revista The Illustrated London News publicó un grabado a página entera que mostraba a Victoria, Alberto y sus hijos reunidos con ternura alrededor de su árbol de Navidad.',
-      'El efecto de aquella imagen fue inmediato. Dos años después, en 1850, la revista estadounidense Godey’s Lady’s Book reprodujo el mismo grabado en Filadelfia, y en pocos años el árbol navideño se convirtió en el centro de los hogares a ambos lados del Atlántico. Casi simultáneamente, hacia 1847, en el pequeño pueblo vidriero de Lauscha, en Turingia (Alemania), el soplador de vidrio Hans Greiner comenzó a fabricar las primeras esferas de cristal soplado plateadas por dentro para reemplazar a las pesadas manzanas y nueces, creando el brillo característico que hoy ilumina nuestros árboles.'
+      'Cuando pensamos en los bosques de la Patagonia andina, en la provincia del Neuquén se alza un árbol que despierta admiración reverencial: el pehuén (*Araucaria araucana*). Con su silueta inconfundible en forma de sombrilla abierta hacia el cielo de la cordillera, el pehuén puede vivir más de mil años, resistiendo los vientos blancos del invierno y recibiendo en diciembre el sol largo y tibio del verano patagónico.',
+      'Para el pueblo Mapuche y Pehuenche («gente del pehuén»), este árbol milenario fue siempre un árbol sagrado de vida y hospitalidad: sus semillas, los piñones, alimentaron durante siglos a las comunidades de la cordillera y se compartían alrededor del fuego familiar. En las localidades cordilleranas neuquinas —desde San Martín de los Andes, Villa La Angostura y Aluminé hasta Caviahue y Villa Pehuenia—, la Navidad se vive en un respeto profundo por el bosque nativo de pehuenes, coihues, lengas y arrayanes.',
+      'En lugar de talar árboles jóvenes, muchas familias patagónicas iluminan con pequeñas luces cálidas un árbol vivo en su propio jardín o arman en el interior de sus cabañas árboles artesanales confeccionados con ramas secas recolectadas del suelo del bosque, piñas naturales, cintas de lana tejida y figuras de madera tallada.',
+      'Contemplar una cabaña neuquina iluminada entre los árboles bajo el cielo limpio de la cordillera nos recuerda que somos huéspedes agradecidos de una creación maravillosa.'
     ],
     symbolMeaning:
-      'La esfera de cristal y el árbol iluminado simbolizan el hogar convertido en refugio luminoso donde la naturaleza, el arte y el afecto familiar se reúnen.',
+      'El pehuén milenario y sus piñas simbolizan la sabiduría que perdura a través de los siglos, el arraigo profundo en la tierra y el cuidado amoroso de la naturaleza.',
     historicalCuriosity:
-      'En Ucrania y Europa oriental existe un relato folclórico bellísimo sobre el origen de las guirnaldas brillantes en el árbol: la «Leyenda de la araña de Navidad», según la cual las telas tejidas por una pequeña araña sobre el pino de una familia humilde se transformaron en hilos de oro y plata al recibir el primer rayo de sol de la mañana de Navidad.',
+      'La Araucaria araucana o pehuén es considerada un fósil viviente cuya historia evolutiva supera los 150 millones de años, y figura en el centro del escudo oficial de la provincia del Neuquén.',
     worldChristmas: [
       {
-        region: 'Ucrania y Europa del Este',
-        traditionTitle: 'La leyenda de la araña de Navidad (Pavuchky)',
+        region: 'Neuquén (Cordillera de los Andes y Lagos del Sur)',
+        traditionTitle: 'El árbol artesanal con piñas del bosque y tejidos de lana patagónica',
         description:
-          'En muchos hogares ucranianos se cuelga entre las ramas del árbol un pequeño adorno artesanal con forma de araña o telaraña tejida con cuentas de cristal como símbolo de buena fortuna y gratitud.',
+          'En las casas y cabañas cordilleranas de Neuquén, las decoraciones navideñas privilegian las maderas caídas del bosque, las piñas naturales, las velas y los adornos tejidos en lana de oveja.',
         historicalContext:
-          'Relato folclórico tradicional de Europa oriental que explica el origen simbólico de las hebras plateadas y doradas que cubren las ramas del pino.'
+          'Respeto ambiental por los parques nacionales patagónicos (como el Parque Nacional Lanín, creado en 1937) y valoración de la flora nativa.'
       }
     ],
     interactiveType: 'victorian_tree_decorator',
     contemplativeInvitation:
-      'Decorá el árbol victoriano del salón de Winterbourne eligiendo velas de cera, esferas de cristal de Lauscha, nueces doradas y la estrella superior.',
+      'Decorá el árbol navideño interactivo de la cabaña patagónica y descubrí el significado histórico de cada adorno artesanal.',
     references: [
       {
         category: 'Hecho histórico',
         detail:
-          'Crónica anónima de Estrasburgo (1605) sobre los árboles decorados en Alsacia, y grabado Christmas Tree at Windsor Castle publicado en The Illustrated London News en diciembre de 1848.'
+          'Creación del Parque Nacional Lanín en Neuquén (1937) para la protección de los bosques milenarios de pehuén (Araucaria araucana), raulí y roble pellín.'
       },
       {
-        category: 'Fuente institucional',
+        category: 'Interpretación simbólica',
         detail:
-          'Museum für Glaskunst Lauscha (Museo del Arte del Vidrio de Lauscha, Turingia): registros de las primeras esferas de cristal soplado de mediados del siglo XIX.'
+          'El árbol vivo iluminado en el jardín como símbolo de vida perenne, gratitud y armonía con la creación.'
       }
     ]
   },
   {
     id: 'dia-21',
     day: 21,
-    storyTitle: 'El misterio del solsticio',
-    treasureName: 'Disco solar',
-    treasureSubtitle: 'Medallón astronómico grabado en bronce con la eclíptica y los puntos solsticiales',
+    storyTitle: 'El 21 de diciembre en el sur: el día más largo del año y la luz de la Navidad',
+    treasureName: 'Astrolabio del Solsticio Austral',
+    treasureSubtitle: 'La plenitud del sol de verano en la Argentina y el misterio de la Estrella de Belén',
     pageLayout: 'cartographer_ledger',
-    villageLocation: {
-      buildingName: 'Terraza del Observatorio',
-      architecturalDetail: 'Meridiana solar de piedra y bronce orientada hacia el horizonte',
-      x: 78,
-      y: 38
-    },
+    villageLocation: loc(21),
     winterbourneIntro:
-      '«Hoy es 21 de diciembre. En nuestra aldea imaginaria del norte hoy llega la noche más larga del año, mientras que en tu tierra del hemisferio sur hoy resplandece el día más luminoso del verano. Mirá este disco astronómico de bronce: explica por qué el 21 de diciembre fue observado con asombro desde los tiempos más remotos.»',
+      '«Hoy es 21 de diciembre: el solsticio de verano en nuestro hemisferio sur. Asomate al balcón central de la casona donde brilla la ventana de Río Negro. Mientras en el norte viven la noche más larga del invierno, nosotros celebramos la Navidad en los días de mayor claridad del año.»',
     mainStory: [
-      'La palabra «solsticio» proviene del término latino solstitium, formado por sol y el verbo sistere («detenerse» o «quedarse quieto»). Si un observador mira todos los días del año el punto exacto del horizonte por donde sale o se pone el Sol, notará que ese punto se desplaza lentamente de norte a sur y de sur a norte debido a la inclinación de 23,4 grados del eje de rotación de la Tierra respecto del plano de su órbita.',
-      'Alrededor del 21 de diciembre, ese desplazamiento aparente en el horizonte alcanza su extremo meridional, parece detenerse durante unos tres días y luego emprende su camino de regreso. Debido a la geometría esférica de nuestro planeta, este mismo instante astronómico produce dos experiencias complementarias en los dos hemisferios de la Tierra.',
-      'En el hemisferio norte (Europa, Asia septentrional y América del Norte), el solsticio de diciembre es el solsticio de invierno: el día con el arco solar más bajo y breve y la noche más larga del año. Monumentos neolíticos como Newgrange en Irlanda (construido hacia el 3200 a. C.) o Stonehenge en Inglaterra fueron alineados con precisión matemática para recibir los rayos del sol en ese amanecer, celebrando que a partir de ese momento la luz comenzaba a vencer gradualmente a la oscuridad.',
-      'En el hemisferio sur (Argentina y toda Sudamérica austral), el 21 de diciembre marca en cambio el solsticio de verano: el día de mayor plenitud solar y la noche más corta del año, celebrado desde tiempos ancestrales por las culturas andinas en el Qhapaq Raymi como tiempo de maduración de la vida. En ambos hemisferios, la humanidad leyó en la danza anual del Sol una poderosa metáfora espiritual sobre el vínculo entre la luz visible del cielo y la luz interior de la conciencia.'
+      'Cada 21 de diciembre ocurre un fenómeno astronómico que define la identidad misma de nuestra Navidad argentina: el solsticio de verano austral. Es el día en que el Sol alcanza su mayor altura sobre el horizonte del hemisferio sur, regalándonos la jornada más larga y luminosa de todo el calendario. Desde los valles frutales del río Negro y la estepa hasta los lagos de Bariloche y el mar de Las Grutas, el sol de diciembre parece quedarse acompañándonos hasta pasadas las nueve de la noche.',
+      'Durante siglos, la liturgia cristiana asoció la fecha del 25 de diciembre con el simbolismo de Cristo como «Sol de Justicia» (Malaquías 4, 2) y «Luz del mundo» (Juan 8, 12). En Europa, ese símbolo se leía desde la penumbra del invierno que empezaba a ceder ante la luz; pero aquí, en el sur del mundo, nosotros vivimos ese mismo misterio desde la plenitud radiante del verano: la luz no es una promesa lejana, sino una presencia desbordante que madura los frutos, abre las flores y reúne a las familias bajo el cielo abierto.',
+      'Cuando finalmente cae el largo crepúsculo del 21 de diciembre sobre la provincia de Río Negro, el cielo limpio de la Patagonia revela otro capítulo fascinante: la astronomía de la Estrella de Belén. Ya en 1604, Johannes Kepler estudió cómo la triple conjunción planetaria de Júpiter y Saturno en la constelación de Piscis durante el año 7 a. C. pudo guiar a los sabios de Oriente hacia Judea.',
+      'Hoy, bajo el sol pleno de nuestro verano austral y el brillo nocturno de los planetas, celebramos que la luz verdadera brilla por igual en todos los rincones de la Tierra.'
     ],
     symbolMeaning:
-      'El disco solar simboliza el orden armónico del cosmos, la renovación de los ciclos vitales y la certeza de que la luz siempre encuentra su camino de regreso.',
+      'El astrolabio del solsticio austral simboliza el diálogo entre el cielo y la tierra: la plenitud de la luz de diciembre que ilumina la vida y orienta el camino.',
     historicalCuriosity:
-      'En la reforma del calendario promulgada por Julio César en el año 45 a. C. (el calendario juliano, asesorado por el astrónomo Sosígenes de Alejandría), el solsticio de invierno de Europa había quedado fijado convencionalmente en la fecha del 25 de diciembre (VIII Kalendas Ianuarias).',
+      'En el sur de Río Negro y en toda la Patagonia, durante la semana del solsticio del 21 de diciembre la claridad diurna se extiende por más de 15 a 17 horas continuas.',
+    worldChristmas: [
+      {
+        region: 'Río Negro (Alto Valle, Bariloche y Línea Sur)',
+        traditionTitle: 'Los largos atardeceres del solsticio entre lagos, estepa y valles frutales',
+        description:
+          'En Río Negro, el 21 de diciembre inaugura oficialmente el verano con atardeceres dorados que se prolongan hasta la noche, mientras en el Alto Valle maduran las manzanas, peras y cerezas de las fiestas.',
+        historicalContext:
+          'Astronomía del solsticio de verano en el hemisferio sur y tradición científica y cultural patagónica.'
+      }
+    ],
     interactiveType: 'solstice_astronomy',
     contemplativeInvitation:
-      'Interactuá con el planetario de bronce para comparar la inclinación solar del 21 de diciembre entre el hemisferio norte y el hemisferio sur.',
+      'Explorá el módulo astronómico interactivo para comparar el solsticio de verano de nuestra Argentina con el cielo invernal del norte y la hipótesis de Kepler sobre la Estrella de Belén.',
     references: [
       {
         category: 'Hecho histórico',
         detail:
-          'Plinio el Viejo, Naturalis Historia (Libro XVIII, 221): registro de que el calendario juliano situaba el solsticio invernal (bruma) en el octavo día antes de las calendas de enero (25 de diciembre).'
+          'Solsticio de verano austral (21 de diciembre) y estudios astronómicos de Johannes Kepler (De Stella Nova, 1606) sobre la conjunción de Júpiter y Saturno del año 7 a. C.'
       },
       {
-        category: 'Fuente institucional',
+        category: 'Relato bíblico',
         detail:
-          'UNESCO World Heritage Centre: documentación arqueoastronómica de Brú na Bóinne (Newgrange, Irlanda, c. 3200 a. C.).'
+          'Evangelio según San Mateo (2, 1–12): los sabios de Oriente y la estrella que los guió hasta Belén.'
       }
     ]
   },
   {
     id: 'dia-22',
     day: 22,
-    storyTitle: 'Sol Invictus y el 25 de diciembre',
-    treasureName: 'Moneda romana',
-    treasureSubtitle: 'Antoniniano de bronce plateado del siglo III y manuscrito del Cronógrafo del 354',
+    storyTitle: 'Voces en el valle y pan compartido: las capillas galesas del Chubut',
+    treasureName: 'Tetera de Porcelana y Libro Coral',
+    treasureSubtitle: 'La fraternidad entre colonos galeses y pueblos tehuelches en el valle del río Chubut',
     pageLayout: 'antiquarian_folio',
-    villageLocation: {
-      buildingName: 'Gabinete Numismático de la Relojería',
-      architecturalDetail: 'Ventana del primer piso sobre el taller del relojero',
-      x: 27,
-      y: 55
-    },
+    villageLocation: loc(22),
     winterbourneIntro:
-      '«Tomá la lupa de bronce y examiná esta antigua moneda romana junto al manuscrito que abrí sobre el atril. ¿Por qué celebramos la Navidad el 25 de diciembre si los Evangelios no mencionan el día ni el mes del nacimiento de Jesús? Los historiadores llevan siglos estudiando esta fascinante pregunta, y la respuesta es mucho más rica y matizada de lo que suelen repetir los mitos populares.»',
+      '«Entremos por la puerta central del salón de té de la Panadería El Sol, donde hoy se abre la ventana de Chubut. Allí, junto a una tetera humeante y una porción de torta negra galesa, se guarda una de las historias de fraternidad más hermosas de la Patagonia argentina.»',
     mainStory: [
-      'Un punto de partida indispensable para el rigor histórico es recordar que los Evangelios canónicos (Mateo y Lucas) narran el nacimiento de Jesús en Belén, pero no indican en ningún pasaje la fecha ni la estación del año en que ocurrió. Ya hacia el año 200, Clemente de Alejandría mencionaba en sus Stromata que diversos eruditos cristianos proponían fechas en primavera (abril o mayo) o en enero.',
-      'El documento histórico más antiguo que registra de manera explícita la celebración cristiana del nacimiento de Jesús el 25 de diciembre en Roma es el Cronógrafo del año 354 (conocido también como Calendario Filocaliano, ilustrado por Furius Dionysius Filocalus), que se basa en una lista litúrgica romana de hacia el año 336. Allí se lee en latín: VIII Kal. Ian. natus Christus in Betleem Iudeae («El 25 de diciembre: nació Cristo en Belén de Judea»).',
-      '¿Cómo y por qué las comunidades cristianas eligieron el 25 de diciembre? En la historiografía académica moderna existen dos grandes hipótesis principales —y no un único hecho simple como a veces se afirma sin matices—. La primera es la llamada «Hipótesis de la Historia de las Religiones»: en el año 274 d. C., el emperador romano Aureliano instituyó el culto oficial de Sol Invictus (el Sol Invicto) y dedicó su templo el 25 de diciembre, fecha del solsticio invernal juliano (Natalis Invicti). Según esta postura, la Iglesia de Roma habría elegido o enfatizado el 25 de diciembre en el siglo IV para ofrecer una alternativa cristiana a las fiestas solares romanas, proclamando a Cristo como «Sol de Justicia» (según la expresión bíblica de Malaquías 4, 2).',
-      'Sin embargo, numerosos historiadores contemporáneos de la liturgia (como Thomas J. Talley o Andrew McGowan) han destacado una segunda explicación, conocida como la «Hipótesis del Cálculo» (ya documentada en el siglo III en autores como Julio Africano e Hipólito de Roma): una antigua tradición judía y cristiana sostenía que los grandes profetas y la creación del mundo compartían una simetría perfecta entre su inicio y su consumación. Dado que los cristianos antiguos calculaban que la muerte de Jesús en la cruz —y por lo tanto también su concepción o Encarnación en la Anunciación— había ocurrido un 25 de marzo (equinoccio de primavera romano), sumaron exactamente nueve meses de gestación y obtuvieron la fecha del 25 de diciembre, incluso antes de la reforma solar de Aureliano del año 274.'
+      'En julio de 1865, un grupo de ciento cincuenta y tres familias galesas desembarcó del velero *Mimosa* en las costas de Puerto Madryn y se adentró en el valle inferior del río Chubut buscando un lugar donde conservar su fe, su lengua y su cultura del canto coral. Los primeros tiempos en la estepa patagónica fueron durísimos para aquellos agricultores que no conocían el paisaje; y fue entonces cuando ocurrió un gesto de hospitalidad que la historia argentina recuerda con emoción.',
+      'Las comunidades indígenas Tehuelches del cacique Francisco (*Pancho*) se acercaron en paz a los recién llegados, les enseñaron a cabalgar y a subsistir en la estepa, y los galeses compartieron con ellos su famoso pan casero horneado en los hogares. De aquel encuentro pacífico y respetuoso nacieron pueblos entrañables como Gaiman, Dolavon, Trelew, Rawson y, más tarde, Trevelin al pie de la cordillera.',
+      'En las pequeñas capillas protestantes de ladrillo visto del valle del Chubut —como Bethel, Seion o Moriah—, la Navidad se celebra desde hace más de siglo y medio con impresionantes coros a cuatro voces y festivales literarios y musicales (*Eisteddfod*). Al salir del canto coral en las tardes templadas de diciembre, las familias se reúnen alrededor de la mesa de té galés donde reina la célebre Torta Negra (*Teisen Ddu*), preparada con frutas maceradas, azúcar negra y especias.',
+      'La historia de Chubut nos recuerda que la paz no es una utopía cuando dos pueblos diferentes eligen compartir el pan y escucharse cantar.'
     ],
     symbolMeaning:
-      'Esta moneda e inscripción antigua simbolizan el diálogo crítico con la historia: comprender cómo las culturas expresaron a través del calendario y la metáfora de la luz sus convicciones más profundas.',
+      'La tetera y el libro coral simbolizan la paz nacida de la hospitalidad mutua, el canto compartido en comunidad y la gratitud que perdura por generaciones.',
     historicalCuriosity:
-      'Lejos de ocultar el simbolismo solar, los poetas y predicadores cristianos de los siglos IV y V —como Agustín de Hipona o León Magno— utilizaban deliberadamente el contraste astronómico del solsticio: señalaban que el Creador de la luz nacía cuando los días comenzaban a alargarse, sin confundir jamás al Creador con el astro físico.',
+      'La Torta Negra Galesa del Chubut nació de la necesidad de conservar un pastel festivo durante meses en las largas travesías marítimas y en las despensas rurales de la Patagonia; aún hoy es tradición guardar una porción en lata para las grandes ocasiones familiares.',
+    worldChristmas: [
+      {
+        region: 'Chubut (Gaiman, Trelew, Dolavon y Trevelin)',
+        traditionTitle: 'El canto coral en las capillas de ladrillo y el té galés de Navidad',
+        description:
+          'En diciembre, las históricas capillas galesas del valle del río Chubut y de la cordillera se llenan de armonías corales (*Plygain* y villancicos en galés y castellano), seguidas del tradicional servicio de té con torta negra y scones.',
+        historicalContext:
+          'Colonización galesa pacífica en el Chubut iniciada en 1865 y encuentro histórico de cooperación con el pueblo Tehuelche.'
+      }
+    ],
     interactiveType: 'roman_coin_inspector',
     contemplativeInvitation:
-      'Examiná con la lupa interactiva el anverso y reverso de la moneda romana y compará en el cuadro académico las dos hipótesis historiográficas sobre el 25 de diciembre.',
+      'Inspeccioná en el visor histórico los documentos antiguos que explican cómo se fijó el 25 de diciembre en la antigüedad y cómo cada pueblo lo abrazó desde su propia cultura.',
     references: [
       {
         category: 'Hecho histórico',
         detail:
-          'Cronógrafo del año 354 (Calendario Filocaliano, Biblioteca Apostólica Vaticana): primera mención documental conservada de natus Christus in Betleem Iudeae el 25 de diciembre (basada en fuentes romanas de c. 336).'
+          'Llegada de los colonos galeses al Chubut en el velero Mimosa (28 de julio de 1865) y relación pacífica de intercambio con las comunidades Tehuelches.'
       },
       {
-        category: 'Fuente institucional',
+        category: 'Patrimonio musical argentino',
         detail:
-          'Estudios historiográficos comparados sobre la Hipótesis de la Historia de las Religiones (culto de Aureliano del 274 d. C.) y la Hipótesis del Cálculo (25 de marzo + 9 meses, analizada por Thomas J. Talley en The Origins of the Liturgical Year, Oxford / Liturgical Press).'
+          'Tradición coral de las capillas galesas y celebración anual del Eisteddfod del Chubut en la Patagonia argentina.'
       }
     ]
   },
   {
     id: 'dia-23',
     day: 23,
-    storyTitle: 'El viaje de María y José hacia Belén',
-    treasureName: 'Llave antigua',
-    treasureSubtitle: 'Llave de hierro forjado de una antigua posada de piedra, símbolo de hospitalidad',
-    pageLayout: 'illuminated_chronicle',
-    villageLocation: {
-      buildingName: 'Puerta Principal de la Posada',
-      architecturalDetail: 'Farol encendido que aguarda a los viajeros en la víspera de Nochebuena',
-      x: 34,
-      y: 56
-    },
+    storyTitle: 'Bajo la Cruz del Sur: las estrellas que guían la estepa de Santa Cruz',
+    treasureName: 'Brújula y Constelación de la Cruz del Sur',
+    treasureSubtitle: 'Las cuatro estrellas australes que velan el sueño de los glaciares y la estepa',
+    pageLayout: 'cartographer_ledger',
+    villageLocation: loc(23),
     winterbourneIntro:
-      '«Ya es 23 de diciembre. El silencio en las calles nevadas de nuestra aldea tiene esta noche una expectativa especial. Tomá en tus manos esta pesada llave de hierro forjado: pertenece a la antigua posada del camino y nos invita a reflexionar sobre el viaje hacia Belén y el misterio de las puertas cerradas y abiertas.»',
+      '«Mirá hacia lo más alto de nuestra escena panorámica, allí donde el cielo nocturno se llena de estrellas sobre las montañas. Esa ventana pertenece a Santa Cruz. En la inmensidad de la Patagonia austral, levantar los ojos en la víspera de Navidad es encontrarse cara a cara con la Cruz del Sur.»',
     mainStory: [
-      'En la víspera de la Nochebuena, la mirada se vuelve hacia el camino polvoriento que une a Nazaret, en las colinas de Galilea, con Belén de Judea, situada a unos ciento cuarenta kilómetros hacia el sur. Según narra el Evangelio de Lucas (2, 1–7), José y María debieron emprender aquella travesía de varios días de marcha porque José pertenecía a la casa y familia de David, y Belén —cuyo nombre hebreo, Beit Lejem, significa literalmente «Casa del Pan»— era la antigua ciudad natal del rey David.',
-      'El pasaje de Lucas 2, 7 contiene una frase breve que resonó profundamente en la literatura, el teatro y la espiritualidad de los siglos posteriores: al llegar a Belén y cumplirse los días del alumbramiento, María «dio a luz a su hijo primogénito, lo envolvió en pañales y lo acostó en un pesebre, porque no había sitio para ellos en la estancia (katályma)».',
-      'Desde el punto de vista histórico y arqueológico del siglo I en Judea, los estudiosos del Nuevo Testamento han aportado una luz muy interesante sobre la palabra griega katályma (κατάλυμα). Mientras que en la parábola del Buen Samaritano (Lucas 10, 34) Lucas utiliza el término técnico pandocheîon para referirse a una posada comercial atendida por un posadero, en el relato de Belén emplea katályma, que designaba habitualmente la «sala de huéspedes» o habitación superior de una casa familiar palestina.',
-      'En las viviendas tradicionales de Belén —muchas de ellas adosadas a cuevas naturales de piedra caliza—, la familia dormía en una plataforma elevada, la sala de huéspedes (katályma) se reservaba a las visitas y, en la parte inferior o gruta contigua, se resguardaban durante la noche los animales domésticos junto a los pesebres tallados en piedra o madera. Con la habitación de huéspedes colmada de parientes que habían acudido al registro, el nacimiento tuvo lugar en el espacio más humilde de la casa, allí donde estaba el pesebre. Con los siglos, la escena de quienes llaman a la puerta buscando refugio en la noche se convirtió en el símbolo universal de la hospitalidad.'
+      'Apenas veinticuatro horas antes de la Nochebuena, cuando las casas ya tienen lista la mesa y el pesebre espera en silencio, vale la pena salir un instante al patio o mirar por la ventana hacia el cielo del sur. En la provincia de Santa Cruz —tierra de horizontes infinitos donde los glaciares milenarios se encuentran con los lagos turquesas, el monte Fitz Roy y la estepa barrida por el viento—, el cielo nocturno de diciembre tiene una nitidez que sobrecoge el alma.',
+      'Allí brilla nuestra constelación más amada: la Cruz del Sur (*Crux*). Compuesta por cuatro estrellas principales —Acrux, Mimosa, Gacrux e Imai—, aunque es la más pequeña de las ochenta y ocho constelaciones del cielo, es también la que posee mayor concentración de luz en nuestro hemisferio. Para los antiguos pueblos originarios de la Patagonia y luego para los navegantes del Atlántico Sur y los baqueanos de las estancias santacruceñas, la Cruz del Sur fue siempre la brújula celeste que señalaba el rumbo hacia el polo austral.',
+      'Hay algo profundamente conmovedor en celebrar la Navidad bajo un cielo presidido por una cruz de estrellas. Mientras el relato bíblico recuerda que una estrella singular guió a los pastores y a los sabios hacia el portal de Belén, los argentinos alzamos la mirada en las noches cálidas de diciembre y vemos brillar cuatro diamantes que forman una cruz luminosa sobre nuestra patria.',
+      'En esta víspera inmediata de la Nochebuena, la ventana de Santa Cruz nos invita a orientar nuestra propia brújula interior hacia lo que verdaderamente importa: el amor, la paz y la gratitud por quienes caminan a nuestro lado.'
     ],
     symbolMeaning:
-      'La llave antigua simboliza la puerta interior que cada persona puede elegir abrir: hacer lugar para la hospitalidad, la compasión y el encuentro.',
+      'La Cruz del Sur y la brújula austral simbolizan la orientación espiritual en la inmensidad de la vida: la certeza de que siempre hay una luz en lo alto para encontrar el rumbo a casa.',
     historicalCuriosity:
-      'De este pasaje evangélico nacieron en el siglo XVI en el mundo hispano y latinoamericano «Las Posadas», novena tradicional del 16 al 24 de diciembre en la que los vecinos cantan dialogando desde afuera y desde adentro de la casa hasta que la puerta se abre de par en par.',
+      'Dado que en el hemisferio sur no existe una estrella polar brillante a simple vista como en el norte, los viajeros y marinos argentinos prolongan cuatro veces y media el brazo mayor de la Cruz del Sur para hallar con exactitud el Polo Sur Celeste.',
     worldChristmas: [
       {
-        region: 'América Latina y España',
-        traditionTitle: 'El canto de Las Posadas y el farol en la ventana',
+        region: 'Santa Cruz (El Calafate, El Chaltén, Río Gallegos y Puerto San Julián)',
+        traditionTitle: 'La vigilia en las estancias australes bajo el cielo más limpio del sur',
         description:
-          'En numerosas regiones de tradición hispana y también en aldeas alpinas (el Frauentragen o Herbergssuche de Austria y Baviera), durante las noches previas al 24 de diciembre se recuerda en procesión con faroles el pedido de albergue de María y José.',
+          'En las estancias ovejeras y pueblos cordilleranos de Santa Cruz, las familias se reúnen tras los largos días de esquila y trabajo de diciembre bajo un cielo crepuscular donde la Cruz del Sur guía la medianoche.',
         historicalContext:
-          'Tradición nacida en el siglo XVI para enseñar de manera comunitaria y musical el valor sagrado de abrir la puerta al peregrino.'
+          'Historia de los navegantes del Atlántico Sur y de los pioneros y puesteros de la estepa santacruceña.'
       }
     ],
     interactiveType: 'contemplative_seal',
     contemplativeInvitation:
-      'Girar la llave antigua en la cerradura del manuscrito para guardar este vigesimotercer tesoro y encender el farol de bienvenida de la víspera.',
+      'Estampá el sello de lacre dorado bajo la Cruz del Sur como promesa de paz y hospitalidad en la víspera de la Nochebuena.',
     references: [
       {
-        category: 'Relato bíblico',
+        category: 'Hecho histórico',
         detail:
-          'Evangelio según San Lucas (2, 1–7): análisis filológico del término griego katályma (sala de huéspedes) frente a pandocheîon (posada comercial en Lucas 10, 34).'
+          'Astronomía e historia de la navegación austral mediante la constelación Crux (Cruz del Sur) en las costas de Santa Cruz.'
+      },
+      {
+        category: 'Fuente institucional',
+        detail:
+          'UNESCO (1981): Declaratoria del Parque Nacional Los Glaciares (Santa Cruz) como Patrimonio Natural de la Humanidad.'
       }
     ]
   },
   {
     id: 'dia-24',
     day: 24,
-    storyTitle: 'La Nochebuena: la vigilia de la luz en el pesebre',
-    treasureName: 'Niño Jesús en el pesebre',
-    treasureSubtitle: 'La vigilia sagrada de la medianoche del 24 de diciembre frente al pesebre iluminado',
+    storyTitle: '24 de diciembre: la Nochebuena más austral del mundo en Tierra del Fuego',
+    treasureName: 'Vela de Nochebuena del Fin del Mundo',
+    treasureSubtitle: 'La vigilia donde el resplandor del sol de verano abraza la medianoche del 24',
     pageLayout: 'illuminated_chronicle',
-    villageLocation: {
-      buildingName: 'Santuario de la Nochebuena en la Iglesia',
-      architecturalDetail: 'El pórtico iluminado por faroles donde la aldea se reúne al llegar la medianoche del 24 de diciembre',
-      x: 52,
-      y: 28
-    },
+    villageLocation: loc(24),
     winterbourneIntro:
-      '«Ha caído la tarde del 24 de diciembre, querido viajero: hoy es Nochebuena. En nuestra aldea las tiendas ya cerraron sus postigos, las mesas familiares están tendidas y los vecinos caminan bajo la nieve con sus faroles encendidos hacia la vigilia de medianoche. Acercate al pesebre: a las doce en punto colocaremos juntos al Niño sobre el heno.»',
-    illustrationUrl: '/src/assets/images/greccio_nativity_scene_illustration_1796141559135.jpg',
+      '«Llegó el 24 de diciembre, nuestra querida Nochebuena. Mirá esa ventana iluminada en lo alto de la casona que mira hacia el extremo sur: es la ventana de Tierra del Fuego, Antártida e Islas del Atlántico Sur. Allí, en el Fin del Mundo, ocurre un prodigio único en la Nochebuena: a las once de la noche todavía queda luz del día en el horizonte.»',
     mainStory: [
-      'El 24 de diciembre no es todavía el día civil de la Navidad, sino su umbral más íntimo y esperado: la Nochebuena. En la antigua tradición litúrgica —que seguía el cómputo bíblico y mediterráneo según el cual las grandes solemnidades comenzaban a vivirse al caer la primera estrella de la víspera—, el atardecer del 24 de diciembre marcaba el final de las cuatro semanas de Adviento y el comienzo de la gran vigilia nocturna de la Natividad.',
-      'En el relato del Evangelio de Lucas (2, 6–14), aquel acontecimiento decisivo ocurre precisamente en el silencio de la noche. Mientras el resto de Belén duerme en las casas colmadas por el censo, María da a luz a su hijo primogénito, lo envuelve en pañales y lo recuesta en el pesebre. Y es también en plena noche cuando unos pastores que velaban al raso cuidando sus rebaños por turnos reciben el anuncio luminoso y la señal inconfundible: «Encontrarán a un niño envuelto en pañales y acostado en un pesebre».',
-      'Desde finales del siglo IV —como lo describe la peregrina hispana Egeria en su Itinerario de viaje a Tierra Santa entre los años 381 y 384— los fieles se reunían en la noche del 24 de diciembre en la gruta de Belén para celebrar la vigilia a la luz de las lámparas y caminar luego con antorchas hacia Jerusalén al despuntar el alba. En Roma, el papa Sixto III instituyó en el siglo V la célebre misa de medianoche ad galli cantum («al canto del gallo», que en el mundo hispano tomó el nombre popular de Misa del Gallo) junto al oratorio del pesebre de Santa María la Mayor.',
-      'Por eso, en las familias de Europa y de nuestra América Latina, la Nochebuena conserva un ritual doméstico de profunda ternura: el pesebre permanece durante todo diciembre con la cuna vacía, aguardando en silencio, hasta que al dar las doce de la noche del 24 de diciembre se deposita la pequeña figura del Niño Jesús en el centro del hogar y se encienden las velas de la mesa compartida.'
+      'El 24 de diciembre no es todavía el Día de Navidad, sino su umbral sagrado y entrañable: la Nochebuena, la vigilia de espera en que todas las familias de la Argentina se reúnen alrededor de la mesa para aguardar juntas las doce de la noche. Desde La Quiaca hasta Ushuaia y las bases antárticas argentinas, el país entero vive hoy un mismo ritual de preparativos, aromas de cocina, manteles planchados y abrazos de quienes acaban de llegar.',
+      'En la provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur —en ciudades como Ushuaia, Río Grande y Tolhuin, a orillas del Canal Beagle y al pie de los Andes Fueguinos—, la Nochebuena ofrece una experiencia visual que parece salida de un sueño. Por su latitud tan austral y su cercanía con el solsticio de verano del 21 de diciembre, el sol recién se oculta pasadas las diez de la noche, y un resplandor azul y dorado permanece encendido sobre las montañas y el mar casi hasta la medianoche.',
+      'Mientras tanto, en los patios del norte, del Litoral, de Cuyo y de la Pampa, la noche cálida huele a jazmines, a asado, a ensalada de frutas fresca y a pan dulce. A medida que las agujas del reloj se acercan a las 00:00 del 25 de diciembre, el bullicio de la cena va dando paso a una emoción silenciosa: el niño más pequeño de la familia toma entre sus manos la figurita del Niño Jesús —que estuvo guardada durante todo el Adviento— para depositarla por fin en la cuna del pesebre.',
+      'En ese instante exacto en que suenan las campanas de la medianoche, se alzan las copas y nos abrazamos deseándonos «¡Feliz Navidad!», comprendemos que la luz nunca se apaga cuando un pueblo sabe reunirse a esperar.'
     ],
     symbolMeaning:
-      'El Niño depositado en el pesebre a la medianoche de Nochebuena simboliza la luz que nace en medio de la oscuridad nocturna, la hospitalidad de la mesa familiar y la vigilia compartida en paz.',
+      'La vela de Nochebuena encendida en el extremo austral del mundo simboliza la vigilia que vence toda oscuridad: la espera amorosa que une el último rayo de la tarde con el nacimiento del nuevo día.',
     historicalCuriosity:
-      'En numerosos países de Europa central y oriental (como Polonia en la cena de Wigilia, Lituania o Ucrania), la cena de Nochebuena del 24 de diciembre no comienza hasta que algún integrante de la familia —generalmente el niño más pequeño— divisa a través de la ventana la primera estrella vespertina en el cielo, en memoria de la Estrella de Belén.',
+      'En Ushuaia (latitud 54° Sur) el 24 de diciembre cuenta con más de 17 horas de sol y un crepúsculo civil tan prolongado que nunca llega a oscurecer por completo durante la cena de Nochebuena; y en las bases argentinas de la Antártida el sol permanece visible las 24 horas.',
     worldChristmas: [
       {
-        region: 'Tradición Hispana, Italiana y Centroeuropea',
-        traditionTitle: 'La Misa del Gallo y el Niño colocado a medianoche',
+        region: 'Tierra del Fuego, Antártida e Islas del Atlántico Sur',
+        traditionTitle: 'La Nochebuena del crepúsculo eterno y el brindis con las bases antárticas',
         description:
-          'En España, Italia, Argentina y toda América Latina, la Nochebuena reúne a las familias alrededor de la cena de víspera y culmina a las 00:00 hs del 24 al 25 de diciembre cuando se coloca la figura del Niño Jesús en el pesebre y repican las campanas de la Misa del Gallo.',
+          'A las 00:00 hs de la Nochebuena, desde el Canal Beagle hasta las dotaciones científicas y familias de la Base Esperanza en la Antártida Argentina se enlazan por radio y teléfono con el continente para brindar y colocar al Niño en el pesebre.',
         historicalContext:
-          'Documentada en Roma desde el siglo V (Missa in nocte o ad galli cantum en Santa María la Mayor) como la primera de las tres liturgias históricas de la Natividad.'
+          'Presencia ininterrumpida de la Argentina en la Antártida desde 1904 (Base Orcadas) y tradición familiar fueguina en el extremo sur del continente.'
       }
     ],
     interactiveType: 'final_village_nativity_light',
     contemplativeInvitation:
-      'Encendé las lámparas de la vigilia de Nochebuena para iluminar el pesebre a medianoche y preparate para abrir mañana, 25 de diciembre, la puerta dorada del Día de Navidad.',
+      'Encendé la luminaria de la vigilia de Nochebuena en el módulo interactivo para preparar el pesebre del pueblo antes de que den las doce.',
     references: [
       {
         category: 'Relato bíblico',
-        detail: 'Evangelio según San Lucas (2, 6–20): el nacimiento y la vigilia nocturna de los pastores en Belén.'
+        detail:
+          'Evangelio según San Lucas (2, 8–14): la vigilia nocturna de los pastores en los campos de Belén y el anuncio del nacimiento del Salvador.'
       },
       {
         category: 'Hecho histórico',
         detail:
-          'Itinerarium Egeriae (c. 381–384 d. C.) y Sacramentario Gelasiano / Gregoriano sobre la vigilia nocturna del 24 de diciembre (In Vigilia Domini y Missa in nocte).'
+          'Geografía y astronomía austral de Tierra del Fuego y la Antártida Argentina durante el solsticio de diciembre.'
       }
     ]
   },
   {
     id: 'dia-25',
     day: 25,
-    storyTitle: 'El Día de Navidad: el sol de la mañana y la paz en la Tierra',
-    treasureName: 'Campana de oro de la Navidad',
-    treasureSubtitle: 'Campana ceremonial de bronce y oro que proclama la mañana del 25 de diciembre en toda la aldea',
+    storyTitle: '25 de diciembre, Día de Navidad: el Niño en el pesebre bajo el cielo argentino',
+    treasureName: 'El Niño en el Pesebre Criollo',
+    treasureSubtitle: 'La plenitud del 25 de diciembre que abraza a las 23 provincias y a Buenos Aires',
     pageLayout: 'illuminated_chronicle',
-    villageLocation: {
-      buildingName: 'Cielo y Plaza Mayor de la Aldea en Navidad',
-      architecturalDetail: 'La Gran Estrella del 25 de diciembre sobre la iglesia y las 25 puertas abiertas de par en par',
-      x: 50,
-      y: 12
-    },
+    villageLocation: loc(25),
     winterbourneIntro:
-      '«¡Feliz Navidad, querido amigo! Hoy sí ha amanecido el 25 de diciembre. La nieve brilla bajo el sol de la mañana, todas las chimeneas humean y las campanas mayores de nuestra iglesia cantan a pleno vuelo. Después de veinticuatro días de espera y vigilia, abramos juntos el vigesimoquinto umbral: el tesoro del Día de Navidad.»',
-    illustrationUrl: '/src/assets/images/victorian_christmas_village_panorama_1796141556222.jpg',
+      '«¡Feliz Navidad! Hoy es 25 de diciembre y hemos llegado juntos a la ventana número veinticinco: el Pesebre Artesanal en el corazón de nuestra plaza. Mirá cómo brilla el Niño Jesús rodeado por la gente del pueblo, bajo las estrellas de nuestro verano austral. Guardá este último tesoro en mi baúl para que nuestra historia quede completa.»',
     mainStory: [
-      'Tras el recogimiento íntimo de la Nochebuena, el amanecer del 25 de diciembre despliega la plenitud luminosa del Día de Navidad. Si la medianoche del día 24 pertenece al susurro de la cuna y al asombro de los pastores en la penumbra del campo, la mañana del 25 de diciembre fue concebida desde los primeros siglos como la fiesta del día pleno, en la que el misterio escondido en Belén se abre como un regalo para toda la humanidad.',
-      'En la tradición litúrgica antigua —fijada en Roma ya en el siglo VI por Gregorio Magno—, la Navidad era la única festividad del año que contaba con tres celebraciones sucesivas que acompañaban el ascenso real de la luz física: la de la medianoche (In nocte, con el relato de Lucas sobre el pesebre), la de la aurora (In aurora, cuando las primeras luces teñían el horizonte) y la del pleno día del 25 de diciembre (In die). En esta última, ya con el sol alto en el cielo, no se leía una crónica histórica, sino el majestuoso Prólogo del Evangelio de Juan (1, 1–14): «En el principio existía la Palabra... En ella estaba la vida, y la vida era la luz de los hombres. La luz brilla en las tinieblas, y las tinieblas no la vencieron».',
-      'En la cultura europea y victoriana —tal como la inmortalizó Charles Dickens en el festivo capítulo final de Cuento de Navidad, cuando Ebenezer Scrooge abre de par en par su ventana en la mañana radiante del 25 de diciembre al escuchar las campanas de la iglesia—, el Día de Navidad es el tiempo de las puertas abiertas, del saludo en las calles, del banquete compartido al mediodía y de la reconciliación.',
-      'Históricamente, además, el 25 de diciembre no marcaba el final de la celebración, sino el primer día de los tradicionales «Doce Días de Navidad» (Christmastide) que se extendían hasta el 6 de enero, fiesta de la Epifanía. Que la campana dorada de esta vigesimoquinta puerta quede resonando en tu Armario de Navidad como emblema de gratitud, hospitalidad y paz duradera para cada día del nuevo año.'
+      'Ha amanecido el 25 de diciembre, el Día de Navidad. Después de la emoción de los abrazos de medianoche, la mañana de Navidad en la Argentina tiene una paz luminosa e inconfundible. Las calles de los barrios descansan en un silencio sereno, las chicharras vuelven a cantar entre los árboles soleados y en los patios y galerías las familias se van reuniendo sin apuro alrededor de la mesa larga, con el mate recién cebado, una rebanada de pan dulce casero y los juguetes que los chicos estrenan descalzos sobre el pasto.',
+      'En el centro del pesebre artesanal —ya sea aquel modelado en arcilla roja del norte, el *Niño Rupá* florido del Litoral, el pesebre de madera patagónica o el que armó la abuela bajo el arbolito del comedor— descansa por fin la figura del Niño Jesús. Como dice el prólogo del Evangelio según San Juan que se proclama en la liturgia del 25 de diciembre: «Y la Palabra se hizo carne, y habitó entre nosotros». Literalmente, en el griego original, ese verbo significa «armó su carpa o su morada entre nosotros».',
+      'A lo largo de estas veinticinco ventanas recorrimos las veintitrés provincias argentinas y la Ciudad de Buenos Aires, y descubrimos una verdad profunda: Jesús no nació para quedarse encerrado en una estampa lejana de nieve, sino para habitar en la mesa de cada familia, en el canto de nuestras guitarras y bombos, en el trabajo de nuestros panaderos y artesanos, y en la solidaridad con quien más lo necesita.',
+      'Como nos dijo Don Julián al abrir la primera página: nuestra Navidad no necesita nieve para ser mágica. Su magia está en el aroma de los jazmines, en la Cruz del Sur que nos cuida desde lo alto y en el abrazo abierto de nuestra gente. ¡Muy feliz Navidad Argentina!'
     ],
     symbolMeaning:
-      'La campana de oro del 25 de diciembre simboliza la alegría pública del Día de Navidad, la buena noticia que sale del hogar hacia la comunidad y el triunfo de la luz y la fraternidad.',
+      'El Niño en el pesebre criollo simboliza el corazón mismo de la Navidad: el Dios cercano que elige la humildad, la ternura y el encuentro familiar para renovar la esperanza del mundo.',
     historicalCuriosity:
-      'En el capítulo final de Cuento de Navidad (1843), cuando Scrooge despierta transformado y pregunta a un muchacho desde su ventana qué día es hoy, el niño le responde con asombro: «¿Qué día va a ser? ¡Hoy es el Día de Navidad!», frase con la que comienza su nueva vida de generosidad.',
+      'En la tradición argentina, el almuerzo y la tarde del 25 de diciembre son el momento sagrado de la «segunda mesa» familiar: una jornada sin prisas ni relojes, dedicada a visitar a los abuelos, compartir el pan dulce a la sombra del patio y agradecer la vida.',
     worldChristmas: [
       {
-        region: 'Europa, Islas Británicas y América Latina',
-        traditionTitle: 'El almuerzo del 25 de diciembre y el inicio de los Doce Días de Navidad',
+        region: 'Las 23 Provincias Argentinas y la Ciudad de Buenos Aires',
+        traditionTitle: 'La mesa familiar del 25 de diciembre y el pesebre completo',
         description:
-          'Mientras la cena del 24 de diciembre (Nochebuena) suele tener un carácter íntimo y nocturno, el mediodía del 25 de diciembre reúne a las familias ampliadas y vecinos a plena luz del día, inaugurando el ciclo festivo que culmina con la llegada de los Reyes Magos el 6 de enero.',
+          'Desde la Quebrada de Humahuaca hasta el Canal Beagle y desde la Cordillera de los Andes hasta la costa del Paraná y del Atlántico, toda la Argentina celebra el 25 de diciembre con el Niño ya presente en el pesebre.',
         historicalContext:
-          'El ciclo de los Doce Días de Navidad (del 25 de diciembre al 5/6 de enero) fue proclamado oficialmente en Occidente por el Concilio de Tours en el año 567.'
+          'Síntesis viva de cinco siglos de tradiciones espirituales, criollas, indígenas e inmigrantes bajo el verano del hemisferio sur.'
       }
     ],
     interactiveType: 'final_village_nativity_light',
     contemplativeInvitation:
-      'Hacé repicar las campanas doradas del 25 de diciembre para iluminar el cielo de toda la aldea y guardá este vigesimoquinto tesoro en tu Armario de Navidad para descargar la edición completa e imprimible del libro «Veinticinco Ventanas a la Navidad».',
+      'Encendé la Estrella de la Natividad sobre toda la plaza del pueblo argentino y descargá el libro completo y el recetario desde el Baúl de Don Julián.',
+    illustrationUrl: '/src/assets/images/argentine_pesebre_quebrada_plate_1796224640735.jpg',
     references: [
       {
         category: 'Relato bíblico',
         detail:
-          'Prólogo del Evangelio según San Juan (1, 1–14): lectura histórica propia del pleno día del 25 de diciembre (Missa in die).'
+          'Evangelio según San Lucas (2, 15–20) y prólogo del Evangelio según San Juan (1, 1–14), lecturas propias de la solemnidad del 25 de diciembre, Día de Navidad.'
       },
       {
-        category: 'Hecho histórico',
+        category: 'Interpretación simbólica',
         detail:
-          'Concilio de Tours (567 d. C.) sobre el ciclo festivo que se inicia el 25 de diciembre, y Estrofa V («The End of It») de A Christmas Carol de Charles Dickens (1843).'
-      },
-      {
-        category: 'Fuente institucional',
-        detail:
-          'UNESCO World Heritage Centre: Basílica de la Natividad en Belén (Puerta de la Humildad, fundada en el siglo IV y reconstruida en el siglo VI).'
+          'La Navidad de verano en la Argentina como celebración de la vida, la memoria familiar y la luz que habita entre nosotros.'
       }
     ]
   }

@@ -1,18 +1,25 @@
 import React from 'react';
 import { Printer, UtensilsCrossed, Clock, Sparkles } from 'lucide-react';
-import { getChristmasSweetRecipe } from '../data/christmasRecipes';
+import { getChristmasSweetRecipe, ChristmasSweetRecipe } from '../data/christmasRecipes';
+import { EUROPEAN_CHRISTMAS_RECIPES } from '../data/europeanAdventContent';
 import { soundEngine } from '../utils/soundEngine';
 
 interface ChristmasRecipeCardProps {
   day: number;
   storyTitle: string;
+  edition?: 'argentina' | 'europe';
 }
 
 export const ChristmasRecipeCard: React.FC<ChristmasRecipeCardProps> = ({
   day,
-  storyTitle
+  storyTitle,
+  edition = 'argentina'
 }) => {
-  const recipe = getChristmasSweetRecipe(day);
+  const recipe: ChristmasSweetRecipe =
+    edition === 'europe'
+      ? EUROPEAN_CHRISTMAS_RECIPES.find((r) => r.day === day) ||
+        EUROPEAN_CHRISTMAS_RECIPES[0]
+      : getChristmasSweetRecipe(day);
 
   const handleDownloadRecipeCard = () => {
     soundEngine.playChime(587.33, 0.6);
@@ -106,10 +113,10 @@ export const ChristmasRecipeCard: React.FC<ChristmasRecipeCardProps> = ({
     ${recipe.steps.map((step) => `<li>${step}</li>`).join('')}
   </ol>
   <div class="secret">
-    <strong>Secreto de la panadería de Winterbourne:</strong> ${recipe.bakerSecret}
+    <strong>Secreto de la cocina de Don Julián:</strong> ${recipe.bakerSecret}
   </div>
   <div class="footer">
-    Veinticinco Ventanas a la Navidad · Rincón Zen – Spa para el alma (www.rinconzen.com.ar)
+    25 ventanas a la Navidad Argentina · Rincón Zen – Spa para el alma (www.rinconzen.com.ar)
   </div>
 </body>
 </html>`;

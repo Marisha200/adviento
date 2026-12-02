@@ -20,43 +20,20 @@ interface VictorianInteractiveModulesProps {
 export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesProps> = ({
   entry
 }) => {
-  // 1. Advent Wreath / Saint Lucia Candles State (Days 1 & 13)
   const [litCandles, setLitCandles] = useState<number[]>([1]);
-
-  // 2. Antique Letters & Flipbook State (Days 3, 4, 7, 16, 19)
   const [activeLetterIdx, setActiveLetterIdx] = useState<number>(0);
-
-  // 3. St. Nicholas Three Gold Coins State (Day 6)
   const [foundCoins, setFoundCoins] = useState<number[]>([]);
-
-  // 4. Nativity Scene Explorer State (Day 12)
   const [selectedNativityHotspot, setSelectedNativityHotspot] = useState<number>(0);
-
-  // 5. Silent Night Music Box State (Day 17)
   const [isMusicPlaying, setIsMusicPlaying] = useState<boolean>(false);
-
-  // 6. Victorian Christmas Cracker State (Day 18)
   const [crackerPulled, setCrackerPulled] = useState<boolean>(false);
-
-  // 7. Victorian Christmas Tree Decorator State (Day 20)
   const [treeOrnaments, setTreeOrnaments] = useState<string[]>([
     'candles',
     'lauscha_spheres'
   ]);
-
-  // 8. Solstice & Star of Bethlehem Astronomy State (Days 9 & 21)
   const [hemisphereView, setHemisphereView] = useState<'south' | 'north' | 'kepler'>('south');
-
-  // 9. Roman Coin & Chronograph of 354 Inspector State (Day 22)
   const [coinSide, setCoinSide] = useState<'obverse' | 'reverse' | 'chronograph'>('chronograph');
-
-  // 10. European Traditions Map Explorer State (Days 2, 5, 10, 11, 14)
   const [selectedMapRegion, setSelectedMapRegion] = useState<number>(0);
-
-  // 11. Final Nativity & Village Full Illumination State (Day 24)
   const [finalStarLit, setFinalStarLit] = useState<boolean>(true);
-
-  // 12. Contemplative Wax Seal State (Days 8 & 23)
   const [waxSealed, setWaxSealed] = useState<boolean>(false);
 
   useEffect(() => {
@@ -66,52 +43,52 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     };
   }, [entry.id]);
 
-  // MODULE 1: ADVENT WREATH & SAINT LUCIA CANDLES (Days 1 & 13)
+  // MODULE 1: ADVENT WREATH WITH JASMINE & SAINT LUCIA CANDLES (Days 1 & 13)
   if (entry.interactiveType === 'advent_wreath_candles') {
     const candleMeanings =
       entry.day === 13
         ? [
             {
               num: 1,
-              title: 'Primera vela: La claridad en la madrugada',
-              text: 'Recuerda el significado del nombre Lucía (lux) en la noche invernal más extensa.'
+              title: 'Primera luminaria: La claridad que guía el telar',
+              text: 'Recuerda el significado del nombre Lucía (lux) y la luz que alumbra los telares artesanales de Catamarca.'
             },
             {
               num: 2,
-              title: 'Segunda vela: Las manos libres para servir',
-              text: 'Evoca la leyenda de las catacumbas de Siracusa: llevar la luz en la frente para cargar el pan con ambas manos.'
+              title: 'Segunda luminaria: Las manos que tejen abrigo',
+              text: 'Homenajea la paciencia de las teleras de Belén y Santa María que cruzan hilo por hilo la urdimbre para el altar del Niño.'
             },
             {
               num: 3,
-              title: 'Tercera vela: El canto compartido',
-              text: 'Simboliza el coro de voces que despierta la casa con melodías tradicionales y aromas de azafrán.'
+              title: 'Tercera luminaria: El canto en la galería',
+              text: 'Simboliza las coplas y vidalas que acompañan el trabajo artesanal al caer la tarde en los valles.'
             },
             {
               num: 4,
-              title: 'Cuarta vela: La hospitalidad de invierno',
-              text: 'Recuerda que ninguna oscuridad es definitiva cuando se abre la puerta al prójimo.'
+              title: 'Cuarta luminaria: La hospitalidad de puertas abiertas',
+              text: 'Recuerda que toda casa iluminada en diciembre es refugio y bienvenida para el prójimo.'
             }
           ]
         : [
             {
               num: 1,
-              title: 'Primer Domingo: La vela de la Esperanza',
-              text: 'Encendida como centinela en el inicio de diciembre, recuerda que toda espera fértil comienza con una pequeña llama.'
+              title: 'Primer Domingo: La vela de la Esperanza entre jazmines',
+              text: 'Encendida en el inicio de nuestro diciembre austral, junto al primer pimpollo blanco de jazmín del patio.'
             },
             {
               num: 2,
-              title: 'Segundo Domingo: La vela de la Preparación y la Paz',
-              text: 'Invita a allanar los caminos interiores y reconciliar los vínculos antes de que termine el año.'
+              title: 'Segundo Domingo: La vela de la Paz y la Mesa Compartida',
+              text: 'Invita a preparar el corazón, reconciliar los vínculos y disponer un lugar más bajo la galería.'
             },
             {
               num: 3,
               title: 'Tercer Domingo (Gaudete): La vela de la Alegría',
-              text: 'De tono rosado o claro en la tradición litúrgica, anuncia que la mitad del camino ya fue recorrida.'
+              text: 'Anuncia que la Navidad ya está cerca mientras las tardes largas de verano se llenan de aromas familiares.'
             },
             {
               num: 4,
               title: 'Cuarto Domingo: La vela del Amor y la Hospitalidad',
-              text: 'Completa el círculo verde de Johann Hinrich Wichern (1839) en las vísperas inmediatas de la Nochebuena.'
+              text: 'Completa la corona en las vísperas inmediatas de la Nochebuena bajo las estrellas del sur.'
             }
           ];
 
@@ -131,7 +108,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
             <Flame className="w-4 h-4" />
             <span>
               {entry.day === 13
-                ? 'Experiencia interactiva: Encendido de la corona de Santa Lucía'
+                ? 'Experiencia interactiva: Luminarias de Santa Lucía en el Valle'
                 : 'Experiencia interactiva: Encendido de las cuatro velas de Adviento'}
             </span>
           </div>
@@ -154,7 +131,6 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                     : 'bg-[#101926] border-[#C5A46D]/30 opacity-75 hover:opacity-100'
                 }`}
               >
-                {/* Candle Flame & Body */}
                 <div className="relative flex flex-col items-center">
                   <div
                     className={`w-5 h-7 rounded-full transition-all duration-300 ${
@@ -183,7 +159,6 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
           })}
         </div>
 
-        {/* Active Candle Descriptions */}
         <div className="space-y-2.5 pt-2">
           {candleMeanings
             .filter((c) => litCandles.includes(c.num))
@@ -203,26 +178,26 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     );
   }
 
-  // MODULE 2: DISCOVER SAINT NICHOLAS'S THREE GOLD COINS (Day 6)
+  // MODULE 2: DISCOVER SAINT NICHOLAS'S THREE TREASURES OF GENEROSITY (Day 6)
   if (entry.interactiveType === 'discover_coins') {
     const coinSecrets = [
       {
         id: 1,
-        title: 'Primera bolsa de oro: La ayuda que no humilla',
+        title: 'Primer gesto: La ayuda que no busca aplausos',
         detail:
-          'Nicolás de Mira arrojó la primera bolsa de noche por la ventana para que el padre empobrecido pudiera dotar a su hija mayor sin sentirse en deuda con ningún poderoso.'
+          'San Nicolás dejó su primera ofrenda de noche en la ventana para aliviar a una familia vecina sin que nadie supiera quién había sido.'
       },
       {
         id: 2,
-        title: 'Segunda bolsa de oro: La constancia en el bien',
+        title: 'Segundo gesto: Los zapatos junto a la galería',
         detail:
-          'Un año más tarde repitió el gesto para la segunda hermana. En la iconografía medieval, las tres bolsas o esferas doradas pasaron a ser el emblema de los prestamistas justos, los marineros y los niños.'
+          'De aquella antigua tradición nació en nuestros hogares la costumbre de dejar el calzado lustrado en el patio o junto al pesebre esperando un juguete sencillo hecho con amor.'
       },
       {
         id: 3,
-        title: 'Tercera bolsa de oro: El anonimato del dador',
+        title: 'Tercer gesto: El juguete tallado por el abuelo',
         detail:
-          'Cuando el padre lo descubrió en la tercera noche, Nicolás le pidió que guardara el secreto. De allí nació la tradición navideña del regalo que aparece misteriosamente durante la noche.'
+          'En los pueblos argentinos, los regalos más recordados eran los caballitos de madera, las muñecas de tela y las sorpresas preparadas a mano en el taller familiar.'
       }
     ];
 
@@ -230,10 +205,10 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
       <div className="rounded-xl border-2 border-[#C5A46D] bg-[#172538] text-[#F2E6CE] p-5 sm:p-6 space-y-5">
         <div className="flex items-center justify-between border-b border-[#C5A46D]/30 pb-3">
           <span className="text-xs uppercase tracking-widest text-[#FFD89A]">
-            Experiencia interactiva: Descubrí las tres monedas de oro de Mira
+            Experiencia interactiva: Los tres gestos de generosidad de San Nicolás
           </span>
           <span className="text-xs text-[#C5A46D] tabular-nums">
-            {foundCoins.length} / 3 monedas descubiertas
+            {foundCoins.length} / 3 medallones descubiertos
           </span>
         </div>
 
@@ -266,11 +241,11 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                   }`}
                 >
                   <span className="font-serif-editorial font-bold text-xl">
-                    {isFound ? `III.${coin.id}` : '?'}
+                    {isFound ? `N.º ${coin.id}` : '?'}
                   </span>
                 </div>
                 <h5 className="font-serif-editorial text-lg font-semibold text-[#FFD89A]">
-                  {isFound ? coin.title : `Tocar moneda oculta N.º ${coin.id}`}
+                  {isFound ? coin.title : `Descubrir medallón N.º ${coin.id}`}
                 </h5>
                 {isFound && (
                   <p className="text-xs text-[#F2E6CE]/90 leading-relaxed">
@@ -285,32 +260,32 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     );
   }
 
-  // MODULE 3: GRECCIO NATIVITY EXPLORER (Day 12)
+  // MODULE 3: PESEBRE CRIOLLO & TINKUNACO EXPLORER (Day 12)
   if (entry.interactiveType === 'nativity_explorer') {
     const hotspots = [
       {
-        title: '1. La gruta rocosa de Greccio (1223)',
-        coords: 'Centro del pesebre',
+        title: '1. De Greccio (1223) a los cerros riojanos (1593)',
+        coords: 'Raíz franciscana del pesebre',
         description:
-          'Francisco de Asís eligió una cueva natural en los montes de Rieti para recordar que el nacimiento no ocurrió en un palacio, sino al abrigo de la piedra y la tierra.'
+          'San Francisco de Asís creó el primer pesebre en 1223 en Greccio para contemplar la humildad del Niño; siglos después, esa tradición germinó en La Rioja y el Noroeste con figuras modeladas en arcilla roja local.'
       },
       {
-        title: '2. El comedero con heno fresco',
-        coords: 'El pesebre (Praesepium)',
+        title: '2. El Niño Dios Alcalde y el Tinkunaco',
+        coords: 'El Encuentro de Paz en La Rioja',
         description:
-          'En latín, praesepium significa pesebre o comedero de animales. San Francisco pidió que hubiera heno real para que los campesinos pudieran ver con sus ojos la pobreza material del Niño.'
+          'En el Tinkunaco riojano («encuentro» en quechua), el Niño Jesús es proclamado Alcalde del pueblo, recordando el pacto histórico de paz de 1593 entre diaguitas y españoles.'
       },
       {
-        title: '3. El buey y el asno',
-        coords: 'Custodios del pesebre',
+        title: '3. El himno quechua «Año Nuevo Pacari»',
+        coords: 'Canto ancestral del siglo XVI',
         description:
-          'Inspirados en la profecía de Isaías (1, 3): «El buey conoce a su dueño y el asno el pesebre de su señor». Representan a toda la creación acompañando el misterio en silencio.'
+          'Entonado por los Alféreces y los Aillis frente al Niño Dios, sus antiguos versos en quechua saludan al Niño como el lucero del amanecer que disipa las sombras.'
       },
       {
-        title: '4. Las antorchas de los pastores',
-        coords: 'La noche iluminada',
+        title: '4. La arcilla, los cardones y el aguayo',
+        coords: 'Identidad del pesebre argentino',
         description:
-          'Escribe Tomás de Celano en 1228 que aquella Nochebuena los habitantes llegaron con teas y velas encendidas, de modo que «la noche resplandecía como el día más luminoso».'
+          'Los artesanos argentinos rodean la cuna de Jesús con tejidos de telar, flores de jazmín, tinajas de barro cocido y animales de nuestra fauna bajo la Cruz del Sur.'
       }
     ];
 
@@ -318,7 +293,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
       <div className="rounded-xl border-2 border-[#C5A46D] bg-[#172538] text-[#F2E6CE] p-5 sm:p-6 space-y-5">
         <div className="flex items-center justify-between border-b border-[#C5A46D]/30 pb-3">
           <span className="text-xs uppercase tracking-widest text-[#FFD89A]">
-            Exploración histórica: El pesebre de San Francisco en Greccio (1223)
+            Exploración cultural: El Pesebre Criollo y el Tinkunaco de La Rioja
           </span>
         </div>
 
@@ -359,75 +334,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     );
   }
 
-  // MODULE 4: VICTORIAN BAKERY SPICE CABINET EXPLORER (Day 15)
-  if (entry.interactiveType === 'gingerbread_recipe_card') {
-    const spices = [
-      {
-        name: '1. Jengibre (Zingiber officinale)',
-        origin: 'Ruta de las Especias · Asia Meridional',
-        note: 'Aporta el calor aromático característico de los Lebkuchen de Núremberg y de las galletas victorianas. En la Edad Media se lo apreciaba para reconfortar el cuerpo en pleno invierno.'
-      },
-      {
-        name: '2. Canela de Ceilán (Cinnamomum verum)',
-        origin: 'Corteza aromática · Sri Lanka',
-        note: 'Su perfume dulce y amaderado es el alma de la repostería navideña europea y rioplatense, desde las estrellitas Zimtsterne hasta los mantecados.'
-      },
-      {
-        name: '3. Clavo de Olor y Nuez Moscada',
-        origin: 'Islas Molucas · El tesoro de los navegantes',
-        note: 'En los siglos XV y XVI valían más que su peso en oro; por eso las familias reservaban estas especias únicamente para los panes dulces y galletas de diciembre.'
-      },
-      {
-        name: '4. Miel Pura de Abejas y Agua de Azahar',
-        origin: 'Abadías medievales y confiterías del Mediterráneo',
-        note: 'Antes de la difusión del azúcar refinada, la miel conservaba las masas tiernas durante semanas, mientras que el agua de flores de naranjo perfumaba los panes festivos.'
-      }
-    ];
-
-    const safeSpiceIdx = activeLetterIdx < spices.length ? activeLetterIdx : 0;
-
-    return (
-      <div className="rounded-xl border-2 border-[#C5A46D] bg-[#172538] text-[#F2E6CE] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C5A46D]/30 pb-3">
-          <span className="text-xs uppercase tracking-widest text-[#FFD89A]">
-            Frascos de botica de la panadería · Las cuatro especias de la Navidad
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {spices.map((sp, idx) => (
-            <button
-              key={sp.name}
-              type="button"
-              onClick={() => {
-                setActiveLetterIdx(idx);
-                soundEngine.playChime(523.25 + idx * 35, 0.5);
-              }}
-              className={`text-left rounded-lg p-3 border transition-colors cursor-pointer ${
-                safeSpiceIdx === idx
-                  ? 'bg-[#702F3B] border-[#FFD89A] text-[#FFD89A]'
-                  : 'bg-[#101926] border-[#C5A46D]/30 text-[#F2E6CE]/85 hover:border-[#C5A46D]'
-              }`}
-            >
-              <span className="font-serif-editorial font-bold text-base block">{sp.name}</span>
-              <span className="text-[11px] uppercase tracking-wider opacity-75">{sp.origin}</span>
-            </button>
-          ))}
-        </div>
-
-        <div className="rounded-xl bg-[#26372E]/55 border border-[#FFD89A]/50 p-4 space-y-1">
-          <h5 className="font-serif-editorial text-xl font-semibold text-[#FFD89A]">
-            {spices[safeSpiceIdx].name}
-          </h5>
-          <p className="text-sm text-[#F2E6CE]/95 leading-relaxed">
-            {spices[safeSpiceIdx].note}
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  // MODULE 5: SILENT NIGHT VIRTUAL MUSIC BOX (Day 17)
+  // MODULE 5: NAVIDAD NUESTRA & CAJA MUSICAL CRIOLLA (Day 17)
   if (entry.interactiveType === 'silent_night_music_box') {
     const toggleMusicBox = () => {
       if (isMusicPlaying) {
@@ -446,13 +353,13 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <span className="text-xs uppercase tracking-widest text-[#FFD89A]">
-              Caja musical virtual · Partitura de Oberndorf (1818, Dominio Público)
+              Patrimonio musical argentino · Crónica cultural e informativa
             </span>
             <h4 className="font-serif-editorial text-2xl font-semibold text-[#F2E6CE]">
-              Stille Nacht! Heilige Nacht! (Mohr & Gruber)
+              Los 6 ritmos regionales de «Navidad Nuestra» (1964)
             </h4>
             <p className="text-xs text-[#F2E6CE]/75">
-              Interpretación generativa local en compás pastoral de 6/8 con timbre de cilindro musical victoriano.
+              Obra de Ariel Ramírez (música) y Félix Luna (poesía), hito del cancionero navideño argentino.
             </p>
           </div>
 
@@ -468,49 +375,64 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
             {isMusicPlaying ? (
               <>
                 <VolumeX className="w-5 h-5" />
-                <span>Detener caja musical</span>
+                <span>Detener campanillas de la glorieta</span>
               </>
             ) : (
               <>
                 <Volume2 className="w-5 h-5" />
-                <span>Dar cuerda y escuchar «Noche de paz»</span>
+                <span>Escuchar campanillas de Nochebuena</span>
               </>
             )}
           </button>
         </div>
 
-        {/* Original 1818 First Stanza Bilingual Card */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#C5A46D]/25 text-sm font-serif-editorial italic">
-          <div className="rounded-lg bg-[#101926] p-3.5 border border-[#C5A46D]/30">
-            <span className="text-[11px] font-sans not-italic uppercase tracking-widest text-[#C5A46D] block mb-1">
-              Texto original de Joseph Mohr (1816/1818)
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 border-t border-[#C5A46D]/25 text-xs">
+          <div className="rounded-lg bg-[#101926] p-3 border border-[#C5A46D]/30 space-y-1">
+            <span className="uppercase tracking-wider text-[#FFD89A] font-semibold block">
+              1. La Anunciación · Chamamé
             </span>
-            <p className="text-[#F2E6CE]/90">
-              Stille Nacht! Heilige Nacht!
-              <br />
-              Alles schläft; einsam wacht
-              <br />
-              Nur das traute hochheilige Paar.
-              <br />
-              Holder Knab im lockigen Haar,
-              <br />
-              Schlafe in himmlischer Ruh!
+            <p className="text-[#F2E6CE]/85">
+              Ambientada en el Litoral correntino y chaqueño, con rasgueo litoraleño y brisa de río.
             </p>
           </div>
-          <div className="rounded-lg bg-[#101926] p-3.5 border border-[#C5A46D]/30">
-            <span className="text-[11px] font-sans not-italic uppercase tracking-widest text-[#C5A46D] block mb-1">
-              Traducción literaria al español
+          <div className="rounded-lg bg-[#101926] p-3 border border-[#C5A46D]/30 space-y-1">
+            <span className="uppercase tracking-wider text-[#FFD89A] font-semibold block">
+              2. La Peregrinación · Huella Pampeana
             </span>
-            <p className="text-[#FFD89A]">
-              ¡Noche silenciosa! ¡Noche santa!
-              <br />
-              Todo duerme; en soledad vela
-              <br />
-              solo la entrañable y sagrada pareja.
-              <br />
-              Dulce niño de cabello rizado,
-              <br />
-              ¡duerme en celestial quietud!
+            <p className="text-[#F2E6CE]/85">
+              El caminar de José y María retratado sobre el ritmo de las carretas que cruzaban la pampa.
+            </p>
+          </div>
+          <div className="rounded-lg bg-[#101926] p-3 border border-[#C5A46D]/30 space-y-1">
+            <span className="uppercase tracking-wider text-[#FFD89A] font-semibold block">
+              3. El Nacimiento · Vidala Catamarqueña
+            </span>
+            <p className="text-[#F2E6CE]/85">
+              Canto íntimo acompañado por bombo y guitarra para celebrar la llegada del Niño en el norte.
+            </p>
+          </div>
+          <div className="rounded-lg bg-[#101926] p-3 border border-[#C5A46D]/30 space-y-1">
+            <span className="uppercase tracking-wider text-[#FFD89A] font-semibold block">
+              4. Los Pastores · Chaya Riojana
+            </span>
+            <p className="text-[#F2E6CE]/85">
+              Ritmo alegre de los valles riojanos donde los pastores llevan quesillos, miel y albahaca.
+            </p>
+          </div>
+          <div className="rounded-lg bg-[#101926] p-3 border border-[#C5A46D]/30 space-y-1">
+            <span className="uppercase tracking-wider text-[#FFD89A] font-semibold block">
+              5. Los Reyes Magos · Takirari
+            </span>
+            <p className="text-[#F2E6CE]/85">
+              Marcha festiva andina con charango y bombo para las caravanas que bajan por la quebrada.
+            </p>
+          </div>
+          <div className="rounded-lg bg-[#101926] p-3 border border-[#C5A46D]/30 space-y-1">
+            <span className="uppercase tracking-wider text-[#FFD89A] font-semibold block">
+              6. La Huida · Vidala Tucumana
+            </span>
+            <p className="text-[#F2E6CE]/85">
+              Cierre profundo y contemplativo que acompaña el resguardo de la Sagrada Familia.
             </p>
           </div>
         </div>
@@ -518,17 +440,16 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     );
   }
 
-  // MODULE 6: DIGITAL VICTORIAN CHRISTMAS CRACKER (Day 18 - Dickens)
+  // MODULE 6: CANASTA DEL MERCADO REGIONAL (Day 18 - Formosa)
   if (entry.interactiveType === 'victorian_cracker') {
     return (
       <div className="rounded-xl border-2 border-[#C5A46D] bg-[#172538] text-[#F2E6CE] p-5 sm:p-6 space-y-5 text-center">
         <span className="text-xs uppercase tracking-widest text-[#FFD89A] block">
-          Tradición londinense de Tom Smith (1847) · Christmas Cracker Digital
+          Tradición de la feria ribereña · El paquete de los buenos deseos de Don Julián
         </span>
 
         {!crackerPulled ? (
           <div className="space-y-4 py-3">
-            {/* SVG Victorian Paper Cracker */}
             <div className="mx-auto max-w-md flex items-center justify-center">
               <svg viewBox="0 0 320 80" className="w-full h-20">
                 <polygon points="10,15 70,32 70,48 10,65" fill="#702F3B" stroke="#C5A46D" strokeWidth="2" />
@@ -536,8 +457,8 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                 <polygon points="310,15 250,32 250,48 310,65" fill="#702F3B" stroke="#C5A46D" strokeWidth="2" />
                 <line x1="78" y1="22" x2="78" y2="58" stroke="#FFD89A" strokeWidth="3" />
                 <line x1="242" y1="22" x2="242" y2="58" stroke="#FFD89A" strokeWidth="3" />
-                <text x="160" y="45" textAnchor="middle" fill="#FFD89A" fontSize="14" className="font-serif-editorial font-bold">
-                  LONDRES · MDCCCXLIII
+                <text x="160" y="45" textAnchor="middle" fill="#FFD89A" fontSize="13" className="font-serif-editorial font-bold">
+                  NAVIDAD DE VERANO · ARGENTINA
                 </text>
               </svg>
             </div>
@@ -551,14 +472,14 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#FFD89A] text-[#172538] font-serif-editorial font-bold text-lg hover:scale-105 transition-transform cursor-pointer"
             >
               <Sparkles className="w-5 h-5" />
-              <span>Tirar de ambos extremos del Cracker</span>
+              <span>Desatar la cinta del paquete de Navidad</span>
             </button>
           </div>
         ) : (
           <div className="rounded-xl bg-[#26372E]/70 border border-[#FFD89A] p-5 space-y-3 text-left">
             <div className="flex items-center justify-between">
               <span className="text-xs uppercase tracking-widest text-[#FFD89A]">
-                ✦ Sorpresa del Cracker victoriano abierta ✦
+                ✦ Tarjeta encontrada dentro del canasto artesanal ✦
               </span>
               <button
                 type="button"
@@ -566,14 +487,14 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                 className="text-xs text-[#C5A46D] hover:underline inline-flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
-                <span>Armar otro</span>
+                <span>Volver a atar</span>
               </button>
             </div>
             <blockquote className="font-serif-editorial italic text-xl text-[#F2E6CE] leading-relaxed">
-              «Honraré la Navidad en mi corazón y procuraré conservar su espíritu durante todo el año. Viviré en el Pasado, el Presente y el Futuro.»
+              «Que nunca falte en tu patio una sombra fresca, un mate compartido sin prisa, una flor de jazmín sobre la mesa y una puerta abierta para quien llega cansado del camino.»
             </blockquote>
             <p className="text-xs text-[#FFD89A]">
-              — Charles Dickens, Cuento de Navidad (A Christmas Carol, Estrofa IV, Londres, 19 de diciembre de 1843). Incluye como miniatura la corona de papel dorado de la cena de Bob Cratchit.
+              — Dedicatoria manuscrita de Don Julián en el Mercado Regional del pueblo.
             </p>
           </div>
         )}
@@ -581,14 +502,14 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     );
   }
 
-  // MODULE 7: VICTORIAN CHRISTMAS TREE DECORATOR (Day 20)
+  // MODULE 7: PATAGONIAN & ARGENTINE CHRISTMAS TREE DECORATOR (Day 20)
   if (entry.interactiveType === 'victorian_tree_decorator') {
     const ornamentCatalog = [
-      { id: 'candles', label: 'Velas de cera blanca' },
-      { id: 'lauscha_spheres', label: 'Esferas de cristal de Lauscha (1847)' },
-      { id: 'gilded_walnuts', label: 'Nueces doradas y manzanas rojas' },
-      { id: 'spider_web', label: 'Telaraña dorada ucraniana (Pavuchky)' },
-      { id: 'top_star', label: 'Gran Estrella de latón en la copa' }
+      { id: 'candles', label: 'Luces cálidas de jardín en las ramas' },
+      { id: 'lauscha_spheres', label: 'Esferas artesanales y cintas tejidas en telar' },
+      { id: 'gilded_walnuts', label: 'Piñas de pehuén y nueces doradas' },
+      { id: 'spider_web', label: 'Guirnaldas de lana hilada patagónica' },
+      { id: 'top_star', label: 'Estrella Austral en la copa del árbol' }
     ];
 
     const toggleOrnament = (id: string) => {
@@ -602,26 +523,22 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
       <div className="rounded-xl border-2 border-[#C5A46D] bg-[#172538] text-[#F2E6CE] p-5 sm:p-6 space-y-5">
         <div className="flex items-center justify-between border-b border-[#C5A46D]/30 pb-3">
           <span className="text-xs uppercase tracking-widest text-[#FFD89A]">
-            Experiencia interactiva: Decorá el árbol victoriano del salón (1848)
+            Experiencia interactiva: Decorá el árbol patagónico de la cabaña de Neuquén
           </span>
           <span className="text-xs text-[#C5A46D] tabular-nums">
-            {treeOrnaments.length} / 5 colecciones colocadas
+            {treeOrnaments.length} / 5 adornos colocados
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          {/* Interactive SVG Tree */}
           <div className="mx-auto w-56 aspect-[3/4] rounded-xl bg-[#101926] border border-[#C5A46D]/50 p-4 flex items-center justify-center">
             <svg viewBox="0 0 160 210" className="w-full h-full">
-              {/* Wooden Tub */}
               <polygon points="62,175 98,175 92,202 68,202" fill="#51392D" stroke="#C5A46D" strokeWidth="1.5" />
               <rect x="74" y="156" width="12" height="20" fill="#51392D" />
-              {/* Evergreen Tiers */}
               <polygon points="80,25 32,85 128,85" fill="#26372E" stroke="#C5A46D" strokeWidth="1" />
               <polygon points="80,60 24,125 136,125" fill="#26372E" stroke="#C5A46D" strokeWidth="1" />
               <polygon points="80,95 16,162 144,162" fill="#26372E" stroke="#C5A46D" strokeWidth="1" />
 
-              {/* Golden Spider Web Garlands */}
               {treeOrnaments.includes('spider_web') && (
                 <g stroke="#FFD89A" strokeWidth="1.2" fill="none" strokeDasharray="3 2">
                   <path d="M48 75 Q80 92 112 75" />
@@ -630,7 +547,6 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                 </g>
               )}
 
-              {/* Lauscha Glass Spheres */}
               {treeOrnaments.includes('lauscha_spheres') && (
                 <g>
                   <circle cx="65" cy="68" r="5" fill="#702F3B" stroke="#FFD89A" strokeWidth="1" />
@@ -641,7 +557,6 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                 </g>
               )}
 
-              {/* Gilded Walnuts & Apples */}
               {treeOrnaments.includes('gilded_walnuts') && (
                 <g>
                   <circle cx="80" cy="55" r="4.5" fill="#9E3B33" stroke="#FFD89A" strokeWidth="0.8" />
@@ -651,7 +566,6 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                 </g>
               )}
 
-              {/* Wax Candles */}
               {treeOrnaments.includes('candles') && (
                 <g>
                   {[
@@ -670,7 +584,6 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                 </g>
               )}
 
-              {/* Top Star */}
               {treeOrnaments.includes('top_star') && (
                 <path
                   d="M80 6 L84 18 L96 22 L84 26 L80 38 L76 26 L64 22 L76 18 Z"
@@ -682,10 +595,9 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
             </svg>
           </div>
 
-          {/* Ornament Toggles */}
           <div className="space-y-2.5">
             <p className="text-xs text-[#F2E6CE]/80 mb-2">
-              Activá o combiná los adornos históricos del siglo XIX en las ramas del abeto:
+              Combiná los adornos artesanales patagónicos en las ramas del árbol:
             </p>
             {ornamentCatalog.map((item) => {
               const active = treeOrnaments.includes(item.id);
@@ -713,15 +625,15 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     );
   }
 
-  // MODULE 8: SOLSTICE & STAR OF BETHLEHEM ASTRONOMY VIEWER (Days 9 & 21)
+  // MODULE 8: SOUTHERN HEMISPHERE SUMMER SOLSTICE & STAR OF BETHLEHEM (Day 21)
   if (entry.interactiveType === 'solstice_astronomy') {
     return (
       <div className="rounded-xl border-2 border-[#C5A46D] bg-[#172538] text-[#F2E6CE] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C5A46D]/30 pb-3">
           <span className="text-xs uppercase tracking-widest text-[#FFD89A]">
-            Instrumento del Observatorio · Astronomía e Historia del Cielo de Diciembre
+            Mirador Astronómico · El Cielo Austral del 21 de Diciembre
           </span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => setHemisphereView('south')}
@@ -731,7 +643,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                   : 'bg-[#101926] text-[#F2E6CE]/80'
               }`}
             >
-              Hemisferio Sur (Verano)
+              Argentina (Solsticio de Verano)
             </button>
             <button
               type="button"
@@ -753,7 +665,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                   : 'bg-[#101926] text-[#F2E6CE]/80'
               }`}
             >
-              Conjunción de Kepler (7 a. C.)
+              Estrella de Belén (Kepler, 7 a. C.)
             </button>
           </div>
         </div>
@@ -762,9 +674,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
           <div className="mx-auto w-44 h-44 rounded-full border-2 border-[#C5A46D] bg-[#0d1520] flex items-center justify-center p-3">
             <svg viewBox="0 0 120 120" className="w-full h-full">
               <circle cx="60" cy="60" r="52" stroke="#C5A46D" strokeWidth="1" fill="none" strokeDasharray="3 2" />
-              {/* Sun */}
               <circle cx="34" cy="60" r="12" fill="#FFD89A" />
-              {/* Tilted Earth (23.4 deg) */}
               <g transform="translate(82, 60) rotate(23.4)">
                 <circle cx="0" cy="0" r="14" fill="#26372E" stroke="#C5A46D" strokeWidth="1.5" />
                 <line x1="0" y1="-22" x2="0" y2="22" stroke="#FFD89A" strokeWidth="1.2" />
@@ -777,30 +687,30 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
             {hemisphereView === 'south' && (
               <>
                 <h5 className="font-serif-editorial text-xl font-semibold text-[#FFD89A]">
-                  21 de diciembre en Argentina y el Hemisferio Sur: Solsticio de Verano
+                  21 de diciembre en la Argentina: El día más largo y luminoso del año
                 </h5>
                 <p className="text-[#F2E6CE]/90 leading-relaxed">
-                  El Polo Sur de la Tierra alcanza su inclinación máxima de 23,4° hacia el Sol. Los rayos solares inciden perpendicularmente sobre el Trópico de Capricornio, regalándonos el día con más horas de luz solar y la noche más breve del año.
+                  El Polo Sur alcanza su inclinación máxima de 23,4° hacia el Sol y los rayos solares caen perpendicularmente sobre el Trópico de Capricornio (que cruza Jujuy, Salta y Formosa). Por eso nuestra Navidad se celebra en la plenitud radiante de la luz solar y las noches tibias.
                 </p>
               </>
             )}
             {hemisphereView === 'north' && (
               <>
                 <h5 className="font-serif-editorial text-xl font-semibold text-[#FFD89A]">
-                  21 de diciembre en Europa y el Hemisferio Norte: Solsticio de Invierno
+                  El contraste con el Hemisferio Norte: Dos modos de celebrar la misma Luz
                 </h5>
                 <p className="text-[#F2E6CE]/90 leading-relaxed">
-                  El hemisferio boreal vive su arco solar más bajo y su noche más extensa (el antiguo bruma romano). A partir de este punto en que el Sol «se detiene» (solstitium), la claridad diurna comienza a crecer minuto a minuto.
+                  Mientras en Europa el 21 de diciembre marca la noche más larga del invierno y el renacer gradual del sol, en la Argentina vivimos ese mismo símbolo cristiano de la Luz del Mundo como un mediodía desbordante de vida, flores y frutos maduros.
                 </p>
               </>
             )}
             {hemisphereView === 'kepler' && (
               <>
                 <h5 className="font-serif-editorial text-xl font-semibold text-[#FFD89A]">
-                  La Triple Conjunción Planetaria calculada por Johannes Kepler (7 a. C.)
+                  La Triple Conjunción Planetaria estudiada por Johannes Kepler (7 a. C.)
                 </h5>
                 <p className="text-[#F2E6CE]/90 leading-relaxed">
-                  En 1603–1606, Johannes Kepler demostró que en el año 7 a. C. los planetas Júpiter y Saturno se alinearon tres veces consecutivas (mayo, septiembre y diciembre) en la constelación de Piscis, un fenómeno astronómico extraordinario que los astrónomos babilonios (mágoi) registraban en sus tablillas cuneiformes.
+                  En 1603–1606, el astrónomo Johannes Kepler calculó que en el año 7 a. C. los planetas Júpiter y Saturno se alinearon tres veces en la constelación de Piscis, ofreciendo una explicación astronómica fascinante sobre la estrella que guió a los sabios de Oriente hacia Belén.
                 </p>
               </>
             )}
@@ -810,16 +720,16 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     );
   }
 
-  // MODULE 9: ROMAN COIN & CHRONOGRAPH OF 354 INSPECTOR (Day 22)
+  // MODULE 9: HISTORICAL SOURCES ON DECEMBER 25 & WELSH-PATAGONIAN CHORAL HERITAGE (Day 22)
   if (entry.interactiveType === 'roman_coin_inspector') {
     return (
       <div className="rounded-xl border-2 border-[#C5A46D] bg-[#172538] text-[#F2E6CE] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C5A46D]/30 pb-3">
           <span className="text-xs uppercase tracking-widest text-[#FFD89A] flex items-center gap-1.5">
             <Search className="w-4 h-4" />
-            <span>Gabinete Historiográfico: Las fuentes sobre el 25 de diciembre</span>
+            <span>Archivo de Don Julián: Historia del 25 de diciembre y las capillas del Chubut</span>
           </span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => setCoinSide('chronograph')}
@@ -829,7 +739,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                   : 'bg-[#101926] text-[#F2E6CE]/80'
               }`}
             >
-              1. Cronógrafo del 354
+              1. El Pan Compartido (1865)
             </button>
             <button
               type="button"
@@ -840,7 +750,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                   : 'bg-[#101926] text-[#F2E6CE]/80'
               }`}
             >
-              2. Hipótesis del Cálculo
+              2. El Canto Coral (Eisteddfod)
             </button>
             <button
               type="button"
@@ -851,7 +761,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                   : 'bg-[#101926] text-[#F2E6CE]/80'
               }`}
             >
-              3. Moneda de Sol Invictus (274 d. C.)
+              3. El Cronógrafo del 354 d. C.
             </button>
           </div>
         </div>
@@ -859,13 +769,13 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
         {coinSide === 'chronograph' && (
           <div className="rounded-lg bg-[#101926] border border-[#C5A46D]/40 p-4 space-y-2">
             <span className="text-xs uppercase tracking-widest text-[#C5A46D]">
-              Documento primario · Calendario Filocaliano (Roma, 336 / 354 d. C.)
+              Valle del Río Chubut · Encuentro entre Galeses y Tehuelches (1865)
             </span>
             <p className="font-serif-editorial italic text-xl text-[#FFD89A]">
-              «VIII Kal. Ian. natus Christus in Betleem Iudeae»
+              «El pan casero y el abrigo de la estepa»
             </p>
             <p className="text-sm text-[#F2E6CE]/90 leading-relaxed">
-              Traducción: «Octavo día antes de las calendas de enero [25 de diciembre]: nació Cristo en Belén de Judea». Es el registro documental más antiguo de la celebración litúrgica del 25 de diciembre en Roma.
+              Cuando los colonos galeses llegaron al Chubut en 1865, el intercambio pacífico de pan horneado por carne de guanaco y enseñanzas de supervivencia brindadas por el cacique tehuelche Francisco selló una amistad ejemplar en la historia patagónica.
             </p>
           </div>
         )}
@@ -873,13 +783,13 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
         {coinSide === 'obverse' && (
           <div className="rounded-lg bg-[#101926] border border-[#C5A46D]/40 p-4 space-y-2">
             <span className="text-xs uppercase tracking-widest text-[#C5A46D]">
-              Hipótesis del Cálculo (Calculation Theory · Siglo III)
+              Tradición de las Capillas de Ladrillo · Gaiman, Trelew y Trevelin
             </span>
             <h5 className="font-serif-editorial text-xl font-semibold text-[#FFD89A]">
-              25 de marzo (Anunciación) + 9 meses = 25 de diciembre
+              Coros a cuatro voces y Torta Negra en las tardes de diciembre
             </h5>
             <p className="text-sm text-[#F2E6CE]/90 leading-relaxed">
-              Estudiada por historiadores como Louis Duchesne y Thomas J. Talley: los primeros autores cristianos (como Julio Africano en el 221 d. C.) situaban la creación y la concepción de Jesús en el equinoccio de primavera romano (25 de marzo). Al sumar nueve meses exactos de gestación, obtenían el 25 de diciembre, medio siglo antes de que el emperador Aureliano instituyera el festival de Sol Invictus en el 274 d. C.
+              En las capillas galesas patagónicas, la Navidad se celebra cantando himnos y villancicos armonizados a cuatro voces, seguidos por la mesa comunitaria de té con Torta Negra Galesa, pan casero y dulce de citrón.
             </p>
           </div>
         )}
@@ -887,13 +797,13 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
         {coinSide === 'reverse' && (
           <div className="rounded-lg bg-[#101926] border border-[#C5A46D]/40 p-4 space-y-2">
             <span className="text-xs uppercase tracking-widest text-[#C5A46D]">
-              Hipótesis de la Historia de las Religiones · Moneda de Aureliano (274 d. C.)
+              Raíz histórica universal · El Cronógrafo del año 354
             </span>
             <h5 className="font-serif-editorial text-xl font-semibold text-[#FFD89A]">
-              Inscripción numismática: SOLI INVICTO
+              «VIII Kal. Ian. natus Christus in Betleem Iudeae»
             </h5>
             <p className="text-sm text-[#F2E6CE]/90 leading-relaxed">
-              Las monedas romanas del emperador Aureliano muestran la corona radiada solar con la leyenda SOLI INVICTO. Según esta segunda hipótesis académica, la comunidad cristiana de Roma resignificó la fecha civil del solsticio juliano para proclamar a Cristo como el verdadero «Sol de Justicia» (Malaquías 4, 2).
+              El registro documental más antiguo que menciona explícitamente el 25 de diciembre como fecha de celebración del nacimiento de Jesús en Belén data del año 336/354 d. C. en el Calendario Filocaliano, tradición que luego viajó hasta el extremo sur de nuestra Patagonia.
             </p>
           </div>
         )}
@@ -901,38 +811,38 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     );
   }
 
-  // MODULE 10: EUROPEAN TRADITIONS INTERACTIVE MAP (Days 2, 5, 10, 11, 14)
+  // MODULE 10: ARGENTINE REGIONS INTERACTIVE CULTURAL ATLAS (Days 2, 5, 10, 11, 14)
   if (entry.interactiveType === 'european_traditions_map') {
     const mapRegions = [
       {
-        region: 'Países Bajos y Flandes',
-        title: 'Sinterklaas y los zapatos junto al hogar (5 de diciembre)',
+        region: 'Noroeste (Jujuy, Salta, Tucumán, Catamarca, La Rioja, Sgo. del Estero)',
+        title: 'Pesebres de arcilla, adoraciones, Huachitorito, Tinkunaco y vidalas',
         detail:
-          'Documentado desde 1427 en Utrecht: los niños dejan sus zapatos con heno y zanahorias y reciben letras de mazapán, monedas y galletas speculaas.'
+          'En el norte argentino la Navidad se canta y se baila frente al pesebre: cuadrillas de pastorcitos trenzan cintas en Jujuy, suenan guitarras y bombos en Salta, se celebra el Tinkunaco en La Rioja y se cantan vidalas bajo los algarrobos santiagueños.'
       },
       {
-        region: 'Alemania y Austria',
-        title: 'Mercados navideños (1296/1434) y Pirámides de Erzgebirge',
+        region: 'Litoral y Chaco (Corrientes, Misiones, Entre Ríos, Santa Fe, Chaco, Formosa)',
+        title: 'El Niño Rupá entre flores, el chamamé y las recetas de las colonias',
         detail:
-          'Desde el Dezembermarkt de Viena y el Striezelmarkt de Dresde hasta las pirámides de madera tallada que giran con el calor de las velas.'
+          'Junto a los grandes ríos Paraná, Uruguay y Paraguay, el pesebre del Niño Rupá se perfuma con flores de mburucuyá y jazmines, suenan arpas y acordeones litoraleños y las panaderías hornean dulces cítricos y panes con agua de azahar.'
       },
       {
-        region: 'Escandinavia e Islandia',
-        title: 'Santa Lucía (13 de diciembre) y los Trece Muchachos de Yule',
+        region: 'Cuyo y Sierras (Mendoza, San Juan, San Luis, Córdoba)',
+        title: 'Campanas coloniales, postas serranas y brindis bajo los parrales',
         detail:
-          'Mientras en Suecia brilla la corona de velas de Santa Lucía, en el folclore de Islandia los trece Jólasveinar descienden de las montañas uno por día durante los trece días previos a la Navidad.'
+          'Al pie de los Andes y en los valles serranos, las familias arman la mesa de Nochebuena bajo la frescura de los parrales y galerías coloniales, brindando con el fruto de los viñedos y compartiendo frutas secas y confitadas al sol.'
       },
       {
-        region: 'Cataluña, Provenza e Italia',
-        title: 'El Tió de Nadal, los 13 postres provenzales y la Befana',
+        region: 'Buenos Aires y La Pampa (CABA, Provincia de Bs. As., La Pampa)',
+        title: 'Jazmines de diciembre, patios iluminados y mesa larga bajo la galería',
         detail:
-          'Tradiciones mediterráneas que celebran el calor del tronco familiar, la mesa hospitalaria de Nochebuena y la visita de la Befana en la víspera de Epifanía.'
+          'Desde los barrios porteños perfumados de jazmines del Cabo hasta las estancias y pulperías pampeanas a la sombra de ombúes y caldenes, las noches templadas reúnen a toda la familia alrededor de la mesa al aire libre.'
       },
       {
-        region: 'Polonia y Ucrania',
-        title: 'El plato vacío de Wigilia y la Araña de Navidad',
+        region: 'Patagonia Austral (Neuquén, Río Negro, Chubut, Santa Cruz, Tierra del Fuego)',
+        title: 'Bosques de pehuenes, coros galeses y la Nochebuena de luz eterna',
         detail:
-          'En Polonia siempre se reserva un cubierto extra en Nochebuena para el viajero inesperado; en Ucrania, las telarañas de cristal en el árbol recuerdan el milagro de los hilos de oro.'
+          'Bajo la Cruz del Sur y el sol largo del solsticio de verano austral, la Patagonia celebra entre bosques cordilleranos, capillas galesas de ladrillo con torta negra y el crepúsculo luminoso del Fin del Mundo en Ushuaia y la Antártida.'
       }
     ];
 
@@ -940,7 +850,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
       <div className="rounded-xl border-2 border-[#C5A46D] bg-[#172538] text-[#F2E6CE] p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2 border-b border-[#C5A46D]/30 pb-3 text-xs uppercase tracking-widest text-[#FFD89A]">
           <Compass className="w-4 h-4" />
-          <span>Atlas Cultural Europeo del señor Winterbourne (Seleccioná una región)</span>
+          <span>Mapa Cultural de la Navidad Argentina de Don Julián (Seleccioná una región)</span>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -958,7 +868,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
                   : 'bg-[#101926] text-[#F2E6CE]/80 border-[#C5A46D]/30 hover:border-[#C5A46D]'
               }`}
             >
-              {item.region}
+              {item.region.split(' (')[0]}
             </button>
           ))}
         </div>
@@ -978,28 +888,28 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     );
   }
 
-  // MODULE 11: ILLUMINATED PARCHMENT SCROLL & ANTIQUE FOLIO VIEWER (Days 3, 4, 7, 16, 19)
+  // MODULE 11: CUADERNO DE RECUERDOS DE DON JULIÁN (Days 3, 4, 7, 9, 15, 16, 19)
   if (entry.interactiveType === 'antique_letters_flipbook') {
     const folios =
       entry.interactiveFolios && entry.interactiveFolios.length > 0
         ? entry.interactiveFolios
         : [
             {
-              tab: 'Pergamino I · Crónica documental',
-              heading: `Origen histórico de: ${entry.treasureName}`,
-              quoteOrSource: 'Archivo histórico de la aldea de Winterbourne',
+              tab: 'Folio I · Crónica documental',
+              heading: `Historia y tradición de: ${entry.treasureName}`,
+              quoteOrSource: `Cuaderno de Don Julián · ${entry.villageLocation.provinceOrRegion}`,
               body: entry.historicalCuriosity
             },
             {
-              tab: 'Pergamino II · Lectura del símbolo',
-              heading: 'El lenguaje silencioso de los símbolos',
-              quoteOrSource: 'Cuaderno de simbología navideña',
+              tab: 'Folio II · El sentido del símbolo',
+              heading: 'El lenguaje de nuestros tesoros navideños',
+              quoteOrSource: 'Apuntes junto al mate de la tarde',
               body: entry.symbolMeaning
             },
             {
-              tab: 'Pergamino III · Nota marginal',
-              heading: 'Apunte del señor Arthur Winterbourne',
-              quoteOrSource: 'Tinta ferrogálica sobre papel algodón',
+              tab: 'Folio III · Nota al margen',
+              heading: 'Reflexión de Don Julián',
+              quoteOrSource: 'Tinta sobre papel de cuaderno antiguo',
               body: entry.contemplativeInvitation
             }
           ];
@@ -1009,19 +919,16 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
 
     return (
       <div className="rounded-xl border-2 border-[#C5A46D] bg-[#172538] text-[#F2E6CE] p-5 sm:p-6 space-y-5 shadow-xl">
-        {/* Top Scroll Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#C5A46D]/35 pb-3.5">
           <div className="space-y-1">
             <span className="text-xs uppercase tracking-widest text-[#FFD89A] flex items-center gap-2 font-semibold">
               <BookOpen className="w-4 h-4" />
               <span>
-                {entry.day === 4
-                  ? 'Pergamino iluminado de la capilla · Pasajes de la Anunciación'
-                  : 'Pergamino iluminado y pliegos antiguos del archivo'}
+                Cuaderno de manuscritos y recuerdos de Don Julián
               </span>
             </span>
             <p className="text-xs text-[#F2E6CE]/80">
-              Seleccioná cada folio del pergamino desplegado para leer los textos antiguos y notas manuscritas:
+              Seleccioná cada folio desplegado para leer las crónicas regionales, cartas y apuntes históricos:
             </p>
           </div>
 
@@ -1030,7 +937,6 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
           </span>
         </div>
 
-        {/* Parchment Folio Selector Tabs */}
         <div className="flex flex-wrap gap-2">
           {folios.map((f, idx) => (
             <button
@@ -1051,12 +957,10 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
           ))}
         </div>
 
-        {/* Unrolled Illuminated Parchment Scroll Surface */}
         <div className="relative rounded-xl border-2 border-[#702F3B] bg-[#FAF3E3] text-[#2c1e16] p-5 sm:p-7 shadow-[inset_0_0_28px_rgba(197,164,109,0.35)] space-y-4">
-          {/* Decorative Upper & Lower Parchment Roll Wooden Rods */}
-          <div className="flex items-center justify-between border-b-2 border-[#C5A46D] pb-2.5 text-xs uppercase tracking-widest text-[#702F3B] font-bold">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#C5A46D] pb-2.5 text-xs uppercase tracking-widest text-[#702F3B] font-bold">
             <span>✦ {currentFolio.tab} ✦</span>
-            <span>Códice de Winterbourne · Puerta N.º {entry.day}</span>
+            <span>Archivo de Don Julián · Ventana N.º {entry.day}</span>
           </div>
 
           <h5 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#26372E] leading-snug">
@@ -1064,7 +968,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
           </h5>
 
           {currentFolio.quoteOrSource && (
-            <blockquote className="rounded-lg bg-[#EFE2C6] border-l-4 border-[#702F3B] p-3.5 sm:p-4 font-serif-editorial italic text-base sm:text-lg text-[#702F3B] leading-relaxed">
+            <blockquote className="rounded-lg bg-[#EFE2C6] border border-[#C5A46D] p-3.5 sm:p-4 font-serif-editorial italic text-base sm:text-lg text-[#702F3B] leading-relaxed">
               {currentFolio.quoteOrSource}
             </blockquote>
           )}
@@ -1073,7 +977,6 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
             {currentFolio.body}
           </p>
 
-          {/* Bottom Parchment Navigation */}
           <div className="pt-3 border-t border-[#C5A46D]/60 flex items-center justify-between gap-3">
             <button
               type="button"
@@ -1084,7 +987,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
               }}
               className="px-3.5 py-1.5 rounded-lg border border-[#702F3B]/40 text-xs font-semibold text-[#702F3B] hover:bg-[#702F3B] hover:text-[#F2E6CE] transition-colors cursor-pointer"
             >
-              ← Folio anterior del pergamino
+              ← Folio anterior
             </button>
 
             <button
@@ -1096,7 +999,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
               }}
               className="px-3.5 py-1.5 rounded-lg bg-[#702F3B] text-[#F2E6CE] text-xs font-semibold hover:bg-[#5a242e] transition-colors cursor-pointer"
             >
-              Leer siguiente folio del pergamino →
+              Siguiente folio →
             </button>
           </div>
         </div>
@@ -1104,7 +1007,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     );
   }
 
-  // MODULE 12: NOCHEBUENA VIGIL (Day 24) & CHRISTMAS DAY FULL ILLUMINATION (Day 25)
+  // MODULE 12: NOCHEBUENA AUSTRAL VIGIL (Day 24) & CHRISTMAS DAY IN ARGENTINA (Day 25)
   if (entry.interactiveType === 'final_village_nativity_light') {
     const isChristmasDay = entry.day === 25;
 
@@ -1116,16 +1019,16 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
         <h4 className="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#FFD89A]">
           {isChristmasDay
             ? finalStarLit
-              ? '¡Feliz Día de Navidad! La Estrella de la Natividad ilumina las 25 puertas de la aldea'
-              : 'Hacer repicar las campanas de oro del Día de Navidad'
+              ? '¡Feliz Navidad Argentina! La Cruz del Sur y la Estrella de Belén iluminan las 25 ventanas'
+              : 'Hacer repicar las campanas del Día de Navidad en la plaza'
             : finalStarLit
-            ? 'Vigilia de Nochebuena: El Niño Jesús descansa en el pesebre iluminado'
-            : 'Depositar al Niño en el pesebre a la medianoche de Nochebuena'}
+            ? 'Vigilia de Nochebuena Austral: El pueblo entero aguarda unido las doce de la noche'
+            : 'Encender la luminaria de la Nochebuena en el Fin del Mundo'}
         </h4>
         <p className="text-sm text-[#F2E6CE]/90 max-w-xl mx-auto leading-relaxed">
           {isChristmasDay
-            ? 'Con esta vigesimoquinta puerta del 25 de diciembre culmina nuestro recorrido por la aldea de Winterbourne. Al guardar este tesoro en tu «Armario de Navidad» podés descargar la edición completa e imprimible del libro «Veinticinco Ventanas a la Navidad».'
-            : 'En esta noche santa del 24 de diciembre los faroles de la aldea permanecen encendidos aguardando el toque de medianoche de la Misa del Gallo, preparando el corazón para el amanecer del Día de Navidad (Puerta 25).'}
+            ? 'Con esta vigesimoquinta ventana del 25 de diciembre culmina nuestro recorrido por las 23 provincias argentinas y Buenos Aires junto a Don Julián. Al guardar este tesoro en «El Baúl de Don Julián» podés descargar la edición completa e imprimible del libro y del recetario.'
+            : 'En esta noche santa del 24 de diciembre, desde las quebradas del norte hasta el Canal Beagle y la Antártida, los patios y galerías permanecen iluminados esperando la medianoche para colocar al Niño en el pesebre.'}
         </p>
         <button
           type="button"
@@ -1138,7 +1041,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
           <Sparkles className="w-5 h-5" />
           <span>
             {isChristmasDay
-              ? 'Hacer sonar la Campana de Oro del Día de Navidad'
+              ? 'Hacer sonar las campanas de la Navidad Argentina'
               : 'Encender el farol de la vigilia de Nochebuena'}
           </span>
         </button>
@@ -1151,7 +1054,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
     <div className="rounded-xl border-2 border-[#C5A46D] bg-[#172538] text-[#F2E6CE] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div className="space-y-1 text-center sm:text-left">
         <span className="text-xs uppercase tracking-widest text-[#FFD89A]">
-          Invitación contemplativa de la aldea
+          Invitación contemplativa de Don Julián
         </span>
         <p className="text-sm text-[#F2E6CE]/90 leading-relaxed">
           {entry.contemplativeInvitation}
@@ -1170,7 +1073,7 @@ export const VictorianInteractiveModules: React.FC<VictorianInteractiveModulesPr
             : 'bg-[#C5A46D] text-[#172538] hover:bg-[#FFD89A]'
         }`}
       >
-        {waxSealed ? '✦ Sello de lacre estampado ✦' : 'Estampar sello de lacre'}
+        {waxSealed ? '✦ Sello dorado estampado ✦' : 'Estampar sello dorado'}
       </button>
     </div>
   );
