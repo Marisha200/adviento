@@ -20,12 +20,12 @@ import {
 } from 'lucide-react';
 import { ADVENT_DAYS, AdventDayEntry } from './data/adventContent';
 import {
-  getBuenosAiresDateInfo,
   getDoorStatus,
   isDoorUnlockedByDate,
   IS_DEMO_AVAILABLE,
   DoorStatus
 } from './utils/calendarLogic';
+import { useAutoRefresh } from './utils/autoRefresh';
 import { soundEngine } from './utils/soundEngine';
 import { BookCoverLanding } from './components/BookCoverLanding';
 import { InteractiveVillageMap } from './components/InteractiveVillageMap';
@@ -38,7 +38,6 @@ const COLLECTED_STORAGE_KEY = 'rincon_zen_erase_navidad_2026_treasures';
 const ENTERED_VILLAGE_KEY = 'rincon_zen_erase_navidad_2026_entered';
 
 export default function App() {
-  const [dateInfo, setDateInfo] = useState(() => getBuenosAiresDateInfo());
   const [hasEnteredVillage, setHasEnteredVillage] = useState<boolean>(() => {
     try {
       return sessionStorage.getItem(ENTERED_VILLAGE_KEY) === 'true';
@@ -84,12 +83,16 @@ export default function App() {
   const [activeStoryEntry, setActiveStoryEntry] = useState<AdventDayEntry | null>(null);
   const [lockedMessage, setLockedMessage] = useState<string | null>(null);
 
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setDateInfo(getBuenosAiresDateInfo());
-    }, 60000);
-    return () => window.clearInterval(timer);
-  }, []);
+  const {
+    dateInfo,
+    updateAvailable,
+    newDayUnlockedBanner,
+    dismissNewDayBanner,
+    triggerHardRefresh
+  } = useAutoRefresh({
+    isReadingStory: activeStoryEntry !== null,
+    isPlayingMusic: soundEnabled
+  });
 
   useEffect(() => {
     try {
@@ -486,6 +489,65 @@ export default function App() {
             </div>
           )}
         </section>
+
+        {/* Smart Auto-Refresh Banner: New Deployed Build Available (Shown Only When Reading or Playing Music) */}
+        {updateAvailable && (
+          <div
+            role="status"
+            className="rounded-xl border-2 border-[#FFD89A] bg-gradient-to-r from-[#26372E] via-[#1d2d26] to-[#172538] px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg font-sans-ui"
+          >
+            <div className="flex items-center gap-3 text-xs sm:text-sm text-[#F2E6CE]">
+              <Sparkles className="w-4 h-4 text-[#FFD89A] shrink-0" />
+              <span>
+                El señor Winterbourne acaba de publicar nuevo contenido en la aldea.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={triggerHardRefresh}
+              className="min-h-[40px] px-4 py-1.5 rounded-lg bg-[#FFD89A] text-[#172538] text-xs font-semibold hover:bg-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Actualizar ahora
+            </button>
+          </div>
+        )}
+
+        {/* New Day Unlocked at Midnight Banner */}
+        {newDayUnlockedBanner !== null && (
+          <div
+            role="status"
+            className="rounded-xl border-2 border-[#FFD89A] bg-gradient-to-r from-[#51392D] via-[#3a281f] to-[#172538] px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg font-sans-ui"
+          >
+            <div className="flex items-center gap-3 text-xs sm:text-sm text-[#F2E6CE]">
+              <Sparkles className="w-4 h-4 text-[#FFD89A] shrink-0" />
+              <span>
+                ¡Ha llegado un nuevo día a la aldea! La ventana N.º {newDayUnlockedBanner} de diciembre ya está iluminada.
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  const target = ADVENT_DAYS.find((d) => d.day === newDayUnlockedBanner);
+                  dismissNewDayBanner();
+                  if (target) {
+                    handleSelectDay(target, evaluateStatus(target.day));
+                  }
+                }}
+                className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[#FFD89A] text-[#172538] text-xs font-semibold hover:bg-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                Abrir ventana {newDayUnlockedBanner}
+              </button>
+              <button
+                type="button"
+                onClick={dismissNewDayBanner}
+                className="text-xs text-[#FFD89A] hover:underline cursor-pointer"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Locked Door Alert Banner */}
         {lockedMessage && (
