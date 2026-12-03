@@ -973,7 +973,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Confitería Alpina',
     difficultyAndTime: 'Fácil · 20 min (sin horno)',
     yieldAmount: '18 trufas',
-    imageUrl: '/assets/aistudio/puerta2_a3218e9a.jpg',
+    imageUrl: '/assets/aistudio/puerta2_3e426803.jpg',
     culturalStory:
       'Inspiradas en las piñas de los bosques de abetos de la Selva Negra, estas trufas sin horno combinan chocolate amargo con ralladura fresca de naranja de invierno.',
     ingredients: [
@@ -996,7 +996,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Suabia y Baviera, Alemania',
     difficultyAndTime: 'Fácil · 30 min',
     yieldAmount: '25 bizcochitos glaseados',
-    imageUrl: '/assets/aistudio/puerta3_8c3b24e1.jpg',
+    imageUrl: '/assets/aistudio/puerta3_7d22323d.jpg',
     culturalStory:
       'Eran los pequeños bizcochos de miel y especias que la madre de Gerhard Lang cosía sobre un cartón para contar los días hasta la Nochebuena.',
     ingredients: [
@@ -1019,7 +1019,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Renania y Austria (Bratapfel)',
     difficultyAndTime: 'Muy fácil · 30 min',
     yieldAmount: '4 manzanas rellenas',
-    imageUrl: '/assets/aistudio/puerta4_c88fb05c.jpg',
+    imageUrl: '/assets/aistudio/puerta4_6fda39a5.jpg',
     culturalStory:
       'El 4 de diciembre, mientras se colocan las ramas de cerezo en agua, los hogares centroeuropeos hornean manzanas rellenas de frutos secos y canela.',
     ingredients: [
@@ -1042,7 +1042,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Países Bajos y Bélgica',
     difficultyAndTime: 'Fácil · 30 min',
     yieldAmount: '20 galletas talladas',
-    imageUrl: '/assets/aistudio/puerta5_c323acc2.jpg',
+    imageUrl: '/assets/aistudio/puerta5_7d39bf98.jpg',
     culturalStory:
       'Tradicionales de la noche del 5 de diciembre (Sinterklaas), estas galletas crocantes de azúcar mascabo y canela perfuman toda la casa.',
     ingredients: [
@@ -1065,7 +1065,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Tradición de San Nicolás de Mira',
     difficultyAndTime: 'Muy fácil · 20 min',
     yieldAmount: '24 gajos bañados',
-    imageUrl: '/assets/aistudio/puerta6_54926b15.jpg',
+    imageUrl: '/assets/aistudio/puerta6_a0ba50ea.jpg',
     culturalStory:
       'En memoria de las tres bolsas de oro de San Nicolás, las mandarinas de diciembre se bañan por la mitad en chocolate amargo y sal marina.',
     ingredients: [
@@ -1083,11 +1083,11 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
   },
   {
     day: 7,
-    sweetName: 'Shortbread Escocés de Manteca yRomero',
+    sweetName: 'Shortbread Escocés de Manteca y Romero',
     regionOrTradition: 'Tierras Altas de Escocia e Inglaterra',
     difficultyAndTime: 'Muy fácil · 28 min',
     yieldAmount: '16 bastones dorados',
-    imageUrl: '/assets/aistudio/puerta7_3b1986f1.jpg',
+    imageUrl: '/assets/aistudio/puerta7_5920f2be.jpg',
     culturalStory:
       'Clásico de los salones británicos adornados con muérdago y acebo: una receta de solo tres ingredientes nobles que se deshace en la boca.',
     ingredients: [
@@ -1098,7 +1098,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     ],
     steps: [
       'Cremá la manteca con el azúcar sin batir en exceso e integrá la harina con la pizca de sal.',
-      'extendé en un molde rectangular, pinchá la superficie con un tenedor y enfriá 15 minutos.',
+      'Extendé en un molde rectangular, pinchá la superficie con un tenedor y enfriá 15 minutos.',
       'Horneá a 160 °C durante 22 minutos hasta que tome un color marfil dorado y cortá en bastones en tibio.'
     ],
     bakerSecret: 'Hornear a temperatura suave evita que se tueste y conserva su sabor puro a manteca.'
@@ -1109,7 +1109,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Conventos Históricos de Europa',
     difficultyAndTime: 'Fácil · 45 min',
     yieldAmount: '20 merenguitos',
-    imageUrl: '/assets/aistudio/puerta8_ea87259b.jpg',
+    imageUrl: '/assets/aistudio/puerta8_9368b4b8.jpg',
     culturalStory:
       'Blancos como los lirios de los retablos del 8 de diciembre, estos merengues ligeros llevan corazón de almendra tostada.',
     ingredients: [
@@ -1131,7 +1131,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Suiza y Sur de Alemania',
     difficultyAndTime: 'Fácil · 30 min',
     yieldAmount: '22 estrellas',
-    imageUrl: '/assets/aistudio/puerta9_1c598eec.jpg',
+    imageUrl: '/assets/aistudio/puerta9_91150661.jpg',
     culturalStory:
       'Dedicadas a la Estrella de Belén, estas estrellas sin harina se elaboran únicamente con almendras molidas, canela y merengue blanco.',
     ingredients: [
@@ -1153,7 +1153,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Dresde, Sajonia (1434)',
     difficultyAndTime: 'Fácil · 35 min',
     yieldAmount: '20 bocados nevados',
-    imageUrl: '/assets/aistudio/puerta10_3144d8e1.jpg',
+    imageUrl: '/assets/aistudio/puerta10_0bbc203b.jpg',
     culturalStory:
       'Versión en pequeños bocados del histórico pan navideño del mercado de Dresde de 1434, con pasas, cáscaras cítricas y cubierta blanca.',
     ingredients: [
@@ -1175,7 +1175,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Tradición Francesa del Tronco de Yule',
     difficultyAndTime: 'Fácil · 35 min',
     yieldAmount: '8 porciones',
-    imageUrl: '/assets/aistudio/puerta11_553861f6.jpg',
+    imageUrl: '/assets/aistudio/puerta11_ed7e4f01.jpg',
     culturalStory:
       'Homenaje pastelero al antiguo leño de roble que ardía en las chimeneas durante las doce noches de Navidad.',
     ingredients: [
@@ -1197,7 +1197,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Umbría e Italia Central',
     difficultyAndTime: 'Fácil · 35 min',
     yieldAmount: '1 pan especiado mediano',
-    imageUrl: '/assets/aistudio/puerta12_0591729a.jpg',
+    imageUrl: '/assets/aistudio/puerta12_6cdeea6e.jpg',
     culturalStory:
       'En los valles de Umbría cercanos a Greccio, donde San Francisco armó el primer pesebre en 1223, las familias preparan este pan medieval de miel, nueces e higos.',
     ingredients: [
@@ -1219,7 +1219,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Suecia y Escandinavia',
     difficultyAndTime: 'Fácil · 40 min',
     yieldAmount: '12 bollos en forma de S',
-    imageUrl: '/assets/aistudio/puerta13_d66c737b.jpg',
+    imageUrl: '/assets/aistudio/puerta13_ae84f413.jpg',
     culturalStory:
       'Se sirven al amanecer del 13 de diciembre en la procesión de Santa Lucía: su forma en espiral y su color dorado celebran el regreso de la luz.',
     ingredients: [
@@ -1241,7 +1241,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Toscana y Roma, Italia',
     difficultyAndTime: 'Fácil · 35 min',
     yieldAmount: '24 biscotti crocantes',
-    imageUrl: '/assets/aistudio/puerta14_68af0150.jpg',
+    imageUrl: '/assets/aistudio/puerta14_474fddef.jpg',
     culturalStory:
       'Ideales para llenar las medias de la Befana o acompañar una taza de chocolate caliente en las tardes de invierno.',
     ingredients: [
@@ -1263,7 +1263,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Inglaterra y Alemania',
     difficultyAndTime: 'Muy fácil · 30 min',
     yieldAmount: '20 figuras de jengibre',
-    imageUrl: '/assets/aistudio/puerta15_2b4308c6.jpg',
+    imageUrl: '/assets/aistudio/puerta15_a6d88c41.jpg',
     culturalStory:
       'El clásico aroma de las panaderías europeas de diciembre: galletas de miel y jengibre decoradas con trazos blancos de glasé real.',
     ingredients: [
@@ -1285,7 +1285,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Mercados de los Montes Metálicos (Gebrannte Mandeln)',
     difficultyAndTime: 'Muy fácil · 15 min',
     yieldAmount: '250 g de frutos garrapiñados',
-    imageUrl: '/assets/aistudio/puerta16_f6adf623.jpg',
+    imageUrl: '/assets/aistudio/puerta16_57280d65.jpg',
     culturalStory:
       'Homenaje al Cascanueces de Sajonia: nueces y almendras tostadas al momento en paila con azúcar, agua y canela.',
     ingredients: [
@@ -1307,7 +1307,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Salzburgo y Alta Austria',
     difficultyAndTime: 'Fácil · 35 min',
     yieldAmount: '16 medallones rellenos',
-    imageUrl: '/assets/aistudio/puerta17_4c07c49c.jpg',
+    imageUrl: '/assets/aistudio/puerta17_8f24f5eb.jpg',
     culturalStory:
       'En la región de Salzburgo, cuna de "Noche de Paz", nunca faltan estas galletas de avellana y canela rellenas de mermelada roja de frambuesa.',
     ingredients: [
@@ -1329,7 +1329,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Londres Victoriano de Charles Dickens',
     difficultyAndTime: 'Fácil · 35 min',
     yieldAmount: '12 tartaletas individuales',
-    imageUrl: '/assets/aistudio/puerta18_a2b9d0cb.jpg',
+    imageUrl: '/assets/aistudio/puerta18_7bc4b31b.jpg',
     culturalStory:
       'El pastelillo favorito del Londres de Charles Dickens en 1843, relleno de manzana rallada, pasas, especias y coronado con una estrella de masa.',
     ingredients: [
@@ -1351,7 +1351,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Tradición de los Reyes Magos',
     difficultyAndTime: 'Fácil · 45 min',
     yieldAmount: '1 corona de 8 porciones',
-    imageUrl: '/assets/aistudio/puerta19_3d82e145.jpg',
+    imageUrl: '/assets/aistudio/puerta19_327e6219.jpg',
     culturalStory:
       'Perfumada con agua de azahar y coronada con frutas abrillantadas que imitan las gemas de los cofres de Oriente.',
     ingredients: [
@@ -1373,7 +1373,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Inspiradas en los Vidrieros de Lauscha',
     difficultyAndTime: 'Muy fácil · 25 min',
     yieldAmount: '18 galletas translúcidas',
-    imageUrl: '/assets/aistudio/puerta20_8b7c20bb.jpg',
+    imageUrl: '/assets/aistudio/puerta20_bc673252.jpg',
     culturalStory:
       'Al hornear un pequeño caramelo en el centro calado de la galleta, se forma un cristal translúcido rojo y ámbar que deja pasar la luz.',
     ingredients: [
@@ -1394,7 +1394,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Celebración del Solsticio del 21 de Diciembre',
     difficultyAndTime: 'Muy fácil · 25 min',
     yieldAmount: '18 soles glaseados',
-    imageUrl: '/assets/aistudio/puerta21_fff57407.jpg',
+    imageUrl: '/assets/aistudio/puerta21_4c9f4be8.jpg',
     culturalStory:
       'En la noche más larga del invierno, estos discos dorados al jugo de naranja natural celebran el retorno del sol.',
     ingredients: [
@@ -1416,7 +1416,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Roma, Italia',
     difficultyAndTime: 'Fácil · 30 min',
     yieldAmount: '18 rombos bañados',
-    imageUrl: '/assets/aistudio/puerta22_3dfc6065.jpg',
+    imageUrl: '/assets/aistudio/puerta22_3896991f.jpg',
     culturalStory:
       'Dulce navideño de raíz romana antigua cuyos ingredientes ya eran apreciados en la península itálica desde la antigüedad.',
     ingredients: [
@@ -1438,7 +1438,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Alsacia y Borgoña, Francia',
     difficultyAndTime: 'Muy fácil · 45 min',
     yieldAmount: '1 budín perfumado',
-    imageUrl: '/assets/aistudio/puerta23_2724c0ce.jpg',
+    imageUrl: '/assets/aistudio/puerta23_34182a50.jpg',
     culturalStory:
       'El pan de miel que se corta en rebanadas tibias para recibir al viajero en la víspera de la Nochebuena.',
     ingredients: [
@@ -1460,7 +1460,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Tradición Milanesa y Europea de Nochebuena',
     difficultyAndTime: 'Fácil · 50 min',
     yieldAmount: '1 pan dulce alto de Nochebuena',
-    imageUrl: '/assets/aistudio/puerta24_3bf76772.jpg',
+    imageUrl: '/assets/aistudio/puerta24_b65b1810.jpg',
     culturalStory:
       'El gran pan dorado de la medianoche del 24 de diciembre, enriquecido con manteca, vainilla, pasas y cáscaras de naranja.',
     ingredients: [
@@ -1482,7 +1482,7 @@ export const EUROPEAN_CHRISTMAS_RECIPES: ChristmasSweetRecipe[] = [
     regionOrTradition: 'Mesa Mayor del 25 de Diciembre',
     difficultyAndTime: 'Fácil · 45 min',
     yieldAmount: '10 porciones festivas',
-    imageUrl: '/assets/aistudio/puerta25_eb23df56.jpg',
+    imageUrl: '/assets/aistudio/puerta25_0ea76e9f.jpg',
     culturalStory:
       'Para celebrar la mañana del 25 de diciembre cuando todas las puertas de la aldea están abiertas y repican las campanas.',
     ingredients: [
