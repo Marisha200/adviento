@@ -71,23 +71,26 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
     ? ARGENTINE_MUSIC_TRACKS
     : EUROPEAN_MUSIC_TRACKS;
 
-  // Load persisted last selected track for the current edition
-  const [currentTrackIndex, setCurrentTrackIndex] = useState<number>(() => {
-    try {
-      const raw = localStorage.getItem(JUKEBOX_PREFS_STORAGE_KEY);
-      if (raw) {
-        const parsed: StoredJukeboxPrefs = JSON.parse(raw);
-        const savedId = parsed.lastTrackIdByEdition?.[edition];
-        if (savedId) {
-          const foundIdx = tracks.findIndex((t) => t.id === savedId && t.available);
-          if (foundIdx !== -1) return foundIdx;
-        }
-      }
-    } catch {
-      // ignore
-    }
-    return 0;
-  });
+  const getAvailableTrackIndices = (list: JukeboxMusicTrack[]): number[] =>
+    list.map((t, i) => (t.available ? i : -1)).filter((i) => i !== -1);
+
+  const pickRandomAvailableIndex = (
+    list: JukeboxMusicTrack[],
+    excludeIdx?: number
+  ): number => {
+    const avail = getAvailableTrackIndices(list);
+    if (avail.length === 0) return 0;
+    const pool =
+      excludeIdx !== undefined && avail.length > 1
+        ? avail.filter((i) => i !== excludeIdx)
+        : avail;
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+
+  // Start on a random available track for the active edition so shuffle feels fresh from the start
+  const [currentTrackIndex, setCurrentTrackIndex] = useState<number>(() =>
+    pickRandomAvailableIndex(tracks)
+  );
 
   const [volume, setVolume] = useState<number>(() => {
     try {
@@ -121,32 +124,31 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
 
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [duration, setDuration] = useState<number>(0);
-  const [isShuffle, setIsShuffle] = useState<boolean>(false);
+  const [isShuffle, setIsShuffle] = useState<boolean>(true);
   const [repeatMode, setRepeatMode] = useState<RepeatMode>('all');
   const [isUltraMinimized, setIsUltraMinimized] = useState<boolean>(false);
+  const [awaitingGesture, setAwaitingGesture] = useState<boolean>(false);
   const [pendingNotice, setPendingNotice] = useState<string | null>(null);
   const [failedCovers, setFailedCovers] = useState<Record<string, boolean>>({});
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const isPlayingRef = useRef<boolean>(isPlaying);
+  const playedInCycleRef = useRef<Set<number>>(new Set([currentTrackIndex]));
+  const consecutiveErrorsRef = useRef<number>(0);
+  const prevEditionRef = useRef<CalendarEdition>(edition);
+
+  isPlayingRef.current = isPlaying;
 
   const currentTrack = tracks[currentTrackIndex] || tracks[0];
 
-  // Switch track index smoothly when switching between Argentina and Europe editions
+  // Switch cleanly to a fresh shuffled track when switching between Argentina and Europe editions
   useEffect(() => {
-    let nextIdx = 0;
-    try {
-      const raw = localStorage.getItem(JUKEBOX_PREFS_STORAGE_KEY);
-      if (raw) {
-        const parsed: StoredJukeboxPrefs = JSON.parse(raw);
-        const savedId = parsed.lastTrackIdByEdition?.[edition];
-        if (savedId) {
-          const found = tracks.findIndex((t) => t.id === savedId && t.available);
-          if (found !== -1) nextIdx = found;
-        }
-      }
-    } catch {
-      // ignore
-    }
+    if (prevEditionRef.current === edition) return;
+    prevEditionRef.current = edition;
+
+    const nextIdx = pickRandomAvailableIndex(tracks);
+    playedInCycleRef.current = new Set([nextIdx]);
+    consecutiveErrorsRef.current = 0;
     setCurrentTrackIndex(nextIdx);
     setCurrentTime(0);
     setDuration(0);
@@ -182,25 +184,73 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
     }
   }, [isExpanded]);
 
-  // Sync play/pause state with single global HTMLAudioElement
+  // Sync play/pause state with single global HTMLAudioElement (graceful autoplay fallback)
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
     if (!currentTrack?.available) {
       audio.pause();
+      setAwaitingGesture(false);
       onPlayingChange(false);
       return;
     }
 
     if (isPlaying) {
-      audio.play().catch(() => {
-        onPlayingChange(false);
-      });
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            consecutiveErrorsRef.current = 0;
+            setAwaitingGesture(false);
+          })
+          .catch((err) => {
+            // If browser autoplay policy blocks sound until first user gesture, keep Jukebox ON
+            // and start automatically on the user's very first interaction anywhere on the page.
+            if (err?.name !== 'AbortError') {
+              setAwaitingGesture(true);
+            }
+          });
+      }
     } else {
+      setAwaitingGesture(false);
       audio.pause();
     }
   }, [isPlaying, currentTrackIndex, currentTrack?.audioUrl, currentTrack?.available]);
+
+  // Unlock autoplay automatically on the first user click or key press if the browser initially blocked it
+  useEffect(() => {
+    if (!isPlaying || !awaitingGesture) return;
+
+    const unlockAudio = (event: Event) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest?.('[data-jukebox-power-toggle="true"]')) {
+        return;
+      }
+      if (!isPlayingRef.current) {
+        setAwaitingGesture(false);
+        return;
+      }
+      const audio = audioRef.current;
+      if (!audio) return;
+      audio
+        .play()
+        .then(() => {
+          consecutiveErrorsRef.current = 0;
+          setAwaitingGesture(false);
+        })
+        .catch(() => {
+          // Wait for a subsequent gesture if still restricted
+        });
+    };
+
+    window.addEventListener('click', unlockAudio, false);
+    window.addEventListener('keydown', unlockAudio, false);
+    return () => {
+      window.removeEventListener('click', unlockAudio, false);
+      window.removeEventListener('keydown', unlockAudio, false);
+    };
+  }, [isPlaying, awaitingGesture]);
 
   // Sync volume & mute
   useEffect(() => {
@@ -216,13 +266,30 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
   const handleTogglePlay = () => {
     if (!currentTrack?.available) {
       if (availableIndices.length > 0) {
-        setCurrentTrackIndex(availableIndices[0]);
+        const nextIdx = availableIndices[0];
+        playedInCycleRef.current.add(nextIdx);
+        setCurrentTrackIndex(nextIdx);
         setCurrentTime(0);
         onPlayingChange(true);
       }
       return;
     }
-    onPlayingChange(!isPlaying);
+    if (isPlaying && awaitingGesture && audioRef.current) {
+      // If browser blocked initial autoplay and user explicitly clicks the play/pause button,
+      // treat clicking the button while silent as starting playback if labeled off, or pausing if labeled on.
+      // Because the button displays "Pausar", turning it off respects the user's explicit click.
+      isPlayingRef.current = false;
+      setAwaitingGesture(false);
+      audioRef.current.pause();
+      onPlayingChange(false);
+      return;
+    }
+    const nextPlaying = !isPlaying;
+    isPlayingRef.current = nextPlaying;
+    if (!nextPlaying) {
+      setAwaitingGesture(false);
+    }
+    onPlayingChange(nextPlaying);
   };
 
   const handleSelectTrack = (index: number) => {
@@ -237,8 +304,10 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
     }
 
     setPendingNotice(null);
+    playedInCycleRef.current.add(index);
     setCurrentTrackIndex(index);
     setCurrentTime(0);
+    isPlayingRef.current = true;
     onPlayingChange(true);
   };
 
@@ -255,8 +324,10 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
         ? availableIndices[availableIndices.length - 1]
         : availableIndices[pos - 1];
     setPendingNotice(null);
+    playedInCycleRef.current.add(prevAvailableIdx);
     setCurrentTrackIndex(prevAvailableIdx);
     setCurrentTime(0);
+    isPlayingRef.current = true;
     onPlayingChange(true);
   };
 
@@ -264,9 +335,16 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
     if (availableIndices.length === 0) return;
 
     if (isShuffle && availableIndices.length > 1) {
-      const otherAvailable = availableIndices.filter((i) => i !== currentTrackIndex);
-      const randomIdx =
-        otherAvailable[Math.floor(Math.random() * otherAvailable.length)];
+      // Non-repeating shuffle bag: play every track in the edition randomly before starting a fresh random cycle
+      let unplayed = availableIndices.filter(
+        (i) => !playedInCycleRef.current.has(i) && i !== currentTrackIndex
+      );
+      if (unplayed.length === 0) {
+        playedInCycleRef.current = new Set([currentTrackIndex]);
+        unplayed = availableIndices.filter((i) => i !== currentTrackIndex);
+      }
+      const randomIdx = unplayed[Math.floor(Math.random() * unplayed.length)];
+      playedInCycleRef.current.add(randomIdx);
       setPendingNotice(null);
       setCurrentTrackIndex(randomIdx);
     } else {
@@ -275,10 +353,12 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
         pos === -1 || pos === availableIndices.length - 1
           ? availableIndices[0]
           : availableIndices[pos + 1];
+      playedInCycleRef.current.add(nextAvailableIdx);
       setPendingNotice(null);
       setCurrentTrackIndex(nextAvailableIdx);
     }
     setCurrentTime(0);
+    isPlayingRef.current = true;
     onPlayingChange(true);
   };
 
@@ -354,7 +434,7 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
       <audio
         ref={audioRef}
         src={currentTrack?.available ? currentTrack.audioUrl : undefined}
-        preload="metadata"
+        preload="auto"
         onTimeUpdate={() => {
           if (audioRef.current) {
             setCurrentTime(audioRef.current.currentTime);
@@ -367,7 +447,12 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
         }}
         onEnded={handleTrackEnded}
         onError={() => {
-          onPlayingChange(false);
+          consecutiveErrorsRef.current += 1;
+          if (isPlayingRef.current && consecutiveErrorsRef.current < availableIndices.length) {
+            handleNextTrack();
+          } else {
+            onPlayingChange(false);
+          }
         }}
       />
 
@@ -409,14 +494,17 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
                   Estado del combinado
                 </span>
                 <span className="text-xs font-serif-editorial italic text-[#FFD89A]">
-                  {isPlaying
-                    ? `Girando: ${currentTrack.title}`
-                    : 'En espera · Reproducción manual'}
+                  {isPlaying && awaitingGesture
+                    ? 'Listo · Tocá la pantalla para iniciar el audio'
+                    : isPlaying
+                    ? `${isShuffle ? 'Girando en aleatorio' : 'Girando'}: ${currentTrack.title}`
+                    : 'En pausa · Tocá para reanudar'}
                 </span>
               </div>
 
               <button
                 type="button"
+                data-jukebox-power-toggle="true"
                 onClick={handleTogglePlay}
                 className={`min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 font-serif-editorial font-bold text-base transition-all cursor-pointer ${
                   isPlaying
@@ -528,6 +616,7 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
 
                   <button
                     type="button"
+                    data-jukebox-power-toggle="true"
                     onClick={handleTogglePlay}
                     title={isPlaying ? 'Pausar' : 'Reproducir'}
                     className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#C5A46D] via-[#FFD89A] to-[#C5A46D] text-[#1f130d] font-serif-editorial font-bold text-base inline-flex items-center gap-2 shadow-[0_0_20px_rgba(255,216,154,0.4)] hover:scale-105 transition-transform cursor-pointer"
@@ -867,6 +956,7 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
 
                   <button
                     type="button"
+                    data-jukebox-power-toggle="true"
                     onClick={handleTogglePlay}
                     title={isPlaying ? 'Pausar música' : 'Reproducir música'}
                     className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#C5A46D] via-[#FFD89A] to-[#C5A46D] text-[#1f130d] font-serif-editorial font-bold text-sm inline-flex items-center gap-1.5 shadow-[0_0_15px_rgba(255,216,154,0.35)] hover:scale-105 transition-transform cursor-pointer"
@@ -1059,6 +1149,7 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
             {/* Play / Pause Quick Toggle */}
             <button
               type="button"
+              data-jukebox-power-toggle="true"
               onClick={handleTogglePlay}
               aria-label={isPlaying ? 'Pausar música' : 'Reproducir música'}
               className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all cursor-pointer shrink-0 ${
@@ -1082,7 +1173,15 @@ export const VictorianMusicJukebox: React.FC<VictorianMusicJukeboxProps> = ({
             >
               <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#FFD89A]">
                 <Music className="w-3 h-3 shrink-0" />
-                <span>{isPlaying ? 'Jukebox Navideño' : 'Radio en pausa'}</span>
+                <span>
+                  {isPlaying && awaitingGesture
+                    ? 'Jukebox listo · Tocá'
+                    : isPlaying
+                    ? isShuffle
+                      ? 'Jukebox · Aleatorio'
+                      : 'Jukebox Navideño'
+                    : 'Radio en pausa'}
+                </span>
               </span>
               <p className="font-serif-editorial text-sm font-bold text-[#F2E6CE] group-hover:text-[#FFD89A] truncate">
                 {currentTrack?.title}

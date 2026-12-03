@@ -147,7 +147,7 @@ export default function App() {
   };
 
   const [activeView, setActiveView] = useState<ActiveAppView>('village_map');
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const [jukeboxExpanded, setJukeboxExpanded] = useState(false);
   const [demoMode, setDemoMode] = useState(false);
   const [simulatedDay, setSimulatedDay] = useState<number | null>(null);
@@ -164,6 +164,10 @@ export default function App() {
     isReadingStory: activeStoryEntry !== null,
     isPlayingMusic: soundEnabled
   });
+
+  useEffect(() => {
+    soundEngine.setSoundEnabled(true);
+  }, []);
 
   useEffect(() => {
     try {
@@ -407,6 +411,7 @@ export default function App() {
                 {/* Zone 3: Quick Music Toggle */}
                 <button
                   type="button"
+                  data-jukebox-power-toggle="true"
                   onClick={handleToggleSound}
                   aria-pressed={soundEnabled}
                   aria-label={soundEnabled ? 'Pausar música' : 'Escuchar música'}
