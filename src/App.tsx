@@ -44,6 +44,7 @@ const COLLECTED_AR_KEY = 'rincon_zen_navidad_argentina_2026_treasures';
 const DISCOVERED_EU_KEY = 'rincon_zen_erase_navidad_2026_discovered';
 const COLLECTED_EU_KEY = 'rincon_zen_erase_navidad_2026_treasures';
 const ENTERED_VILLAGE_KEY = 'rincon_zen_erase_navidad_2026_entered';
+const JUKEBOX_SESSION_PLAYING_KEY = 'rincon_zen_jukebox_session_playing';
 
 export type ActiveAppView =
   | 'village_map'
@@ -147,7 +148,16 @@ export default function App() {
   };
 
   const [activeView, setActiveView] = useState<ActiveAppView>('village_map');
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    try {
+      const saved = sessionStorage.getItem(JUKEBOX_SESSION_PLAYING_KEY);
+      if (saved === 'false') return false;
+      if (saved === 'true') return true;
+    } catch {
+      // ignore
+    }
+    return true;
+  });
   const [jukeboxExpanded, setJukeboxExpanded] = useState(false);
   const [demoMode, setDemoMode] = useState(false);
   const [simulatedDay, setSimulatedDay] = useState<number | null>(null);
@@ -166,7 +176,7 @@ export default function App() {
   });
 
   useEffect(() => {
-    soundEngine.setSoundEnabled(true);
+    soundEngine.setSoundEnabled(soundEnabled);
   }, []);
 
   useEffect(() => {
@@ -227,6 +237,11 @@ export default function App() {
   const handleMusicPlayingChange = (nextState: boolean) => {
     setSoundEnabled(nextState);
     soundEngine.setSoundEnabled(nextState);
+    try {
+      sessionStorage.setItem(JUKEBOX_SESSION_PLAYING_KEY, String(nextState));
+    } catch {
+      // ignore
+    }
   };
 
   const handleToggleSound = () => {
